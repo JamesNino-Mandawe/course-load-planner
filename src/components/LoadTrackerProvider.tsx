@@ -6,6 +6,7 @@ import {
   DAYS,
   FULL_DAY_NAME,
   buildICSFile,
+  buildVisualSlipHTML,
   detectScheduleConflicts,
   findConflictResolution,
   formatHour,
@@ -222,7 +223,8 @@ export function StudioCommandStrip({
     selectCourseSection,
   } = useLoadTracker();
   const [copied, setCopied] = useState(false);
-  const [exported, setExported] = useState(false);
+  const [downloadedSlip, setDownloadedSlip] = useState(false);
+  const [exportedICS, setExportedICS] = useState(false);
 
   const enrolledList = Object.values(enrolledCourses);
   const enrolledCount = enrolledList.length;
@@ -267,6 +269,24 @@ export function StudioCommandStrip({
   const conflicts = detectScheduleConflicts(conflictPairs);
   const autoFix = findConflictResolution(conflictPairs);
 
+  const handleDownloadSlip = () => {
+    if (enrolledCount === 0) return;
+    const htmlContent = buildVisualSlipHTML(enrolledList, totalAvailableUnits);
+    const blob = new Blob([htmlContent], {
+      type: "text/html;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "citu-cpe-study-load-slip.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setDownloadedSlip(true);
+    setTimeout(() => setDownloadedSlip(false), 2200);
+  };
+
   const handleExportICS = () => {
     if (enrolledCount === 0) return;
     const icsContent = buildICSFile(enrolledList);
@@ -281,8 +301,8 @@ export function StudioCommandStrip({
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    setExported(true);
-    setTimeout(() => setExported(false), 2200);
+    setExportedICS(true);
+    setTimeout(() => setExportedICS(false), 2200);
   };
 
   const handleCopySlip = async () => {
@@ -365,7 +385,7 @@ export function StudioCommandStrip({
         <div className="flex flex-wrap items-center gap-2 print:hidden">
           <button
             type="button"
-            onClick={handleExportICS}
+            onClick={handleDownloadSlip}
             disabled={enrolledCount === 0}
             className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-[#881337] px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-[#6E0E2B] disabled:cursor-not-allowed disabled:bg-[#E4DDD2] disabled:text-[#8A7F75] dark:bg-[#E11D48] dark:hover:bg-[#BE123C] dark:disabled:bg-white/10 dark:disabled:text-stone-500 cursor-pointer"
           >
@@ -377,14 +397,23 @@ export function StudioCommandStrip({
               strokeWidth={1.8}
               className="h-4 w-4"
             >
-              <rect x="3" y="4.5" width="14" height="12.5" rx="2" />
               <path
-                d="M6.5 2.5v3M13.5 2.5v3M10 9.5v4m0 0-2-2m2 2 2-2"
+                d="M10 3.5v9m0 0-3-3m3 3 3-3M4 14.5v1a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-1"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
-            <span>{exported ? "Saved .ics" : "Export .ics"}</span>
+            <span>{downloadedSlip ? "Downloaded Slip" : "Download Slip"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleExportICS}
+            disabled={enrolledCount === 0}
+            title="Import into Google Calendar, Apple Calendar, or Outlook"
+            className="min-h-10 rounded-xl border border-[#E4DDD2] bg-white/80 px-3.5 py-2 text-xs font-semibold text-[#181512] transition-colors hover:border-[#881337]/40 hover:text-[#881337] disabled:cursor-not-allowed disabled:opacity-45 dark:border-white/12 dark:bg-white/5 dark:text-stone-200 dark:hover:border-white/25 cursor-pointer"
+          >
+            {exportedICS ? "Saved .ics" : "Calendar (.ics)"}
           </button>
 
           <button

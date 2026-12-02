@@ -324,3 +324,183 @@ export function buildICSFile(
     "END:VCALENDAR",
   ].join("\r\n");
 }
+
+const SOLID_HEX_BY_CODE: Record<string, string> = {
+  CPEPE361: "#881337",
+  CPE363: "#B45309",
+  ES085: "#0F766E",
+  CPE463: "#3730A3",
+};
+
+/**
+ * Generates a self-contained visual Study Load Slip + Weekly Schedule HTML file
+ * that opens cleanly in any browser and prints/saves neatly as a PDF.
+ */
+export function buildVisualSlipHTML(
+  enrolled: { code: string; title: string; units: number; sectionId: string }[],
+  totalAvailableUnits: number
+): string {
+  const esc = (s: string) =>
+    s
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const totalUnits = enrolled.reduce((sum, c) => sum + c.units, 0);
+  const totalLec = enrolled.reduce(
+    (sum, c) => sum + (COURSE_META[c.code]?.lecUnits ?? c.units),
+    0
+  );
+  const totalLab = enrolled.reduce(
+    (sum, c) => sum + (COURSE_META[c.code]?.labUnits ?? 0),
+    0
+  );
+  const estFee = totalLec * 1150 + totalLab * 1850;
+  const conflicts = detectScheduleConflicts(
+    enrolled.map((c) => ({ code: c.code, sectionId: c.sectionId }))
+  );
+
+  let weeklyHours = 0;
+  const byDay: Record<
+    DayOfWeek,
+    { code: string; sectionId: string; title: string; room: string; time: string; color: string }[]
+  > = { Mon: [], Tue: [], Wed: [], Thu: [], Fri: [] };
+
+  enrolled.forEach((course) => {
+    const sec = getSection(course.code, course.sectionId);
+    if (!sec) return;
+    const isConflicting = conflicts.some((c) => c.codes.includes(course.code));
+    const color = isConflicting
+      ? "#DC2626"
+      : (SOLID_HEX_BY_CODE[course.code] ?? "#881337");
+    sec.slots.forEach((slot) => {
+      weeklyHours += slot.endHour - slot.startHour;
+      byDay[slot.day].push({
+        code: course.code,
+        sectionId: course.sectionId,
+        title: course.title,
+        room: sec.room,
+        time: `${formatHour(slot.startHour)} – ${formatHour(slot.endHour)}`,
+        color,
+      });
+    });
+  });
+
+  const rowsHTML = enrolled
+    .map((c) => {
+      const sec = getSection(c.code, c.sectionId);
+      return `<tr>
+        <td class="mono bold">${esc(c.code)}</td>
+        <td class="mono">${esc(c.sectionId)}</td>
+        <td><strong>${esc(c.title)}</strong></td>
+        <td>${esc(sec?.scheduleLabel ?? "TBA")}</td>
+        <td>${esc(sec?.room ?? "TBA")}</td>
+        <td>${esc(sec?.instructor ?? "TBA")}</td>
+        <td class="mono right bold">${c.units}</td>
+      </tr>`;
+    })
+    .join("");
+
+  const dayColsHTML = DAYS.map((day) => {
+    const cards =
+      byDay[day].length === 0
+        ? `<div class="empty-day">Free Day</div>`
+        : byDay[day]
+            .map(
+              (item) => `<div class="slot-card" style="background:${item.color}">
+                <div class="slot-top"><span>${esc(item.code)}</span><span>${esc(item.sectionId)}</span></div>
+                <div class="slot-title">${esc(item.title)}</div>
+                <div class="slot-meta">${esc(item.time)}</div>
+                <div class="slot-meta">${esc(item.room)}</div>
+              </div>`
+            )
+            .join("");
+    return `<div class="day-col"><div class="day-head">${FULL_DAY_NAME[day]}</div>${cards}</div>`;
+  }).join("");
+
+  const generatedOn = new Date().toLocaleDateString("en-PH", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CIT-U CPE Study Load Slip</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f7f4ef; color: #181512; padding: 32px 20px; line-height: 1.5; }
+  .sheet { max-width: 960px; margin: 0 auto; background: #fff; border: 1px solid #e4ddd2; border-radius: 20px; padding: 32px; box-shadow: 0 12px 36px rgba(24,21,18,0.06); }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 2px solid #881337; padding-bottom: 18px; }
+  .brand { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #881337; }
+  h1 { font-size: 26px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+  .sub { font-size: 13px; color: #6b625a; margin-top: 2px; }
+  .print-btn { background: #881337; color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .print-btn:hover { background: #6e0e2b; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 22px 0; }
+  .stat { background: #faf8f5; border: 1px solid #ece5db; border-radius: 14px; padding: 14px 16px; }
+  .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #787067; font-weight: 700; }
+  .stat-val { font-size: 20px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  h2 { font-size: 15px; font-weight: 700; margin: 24px 0 12px; color: #181512; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #787067; padding: 10px 10px; border-bottom: 1px solid #e4ddd2; background: #faf8f5; }
+  td { padding: 11px 10px; border-bottom: 1px solid #f0eae1; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .bold { font-weight: 700; }
+  .right { text-align: right; }
+  .week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  .day-col { background: #faf8f5; border: 1px solid #ece5db; border-radius: 14px; padding: 10px; min-height: 140px; }
+  .day-head { font-size: 12px; font-weight: 700; color: #575049; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #e8e1d7; text-align: center; }
+  .slot-card { color: #fff; border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+  .slot-top { display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; opacity: 0.95; }
+  .slot-title { font-size: 12px; font-weight: 700; margin-top: 4px; line-height: 1.3; }
+  .slot-meta { font-size: 10px; opacity: 0.9; margin-top: 2px; }
+  .empty-day { font-size: 11px; color: #9c9288; text-align: center; padding: 28px 6px; }
+  .foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid #ece5db; display: flex; justify-content: space-between; font-size: 11px; color: #8a7f75; }
+  @media (max-width: 720px) { .week { grid-template-columns: 1fr; } .sheet { padding: 20px; } }
+  @media print { body { background: #fff; padding: 0; } .sheet { border: none; box-shadow: none; padding: 0; } .print-btn { display: none; } }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="top">
+      <div>
+        <div class="brand">Cebu Institute of Technology – University · BS Computer Engineering</div>
+        <h1>Study Load Slip &amp; Weekly Schedule</h1>
+        <div class="sub">AY 2026–2027 · 1st Semester · Generated ${esc(generatedOn)}</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-label">Enrolled Units</div><div class="stat-val">${totalUnits} / ${totalAvailableUnits}u</div></div>
+      <div class="stat"><div class="stat-label">Lec / Lab Split</div><div class="stat-val">${totalLec}L · ${totalLab}LAB</div></div>
+      <div class="stat"><div class="stat-label">Weekly Hours</div><div class="stat-val">${weeklyHours} hrs/wk</div></div>
+      <div class="stat"><div class="stat-label">Est. Assessment</div><div class="stat-val">&#8369;${estFee.toLocaleString("en-PH")}</div></div>
+    </div>
+
+    <h2>Enrolled Courses (${enrolled.length})</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th><th>Sec</th><th>Course Title</th><th>Schedule</th><th>Room</th><th>Instructor</th><th class="right">Units</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHTML}</tbody>
+    </table>
+
+    <h2>Weekly Class Schedule</h2>
+    <div class="week">${dayColsHTML}</div>
+
+    <div class="foot">
+      <span>Status: ${conflicts.length === 0 ? "Zero Schedule Conflicts" : `Conflicts Detected (${conflicts.map((c) => c.pairLabel).join(", ")})`}</span>
+      <span>CIT-U CPE Course Load Planner</span>
+    </div>
+  </div>
+</body>
+</html>`;
+}
