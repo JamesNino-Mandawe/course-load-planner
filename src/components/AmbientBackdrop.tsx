@@ -4,16 +4,14 @@ export default function AmbientBackdrop() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden print:hidden"
     >
-      {/* Masked architectural grid */}
-      <div className="ambient-arch-grid absolute inset-0" />
+      {/* Soft warm academic gradient wash */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#F4ECE4] via-[#FAF7F2] to-[#F3EDE1] dark:from-[#120B0E] dark:via-[#0B0A0C] dark:to-[#110F14]" />
 
-      {/* Slow-moving diagonal light beam */}
-      <div className="ambient-beam absolute -inset-y-1/4 -left-1/2 w-[200%]" />
+      {/* Seamless upward looping Computer Engineering & Study icon pattern */}
+      <div className="ambient-icon-loop absolute inset-0 opacity-[0.42] dark:opacity-[0.22]" />
 
-      {/* Rich, slow-drifting aurora ribbons (clearly visible, calm, GPU-composited) */}
-      <div className="ambient-ribbon-1 absolute -top-36 left-[8%] h-[34rem] w-[44rem] rounded-full bg-gradient-to-br from-[#881337]/22 via-[#BE123C]/14 to-transparent blur-[90px] dark:from-[#E11D48]/30 dark:via-[#9F1239]/22 dark:to-transparent" />
-      <div className="ambient-ribbon-2 absolute top-[18%] -right-32 h-[32rem] w-[42rem] rounded-full bg-gradient-to-tl from-[#D97706]/20 via-[#F59E0B]/12 to-transparent blur-[95px] dark:from-[#F59E0B]/22 dark:via-[#B45309]/15 dark:to-transparent" />
-      <div className="ambient-ribbon-3 absolute -bottom-44 left-[22%] h-[30rem] w-[46rem] rounded-full bg-gradient-to-tr from-[#334155]/16 via-[#6366F1]/10 to-transparent blur-[100px] dark:from-[#4F46E5]/24 dark:via-[#312E81]/18 dark:to-transparent" />
+      {/* Subtle edge vignette so center content pops crisply */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_30%,transparent_45%,rgba(244,236,228,0.65)_100%)] dark:bg-[radial-gradient(ellipse_75%_65%_at_50%_30%,transparent_45%,rgba(9,8,10,0.75)_100%)]" />
     </div>
   );
 }

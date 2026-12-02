@@ -41,7 +41,7 @@ export const COURSE_META: Record<string, CourseMeta> = {
         id: "H1",
         seatsTaken: 24,
         seatsMax: 40,
-        scheduleLabel: "Mon / Thu · 1:30 – 3:00 PM",
+        scheduleLabel: "Mon / Thu · 1:30 to 3:00 PM",
         room: "GLE 603",
         instructor: "Engr. M. Tampus",
         slots: [
@@ -53,7 +53,7 @@ export const COURSE_META: Record<string, CourseMeta> = {
         id: "H2",
         seatsTaken: 31,
         seatsMax: 40,
-        scheduleLabel: "Mon / Thu · 3:30 – 5:00 PM",
+        scheduleLabel: "Mon / Thu · 3:30 to 5:00 PM",
         room: "GLE 605",
         instructor: "Engr. M. Tampus",
         slots: [
@@ -76,7 +76,7 @@ export const COURSE_META: Record<string, CourseMeta> = {
         id: "H1",
         seatsTaken: 19,
         seatsMax: 40,
-        scheduleLabel: "Mon / Thu · 10:30 – 12:00 PM",
+        scheduleLabel: "Mon / Thu · 10:30 to 12:00 PM",
         room: "GLE 601",
         instructor: "Engr. R. Villanueva",
         slots: [
@@ -88,7 +88,7 @@ export const COURSE_META: Record<string, CourseMeta> = {
         id: "H2",
         seatsTaken: 12,
         seatsMax: 40,
-        scheduleLabel: "Mon / Thu · 1:30 – 3:00 PM",
+        scheduleLabel: "Mon / Thu · 1:30 to 3:00 PM",
         room: "GLE 604",
         instructor: "Engr. R. Villanueva",
         slots: [
@@ -111,7 +111,7 @@ export const COURSE_META: Record<string, CourseMeta> = {
         id: "H1",
         seatsTaken: 28,
         seatsMax: 40,
-        scheduleLabel: "Tue / Fri · 9:00 – 10:30 AM",
+        scheduleLabel: "Tue / Fri · 9:00 to 10:30 AM",
         room: "NGE 402",
         instructor: "Engr. S. Cortes",
         slots: [
@@ -123,7 +123,7 @@ export const COURSE_META: Record<string, CourseMeta> = {
         id: "H2",
         seatsTaken: 14,
         seatsMax: 40,
-        scheduleLabel: "Wed · 9:00 AM – 12:00 PM",
+        scheduleLabel: "Wed · 9:00 AM to 12:00 PM",
         room: "NGE 404",
         instructor: "Engr. S. Cortes",
         slots: [{ day: "Wed", startHour: 9.0, endHour: 12.0 }],
@@ -143,7 +143,7 @@ export const COURSE_META: Record<string, CourseMeta> = {
         id: "H1",
         seatsTaken: 35,
         seatsMax: 40,
-        scheduleLabel: "Tue / Fri · 1:00 – 3:00 PM",
+        scheduleLabel: "Tue / Fri · 1:00 to 3:00 PM",
         room: "GLE 703",
         instructor: "Engr. J. Semblante",
         slots: [
@@ -155,7 +155,7 @@ export const COURSE_META: Record<string, CourseMeta> = {
         id: "H2",
         seatsTaken: 16,
         seatsMax: 40,
-        scheduleLabel: "Tue / Fri · 9:00 – 11:00 AM",
+        scheduleLabel: "Tue / Fri · 9:00 to 11:00 AM",
         room: "GLE 705",
         instructor: "Engr. J. Semblante",
         slots: [
@@ -381,7 +381,7 @@ export function buildVisualSlipHTML(
         sectionId: course.sectionId,
         title: course.title,
         room: sec.room,
-        time: `${formatHour(slot.startHour)} – ${formatHour(slot.endHour)}`,
+        time: `${formatHour(slot.startHour)} to ${formatHour(slot.endHour)}`,
         color,
       });
     });
@@ -469,9 +469,9 @@ export function buildVisualSlipHTML(
   <div class="sheet">
     <div class="top">
       <div>
-        <div class="brand">Cebu Institute of Technology – University · BS Computer Engineering</div>
+        <div class="brand">Cebu Institute of Technology University · BS Computer Engineering</div>
         <h1>Study Load Slip &amp; Weekly Schedule</h1>
-        <div class="sub">AY 2026–2027 · 1st Semester · Generated ${esc(generatedOn)}</div>
+        <div class="sub">1st Semester AY 2026 to 2027 · Generated ${esc(generatedOn)}</div>
       </div>
       <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
     </div>
@@ -498,7 +498,7 @@ export function buildVisualSlipHTML(
 
     <div class="foot">
       <span>Status: ${conflicts.length === 0 ? "Zero Schedule Conflicts" : `Conflicts Detected (${conflicts.map((c) => c.pairLabel).join(", ")})`}</span>
-      <span>CIT-U CPE Course Load Planner</span>
+      <span>CIT University CPE Course Load Planner</span>
     </div>
   </div>
 </body>

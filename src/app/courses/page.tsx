@@ -1,5 +1,6 @@
 import AmbientBackdrop from "@/components/AmbientBackdrop";
 import CourseCard from "@/components/CourseCard";
+import HeroTypewriter from "@/components/HeroTypewriter";
 import {
   CatalogViewShell,
   FilterEmptyState,
@@ -19,7 +20,7 @@ interface Course {
 }
 
 export default function CoursesPage() {
-  // CIT-U CPE 1st Semester Load Dataset (from the final slide)
+  // CIT University CPE 1st Semester Load Dataset (from the final slide)
   const courses: Course[] = [
     { id: "c1", code: "CPEPE361", title: "Software Development 1", units: 3 },
     { id: "c2", code: "CPE363", title: "Software Design", units: 3 },
@@ -40,22 +41,24 @@ export default function CoursesPage() {
         {/* Sticky Floating Glass Top Bar */}
         <nav
           aria-label="Academic workspace navigation"
-          className="sticky top-0 z-30 border-b border-[#E4DDD2]/80 bg-[#F7F4EF]/75 backdrop-blur-xl dark:border-white/10 dark:bg-[#09080A]/75 print:hidden"
+          className="sticky top-0 z-30 border-b border-[#E4DDD2]/85 bg-[#FAF7F2]/80 backdrop-blur-xl dark:border-white/10 dark:bg-[#0B0A0C]/80 print:hidden"
         >
-          <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-            <div className="flex items-center gap-2.5 text-xs font-semibold text-[#575049] dark:text-stone-400">
+          <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+            <div className="flex items-center gap-2.5 text-sm font-bold text-[#575049] dark:text-stone-300">
               <span
-                className="h-2.5 w-2.5 rounded-full bg-[#881337] dark:bg-[#FB7185]"
+                className="h-3 w-3 rounded-full bg-[#881337] dark:bg-[#FB7185]"
                 aria-hidden="true"
               />
-              <span className="font-bold text-[#181512] dark:text-white">
-                CIT-U
+              <span className="font-extrabold text-[#181512] dark:text-white">
+                CIT University
               </span>
-              <span className="text-[#C7BEB2] dark:text-stone-700">/</span>
-              <span className="truncate">BS Computer Engineering</span>
+              <span className="text-[#C7BEB2] dark:text-stone-600">/</span>
+              <span className="truncate font-semibold">
+                BS Computer Engineering
+              </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <LiveNavPill totalAvailableUnits={totalAvailableUnits} />
               <ThemeToggle />
             </div>
@@ -64,14 +67,18 @@ export default function CoursesPage() {
 
         {/* Centered Single-Flow Studio Container */}
         <main className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-          <header className="mx-auto mb-8 max-w-2xl text-center">
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#181512] dark:text-white text-balance">
-              Course Load Planner
+          <header className="mx-auto mb-9 max-w-3xl text-center">
+            <h1 className="flex flex-col items-center text-4xl sm:text-6xl font-extrabold tracking-tight text-[#181512] dark:text-white text-balance leading-[1.08]">
+              <span>Course Load Planner</span>
+              <HeroTypewriter />
             </h1>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#575049] dark:text-stone-400">
-              Plan your CIT-U CPE semester in one calm workspace — pick
-              sections, detect and auto-resolve conflicts, and export your live
-              weekly schedule.
+            <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg font-medium leading-relaxed text-[#4F4740] dark:text-stone-300">
+              Organize your{" "}
+              <strong className="font-extrabold text-[#181512] dark:text-white">
+                CIT University Computer Engineering
+              </strong>{" "}
+              semester in one clear workspace. Pick sections, catch schedule
+              overlaps instantly, and export your live weekly timetable.
             </p>
           </header>
 
@@ -105,12 +112,16 @@ export default function CoursesPage() {
           {/* Timetable & Study Load Slip View */}
           <TimetableAndSlipPanel totalAvailableUnits={totalAvailableUnits} />
 
-          <footer className="mt-14 flex flex-col items-center justify-between gap-2 border-t border-[#E4DDD2]/80 pt-6 text-xs text-[#8A7F75] dark:border-white/10 dark:text-stone-500 sm:flex-row">
+          <footer className="mt-14 flex flex-col items-center justify-between gap-2 border-t border-[#E4DDD2]/85 pt-6 text-sm font-medium text-[#6B625A] dark:border-white/10 dark:text-stone-400 sm:flex-row">
             <p>
-              Cebu Institute of Technology – University · CPEPE361 Course Load
-              Planner
+              <strong className="font-bold text-[#181512] dark:text-stone-200">
+                Cebu Institute of Technology University
+              </strong>{" "}
+              · CPEPE361 Course Load Planner
             </p>
-            <p className="font-mono">AY 2026–2027 · Next.js &amp; TypeScript</p>
+            <p className="font-mono text-xs font-semibold">
+              1st Semester AY 2026 to 2027 · Next.js &amp; TypeScript
+            </p>
           </footer>
         </main>
       </LoadTrackerProvider>

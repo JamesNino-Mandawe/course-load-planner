@@ -9,13 +9,13 @@
 }
 
 body {
-  background-color: #f7f4ef;
+  background-color: #faf7f2;
   color: #181512;
   caret-color: #881337;
 }
 
 .dark body {
-  background-color: #09080a;
+  background-color: #0b0a0c;
   color: #f5f5f4;
   caret-color: #fb7185;
 }
@@ -30,107 +30,43 @@ body {
   color: #ffffff;
 }
 
-/* Masked architectural grid lines */
-.ambient-arch-grid {
-  background-image:
-    linear-gradient(to right, rgba(120, 113, 108, 0.11) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(120, 113, 108, 0.11) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
-  mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
+/* Seamless repeating Computer Engineering & Academic line-art icon pattern moving upward */
+.ambient-icon-loop {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320' fill='none' stroke='%23881337' stroke-opacity='0.22' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(28,24)'%3E%3Cpath d='M2 6h12a4 4 0 0 1 4 4v18a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M34 6H22a4 4 0 0 0-4 4v18a3 3 0 0 1 3-3h13z'/%3E%3C/g%3E%3Cg transform='translate(142,32)'%3E%3Crect x='7' y='7' width='18' height='18' rx='3'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1'/%3E%3Cpath d='M12 2v5M20 2v5M12 25v5M20 25v5M2 12h5M2 20h5M25 12h5M25 20h5'/%3E%3C/g%3E%3Cg transform='translate(252,22)'%3E%3Cpath d='M10 10L4 16l6 6M22 10l6 6-6 6M18 7l-4 18'/%3E%3C/g%3E%3Cg transform='translate(82,118)'%3E%3Cpath d='M2 12l16-7 16 7-16 7z'/%3E%3Cpath d='M8 15v8c0 2.5 4.5 4.5 10 4.5s10-2 10-4.5v-8'/%3E%3Cpath d='M32 13v9'/%3E%3C/g%3E%3Cg transform='translate(200,122)'%3E%3Crect x='4' y='6' width='24' height='22' rx='3'/%3E%3Cpath d='M10 2v6M22 2v6M4 13h24M10 19h4M18 19h4M10 23h4'/%3E%3C/g%3E%3Cg transform='translate(26,214)'%3E%3Crect x='5' y='6' width='24' height='16' rx='2'/%3E%3Cpath d='M2 25h30'/%3E%3C/g%3E%3Cg transform='translate(144,218)'%3E%3Ccircle cx='16' cy='16' r='12'/%3E%3Cpath d='M16 9v7l5 3'/%3E%3C/g%3E%3Cg transform='translate(250,214)'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='24' cy='8' r='3'/%3E%3Ccircle cx='16' cy='24' r='3'/%3E%3Cpath d='M11 8h10M9.5 10.6L14.5 21.4M22.5 10.6L17.5 21.4'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 320px 320px;
+  animation: iconScrollUp 26s linear infinite;
 }
 
-.dark .ambient-arch-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+.dark .ambient-icon-loop {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320' fill='none' stroke='%23FB7185' stroke-opacity='0.34' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(28,24)'%3E%3Cpath d='M2 6h12a4 4 0 0 1 4 4v18a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M34 6H22a4 4 0 0 0-4 4v18a3 3 0 0 1 3-3h13z'/%3E%3C/g%3E%3Cg transform='translate(142,32)'%3E%3Crect x='7' y='7' width='18' height='18' rx='3'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1'/%3E%3Cpath d='M12 2v5M20 2v5M12 25v5M20 25v5M2 12h5M2 20h5M25 12h5M25 20h5'/%3E%3C/g%3E%3Cg transform='translate(252,22)'%3E%3Cpath d='M10 10L4 16l6 6M22 10l6 6-6 6M18 7l-4 18'/%3E%3C/g%3E%3Cg transform='translate(82,118)'%3E%3Cpath d='M2 12l16-7 16 7-16 7z'/%3E%3Cpath d='M8 15v8c0 2.5 4.5 4.5 10 4.5s10-2 10-4.5v-8'/%3E%3Cpath d='M32 13v9'/%3E%3C/g%3E%3Cg transform='translate(200,122)'%3E%3Crect x='4' y='6' width='24' height='22' rx='3'/%3E%3Cpath d='M10 2v6M22 2v6M4 13h24M10 19h4M18 19h4M10 23h4'/%3E%3C/g%3E%3Cg transform='translate(26,214)'%3E%3Crect x='5' y='6' width='24' height='16' rx='2'/%3E%3Cpath d='M2 25h30'/%3E%3C/g%3E%3Cg transform='translate(144,218)'%3E%3Ccircle cx='16' cy='16' r='12'/%3E%3Cpath d='M16 9v7l5 3'/%3E%3C/g%3E%3Cg transform='translate(250,214)'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='24' cy='8' r='3'/%3E%3Ccircle cx='16' cy='24' r='3'/%3E%3Cpath d='M11 8h10M9.5 10.6L14.5 21.4M22.5 10.6L17.5 21.4'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Slow, silky diagonal light sweep */
-.ambient-beam {
-  background: linear-gradient(
-    115deg,
-    transparent 35%,
-    rgba(255, 255, 255, 0.45) 50%,
-    transparent 65%
-  );
-  animation: ambientSweep 28s ease-in-out infinite alternate;
-  opacity: 0.45;
-}
-
-.dark .ambient-beam {
-  background: linear-gradient(
-    115deg,
-    transparent 38%,
-    rgba(251, 113, 133, 0.09) 50%,
-    transparent 62%
-  );
-  opacity: 0.7;
-}
-
-@keyframes ambientSweep {
+@keyframes iconScrollUp {
   0% {
-    transform: translate3d(-18%, -4%, 0) rotate(-6deg);
+    background-position: 0px 0px;
   }
   100% {
-    transform: translate3d(18%, 4%, 0) rotate(-6deg);
+    background-position: 0px -320px;
   }
 }
 
-/* Calm, continuous aurora ribbon motion */
-@keyframes ribbonFloat1 {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+@keyframes caretBlink {
+  0%, 49% {
+    opacity: 1;
   }
-  50% {
-    transform: translate3d(90px, 50px, 0) scale(1.1) rotate(6deg);
-  }
-  100% {
-    transform: translate3d(-45px, 85px, 0) scale(0.95) rotate(-4deg);
+  50%, 100% {
+    opacity: 0;
   }
 }
 
-@keyframes ribbonFloat2 {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(-100px, 60px, 0) scale(1.08) rotate(-7deg);
-  }
-  100% {
-    transform: translate3d(-30px, -55px, 0) scale(0.94) rotate(5deg);
-  }
-}
-
-@keyframes ribbonFloat3 {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(80px, -65px, 0) scale(1.12) rotate(5deg);
-  }
-  100% {
-    transform: translate3d(-70px, -25px, 0) scale(0.96) rotate(-5deg);
-  }
-}
-
-.ambient-ribbon-1 {
-  animation: ribbonFloat1 22s ease-in-out infinite alternate;
-}
-
-.ambient-ribbon-2 {
-  animation: ribbonFloat2 28s ease-in-out infinite alternate;
-}
-
-.ambient-ribbon-3 {
-  animation: ribbonFloat3 34s ease-in-out infinite alternate;
+.typewriter-caret {
+  animation: caretBlink 0.95s step-end infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ambient-beam,
-  .ambient-ribbon-1,
-  .ambient-ribbon-2,
-  .ambient-ribbon-3 {
+  .ambient-icon-loop,
+  .typewriter-caret {
     animation: none;
   }
 }
