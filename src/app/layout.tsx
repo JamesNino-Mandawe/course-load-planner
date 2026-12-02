@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Course Load Planner | CIT University BS Computer Engineering",
   description:
-    "CIT University Computer Engineering Course Load Planner with section selection, smart conflict resolution, visual slip download, calendar export, and live weekly schedule.",
+    "CIT University Computer Engineering Course Load Planner with section selection, smart conflict resolution, visual slip download, and live weekly schedule.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

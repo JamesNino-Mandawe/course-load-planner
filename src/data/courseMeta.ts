@@ -177,22 +177,6 @@ export const FULL_DAY_NAME: Record<DayOfWeek, string> = {
   Fri: "Friday",
 };
 
-const ICS_DAY_CODE: Record<DayOfWeek, string> = {
-  Mon: "MO",
-  Tue: "TU",
-  Wed: "WE",
-  Thu: "TH",
-  Fri: "FR",
-};
-
-const ICS_FIRST_DATE: Record<DayOfWeek, string> = {
-  Mon: "20260810",
-  Tue: "20260811",
-  Wed: "20260812",
-  Thu: "20260813",
-  Fri: "20260814",
-};
-
 export function getSection(
   code: string,
   sectionId?: string
@@ -275,54 +259,6 @@ export function findConflictResolution(
     }
   }
   return null;
-}
-
-/**
- * Builds an RFC-5545 .ics calendar file for Google / Apple / Outlook Calendar.
- */
-export function buildICSFile(
-  enrolled: { code: string; title: string; units: number; sectionId: string }[]
-): string {
-  const pad2 = (n: number) => n.toString().padStart(2, "0");
-  const toICSTime = (hour: number) => {
-    const h = Math.floor(hour);
-    const m = Math.round((hour - h) * 60);
-    return `${pad2(h)}${pad2(m)}00`;
-  };
-
-  const events: string[] = [];
-
-  enrolled.forEach((course) => {
-    const sec = getSection(course.code, course.sectionId);
-    if (!sec) return;
-    sec.slots.forEach((slot) => {
-      const dateStr = ICS_FIRST_DATE[slot.day];
-      events.push(
-        [
-          "BEGIN:VEVENT",
-          `UID:${course.code}-${course.sectionId}-${slot.day}@citu-planner`,
-          `DTSTAMP:20260801T000000Z`,
-          `DTSTART;TZID=Asia/Manila:${dateStr}T${toICSTime(slot.startHour)}`,
-          `DTEND;TZID=Asia/Manila:${dateStr}T${toICSTime(slot.endHour)}`,
-          `RRULE:FREQ=WEEKLY;BYDAY=${ICS_DAY_CODE[slot.day]};COUNT=18`,
-          `SUMMARY:${course.code} (${course.sectionId}) - ${course.title}`,
-          `LOCATION:${sec.room}, CIT-U`,
-          `DESCRIPTION:Instructor: ${sec.instructor} | ${course.units} Units`,
-          "END:VEVENT",
-        ].join("\r\n")
-      );
-    });
-  });
-
-  return [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//CIT-U CPE//Course Load Planner//EN",
-    "CALSCALE:GREGORIAN",
-    "X-WR-CALNAME:CIT-U CPE Study Load",
-    ...events,
-    "END:VCALENDAR",
-  ].join("\r\n");
 }
 
 const SOLID_HEX_BY_CODE: Record<string, string> = {

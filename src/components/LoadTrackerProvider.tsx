@@ -5,7 +5,6 @@ import {
   COURSE_META,
   DAYS,
   FULL_DAY_NAME,
-  buildICSFile,
   buildVisualSlipHTML,
   detectScheduleConflicts,
   findConflictResolution,
@@ -224,7 +223,6 @@ export function StudioCommandStrip({
   } = useLoadTracker();
   const [copied, setCopied] = useState(false);
   const [downloadedSlip, setDownloadedSlip] = useState(false);
-  const [exportedICS, setExportedICS] = useState(false);
 
   const enrolledList = Object.values(enrolledCourses);
   const enrolledCount = enrolledList.length;
@@ -285,24 +283,6 @@ export function StudioCommandStrip({
     URL.revokeObjectURL(url);
     setDownloadedSlip(true);
     setTimeout(() => setDownloadedSlip(false), 2200);
-  };
-
-  const handleExportICS = () => {
-    if (enrolledCount === 0) return;
-    const icsContent = buildICSFile(enrolledList);
-    const blob = new Blob([icsContent], {
-      type: "text/calendar;charset=utf-8",
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "citu-cpe-study-load.ics";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    setExportedICS(true);
-    setTimeout(() => setExportedICS(false), 2200);
   };
 
   const handleCopySlip = async () => {
@@ -387,7 +367,7 @@ export function StudioCommandStrip({
             type="button"
             onClick={handleDownloadSlip}
             disabled={enrolledCount === 0}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#881337] px-4 py-2.5 text-sm font-bold text-white shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#6E0E2B] hover:shadow-[0_8px_20px_rgba(136,19,55,0.28)] active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-[#E4DDD2] disabled:text-[#8A7F75] disabled:shadow-none dark:bg-[#E11D48] dark:hover:bg-[#BE123C] dark:disabled:bg-white/10 dark:disabled:text-stone-500 cursor-pointer"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#881337] px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#6E0E2B] hover:shadow-[0_8px_20px_rgba(136,19,55,0.28)] active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-[#E4DDD2] disabled:text-[#8A7F75] disabled:shadow-none dark:bg-[#E11D48] dark:hover:bg-[#BE123C] dark:disabled:bg-white/10 dark:disabled:text-stone-500 cursor-pointer"
           >
             <svg
               aria-hidden="true"
@@ -403,24 +383,14 @@ export function StudioCommandStrip({
                 strokeLinejoin="round"
               />
             </svg>
-            <span>{downloadedSlip ? "Downloaded Slip" : "Download Slip"}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleExportICS}
-            disabled={enrolledCount === 0}
-            title="Import into Google Calendar, Apple Calendar, or Outlook"
-            className="min-h-11 rounded-xl border border-[#DDD5C9] bg-white px-3.5 py-2 text-sm font-bold text-[#181512] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#881337] hover:bg-[#881337]/[0.05] hover:text-[#881337] hover:shadow-sm active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-45 dark:border-white/15 dark:bg-white/5 dark:text-stone-100 dark:hover:border-[#FB7185] dark:hover:text-[#FFE4E6] cursor-pointer"
-          >
-            {exportedICS ? "Saved .ics" : "Calendar (.ics)"}
+            <span>{downloadedSlip ? "Downloaded" : "Download"}</span>
           </button>
 
           <button
             type="button"
             onClick={handleCopySlip}
             disabled={enrolledCount === 0}
-            className="min-h-11 rounded-xl border border-[#DDD5C9] bg-white px-3.5 py-2 text-sm font-bold text-[#181512] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#881337] hover:bg-[#881337]/[0.05] hover:text-[#881337] hover:shadow-sm active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-45 dark:border-white/15 dark:bg-white/5 dark:text-stone-100 dark:hover:border-[#FB7185] dark:hover:text-[#FFE4E6] cursor-pointer"
+            className="min-h-11 rounded-xl border border-[#DDD5C9] bg-white px-4 py-2 text-sm font-bold text-[#181512] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#881337] hover:bg-[#881337]/[0.05] hover:text-[#881337] hover:shadow-sm active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-45 dark:border-white/15 dark:bg-white/5 dark:text-stone-100 dark:hover:border-[#FB7185] dark:hover:text-[#FFE4E6] cursor-pointer"
           >
             {copied ? "Copied" : "Copy"}
           </button>
@@ -432,7 +402,7 @@ export function StudioCommandStrip({
               setTimeout(() => window.print(), 120);
             }}
             disabled={enrolledCount === 0}
-            className="min-h-11 rounded-xl border border-[#DDD5C9] bg-white px-3.5 py-2 text-sm font-bold text-[#181512] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#881337] hover:bg-[#881337]/[0.05] hover:text-[#881337] hover:shadow-sm active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-45 dark:border-white/15 dark:bg-white/5 dark:text-stone-100 dark:hover:border-[#FB7185] dark:hover:text-[#FFE4E6] cursor-pointer"
+            className="min-h-11 rounded-xl border border-[#DDD5C9] bg-white px-4 py-2 text-sm font-bold text-[#181512] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#881337] hover:bg-[#881337]/[0.05] hover:text-[#881337] hover:shadow-sm active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-45 dark:border-white/15 dark:bg-white/5 dark:text-stone-100 dark:hover:border-[#FB7185] dark:hover:text-[#FFE4E6] cursor-pointer"
           >
             Print
           </button>

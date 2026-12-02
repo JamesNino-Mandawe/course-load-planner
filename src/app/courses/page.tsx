@@ -111,18 +111,6 @@ export default function CoursesPage() {
 
           {/* Timetable & Study Load Slip View */}
           <TimetableAndSlipPanel totalAvailableUnits={totalAvailableUnits} />
-
-          <footer className="mt-14 flex flex-col items-center justify-between gap-2 border-t border-[#E4DDD2]/85 pt-6 text-sm font-medium text-[#6B625A] dark:border-white/10 dark:text-stone-400 sm:flex-row">
-            <p>
-              <strong className="font-bold text-[#181512] dark:text-stone-200">
-                Cebu Institute of Technology University
-              </strong>{" "}
-              · CPEPE361 Course Load Planner
-            </p>
-            <p className="font-mono text-xs font-semibold">
-              1st Semester AY 2026 to 2027 · Next.js &amp; TypeScript
-            </p>
-          </footer>
         </main>
       </LoadTrackerProvider>
     </div>
