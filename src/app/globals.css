@@ -9,90 +9,128 @@
 }
 
 body {
-  background-color: #faf8f5;
-  color: #1c1917;
-  caret-color: #7c1d2a;
+  background-color: #f7f4ef;
+  color: #181512;
+  caret-color: #881337;
 }
 
 .dark body {
-  background-color: #0c0a09;
+  background-color: #09080a;
   color: #f5f5f4;
   caret-color: #fb7185;
 }
 
 ::selection {
-  background-color: rgba(124, 29, 42, 0.16);
-  color: #1c1917;
+  background-color: rgba(136, 19, 55, 0.18);
+  color: #181512;
 }
 
 .dark ::selection {
-  background-color: rgba(251, 113, 133, 0.25);
+  background-color: rgba(251, 113, 133, 0.28);
   color: #ffffff;
 }
 
-/* Subtle architectural dot grid */
-.ambient-grid {
-  background-image: radial-gradient(rgba(120, 113, 108, 0.28) 1px, transparent 1px);
-  background-size: 28px 28px;
+/* Masked architectural grid lines */
+.ambient-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(120, 113, 108, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 113, 108, 0.11) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
 }
 
-.dark .ambient-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+.dark .ambient-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
 }
 
-/* Slow, calm atmospheric background drift */
-@keyframes ambientDrift1 {
+/* Slow, silky diagonal light sweep */
+.ambient-beam {
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 65%
+  );
+  animation: ambientSweep 28s ease-in-out infinite alternate;
+  opacity: 0.45;
+}
+
+.dark .ambient-beam {
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(251, 113, 133, 0.09) 50%,
+    transparent 62%
+  );
+  opacity: 0.7;
+}
+
+@keyframes ambientSweep {
   0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(70px, 45px, 0) scale(1.08);
+    transform: translate3d(-18%, -4%, 0) rotate(-6deg);
   }
   100% {
-    transform: translate3d(-30px, 75px, 0) scale(0.96);
+    transform: translate3d(18%, 4%, 0) rotate(-6deg);
   }
 }
 
-@keyframes ambientDrift2 {
+/* Calm, continuous aurora ribbon motion */
+@keyframes ribbonFloat1 {
   0% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
   }
   50% {
-    transform: translate3d(-80px, 55px, 0) scale(1.06);
+    transform: translate3d(90px, 50px, 0) scale(1.1) rotate(6deg);
   }
   100% {
-    transform: translate3d(-25px, -45px, 0) scale(0.95);
+    transform: translate3d(-45px, 85px, 0) scale(0.95) rotate(-4deg);
   }
 }
 
-@keyframes ambientDrift3 {
+@keyframes ribbonFloat2 {
   0% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
   }
   50% {
-    transform: translate3d(60px, -60px, 0) scale(1.1);
+    transform: translate3d(-100px, 60px, 0) scale(1.08) rotate(-7deg);
   }
   100% {
-    transform: translate3d(-55px, -25px, 0) scale(0.97);
+    transform: translate3d(-30px, -55px, 0) scale(0.94) rotate(5deg);
   }
 }
 
-.ambient-orb-1 {
-  animation: ambientDrift1 26s ease-in-out infinite alternate;
+@keyframes ribbonFloat3 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(80px, -65px, 0) scale(1.12) rotate(5deg);
+  }
+  100% {
+    transform: translate3d(-70px, -25px, 0) scale(0.96) rotate(-5deg);
+  }
 }
 
-.ambient-orb-2 {
-  animation: ambientDrift2 32s ease-in-out infinite alternate;
+.ambient-ribbon-1 {
+  animation: ribbonFloat1 22s ease-in-out infinite alternate;
 }
 
-.ambient-orb-3 {
-  animation: ambientDrift3 38s ease-in-out infinite alternate;
+.ambient-ribbon-2 {
+  animation: ribbonFloat2 28s ease-in-out infinite alternate;
+}
+
+.ambient-ribbon-3 {
+  animation: ribbonFloat3 34s ease-in-out infinite alternate;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ambient-orb-1,
-  .ambient-orb-2,
-  .ambient-orb-3 {
+  .ambient-beam,
+  .ambient-ribbon-1,
+  .ambient-ribbon-2,
+  .ambient-ribbon-3 {
     animation: none;
   }
 }
@@ -101,6 +139,6 @@ body {
   body,
   .dark body {
     background-color: #ffffff;
-    color: #1c1917;
+    color: #181512;
   }
 }

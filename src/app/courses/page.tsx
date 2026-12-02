@@ -1,11 +1,13 @@
 import AmbientBackdrop from "@/components/AmbientBackdrop";
 import CourseCard from "@/components/CourseCard";
 import {
+  CatalogViewShell,
   FilterEmptyState,
-  FilterToolbar,
+  LiveNavPill,
   LoadTrackerProvider,
-  StudyLoadSlip,
-  WeeklySchedule,
+  StudioCommandStrip,
+  TimetableAndSlipPanel,
+  WorkspaceSwitchBar,
 } from "@/components/LoadTrackerProvider";
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -31,85 +33,87 @@ export default function CoursesPage() {
   );
 
   return (
-    <div className="relative min-h-screen text-[#1C1917] transition-colors duration-300 dark:text-stone-100">
+    <div className="relative min-h-screen text-[#181512] transition-colors duration-300 dark:text-stone-100">
       <AmbientBackdrop />
 
-      {/* Minimal Top Bar */}
-      <nav
-        aria-label="Academic workspace navigation"
-        className="border-b border-[#E6DFD5]/80 bg-white/70 backdrop-blur-md dark:border-white/10 dark:bg-stone-950/65 print:hidden"
-      >
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2.5 text-xs font-semibold text-[#575049] dark:text-stone-400">
-            <span
-              className="h-2.5 w-2.5 rounded-full bg-[#7C1D2A] dark:bg-[#FB7185]"
-              aria-hidden="true"
-            />
-            <span className="font-bold text-[#1C1917] dark:text-white">
-              CIT-U
-            </span>
-            <span className="text-[#C7BEB2] dark:text-stone-700">/</span>
-            <span>BS Computer Engineering</span>
-          </div>
-
-          <div className="flex items-center gap-2.5">
-            <span className="hidden sm:inline-flex font-mono text-[11px] font-medium text-[#8A7F75] dark:text-stone-400">
-              AY 2026–2027 · 1st Sem
-            </span>
-            <ThemeToggle />
-          </div>
-        </div>
-      </nav>
-
-      <main className="mx-auto w-full max-w-6xl px-4 py-9 sm:px-6 sm:py-12">
-        <header className="mb-8 max-w-2xl">
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1C1917] dark:text-white text-balance">
-            Course Load Planner
-          </h1>
-          <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#575049] dark:text-stone-400">
-            Choose sections, manage your active CIT-U CPE study load, resolve
-            schedule conflicts automatically, and export your weekly timetable.
-          </p>
-        </header>
-
-        <LoadTrackerProvider courses={courses}>
-          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-            <div>
-              <FilterToolbar totalCourses={courses.length} />
-
-              <section
-                aria-label="Available CPE courses"
-                className="grid grid-cols-1 gap-4 sm:grid-cols-2"
-              >
-                {courses.map((course) => (
-                  <CourseCard
-                    key={course.id}
-                    code={course.code}
-                    title={course.title}
-                    units={course.units}
-                  />
-                ))}
-                <FilterEmptyState courses={courses} />
-              </section>
+      <LoadTrackerProvider courses={courses}>
+        {/* Sticky Floating Glass Top Bar */}
+        <nav
+          aria-label="Academic workspace navigation"
+          className="sticky top-0 z-30 border-b border-[#E4DDD2]/80 bg-[#F7F4EF]/75 backdrop-blur-xl dark:border-white/10 dark:bg-[#09080A]/75 print:hidden"
+        >
+          <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+            <div className="flex items-center gap-2.5 text-xs font-semibold text-[#575049] dark:text-stone-400">
+              <span
+                className="h-2.5 w-2.5 rounded-full bg-[#881337] dark:bg-[#FB7185]"
+                aria-hidden="true"
+              />
+              <span className="font-bold text-[#181512] dark:text-white">
+                CIT-U
+              </span>
+              <span className="text-[#C7BEB2] dark:text-stone-700">/</span>
+              <span className="truncate">BS Computer Engineering</span>
             </div>
 
-            <StudyLoadSlip
-              totalAvailableUnits={totalAvailableUnits}
-              totalCourses={courses.length}
-            />
+            <div className="flex items-center gap-2">
+              <LiveNavPill totalAvailableUnits={totalAvailableUnits} />
+              <ThemeToggle />
+            </div>
           </div>
+        </nav>
 
-          <WeeklySchedule />
-        </LoadTrackerProvider>
+        {/* Centered Single-Flow Studio Container */}
+        <main className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+          <header className="mx-auto mb-8 max-w-2xl text-center">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#181512] dark:text-white text-balance">
+              Course Load Planner
+            </h1>
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#575049] dark:text-stone-400">
+              Plan your CIT-U CPE semester in one calm workspace — pick
+              sections, detect and auto-resolve conflicts, and export your live
+              weekly schedule.
+            </p>
+          </header>
 
-        <footer className="mt-12 flex flex-col gap-2 border-t border-[#E6DFD5]/80 pt-5 text-xs text-[#8A7F75] dark:border-white/10 dark:text-stone-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            Cebu Institute of Technology – University · CPEPE361 Course Load
-            Planner
-          </p>
-          <p className="font-mono">Next.js App Router · TypeScript</p>
-        </footer>
-      </main>
+          {/* Horizontal Live Command Strip */}
+          <StudioCommandStrip
+            totalAvailableUnits={totalAvailableUnits}
+            totalCourses={courses.length}
+          />
+
+          {/* Clean View Switcher + Search/Filter/Sort */}
+          <WorkspaceSwitchBar totalCourses={courses.length} />
+
+          {/* Course Catalog View (2x2 Spacious Grid, Server-Mapped) */}
+          <CatalogViewShell>
+            <section
+              aria-label="Available CPE courses"
+              className="grid grid-cols-1 gap-5 sm:grid-cols-2"
+            >
+              {courses.map((course) => (
+                <CourseCard
+                  key={course.id}
+                  code={course.code}
+                  title={course.title}
+                  units={course.units}
+                />
+              ))}
+              <FilterEmptyState courses={courses} />
+            </section>
+          </CatalogViewShell>
+
+          {/* Timetable & Study Load Slip View */}
+          <TimetableAndSlipPanel totalAvailableUnits={totalAvailableUnits} />
+
+          <footer className="mt-14 flex flex-col items-center justify-between gap-2 border-t border-[#E4DDD2]/80 pt-6 text-xs text-[#8A7F75] dark:border-white/10 dark:text-stone-500 sm:flex-row">
+            <p>
+              Cebu Institute of Technology – University · CPEPE361 Course Load
+              Planner
+            </p>
+            <p className="font-mono">AY 2026–2027 · Next.js &amp; TypeScript</p>
+          </footer>
+        </main>
+      </LoadTrackerProvider>
     </div>
   );
 }
