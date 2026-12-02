@@ -6,6 +6,12 @@
 }
 
 body {
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: #faf8f5;
+  color: #1c1917;
+  caret-color: #7c1d2a;
+}
+
+::selection {
+  background-color: rgba(124, 29, 42, 0.16);
+  color: #1c1917;
 }
