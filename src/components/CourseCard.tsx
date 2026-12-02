@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useLoadTracker } from "@/components/LoadTrackerProvider";
-import { COURSE_META } from "@/data/courseMeta";
+import { COURSE_META, getSection } from "@/data/courseMeta";
 
 interface CourseCardProps {
   code: string;
@@ -12,14 +12,33 @@ interface CourseCardProps {
 
 export default function CourseCard({ code, title, units }: CourseCardProps) {
   const [isEnrolled, setIsEnrolled] = useState(false);
-  const { searchQuery, statusFilter, updateCourseEnrollment } = useLoadTracker();
-
   const meta = COURSE_META[code];
+  const [selectedSectionId, setSelectedSectionId] = useState(
+    meta?.sections[0]?.id ?? "H1"
+  );
+
+  const {
+    searchQuery,
+    statusFilter,
+    getSortOrder,
+    setHoveredCode,
+    updateCourseEnrollment,
+    updateCourseSection,
+  } = useLoadTracker();
+
+  const activeSection = getSection(code, selectedSectionId);
 
   const handleToggle = () => {
     const nextEnrolled = !isEnrolled;
     setIsEnrolled(nextEnrolled);
-    updateCourseEnrollment(code, title, units, nextEnrolled);
+    updateCourseEnrollment(code, title, units, selectedSectionId, nextEnrolled);
+  };
+
+  const handleSelectSection = (sectionId: string) => {
+    setSelectedSectionId(sectionId);
+    if (isEnrolled) {
+      updateCourseSection(code, sectionId);
+    }
   };
 
   if (statusFilter === "enrolled" && !isEnrolled) {
@@ -30,12 +49,19 @@ export default function CourseCard({ code, title, units }: CourseCardProps) {
   }
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
+  const matchesSection =
+    meta?.sections.some(
+      (s) =>
+        s.id.toLowerCase().includes(normalizedQuery) ||
+        s.room.toLowerCase().includes(normalizedQuery) ||
+        s.instructor.toLowerCase().includes(normalizedQuery)
+    ) ?? false;
+
   const matchesSearch =
     normalizedQuery === "" ||
     code.toLowerCase().includes(normalizedQuery) ||
     title.toLowerCase().includes(normalizedQuery) ||
-    (meta?.room.toLowerCase().includes(normalizedQuery) ?? false) ||
-    (meta?.instructor.toLowerCase().includes(normalizedQuery) ?? false);
+    matchesSection;
 
   if (!matchesSearch) {
     return null;
@@ -43,61 +69,88 @@ export default function CourseCard({ code, title, units }: CourseCardProps) {
 
   return (
     <article
+      style={{ order: getSortOrder(code) }}
+      onMouseEnter={() => setHoveredCode(code)}
+      onMouseLeave={() => setHoveredCode(null)}
       className={`flex flex-col justify-between rounded-2xl border p-5 transition-all duration-200 ${
         isEnrolled
-          ? "border-[#7C1D2A]/45 bg-[#FFFDFB] shadow-[0_4px_16px_rgba(124,29,42,0.08)]"
-          : "border-[#E6DFD5] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:border-[#CFC5B8]"
+          ? "border-[#7C1D2A]/45 bg-[#FFFDFB] shadow-[0_6px_22px_rgba(124,29,42,0.08)]"
+          : "border-[#E6DFD5] bg-white shadow-[0_1px_3px_rgba(28,25,23,0.04)] hover:border-[#CFC5B8] hover:shadow-[0_4px_14px_rgba(28,25,23,0.05)]"
       }`}
     >
       <div>
+        {/* Top Row: Course Code + Units */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center rounded-lg border border-[#E6DFD5] bg-[#FAF8F5] px-2.5 py-1 font-mono text-xs font-bold tracking-wide text-[#1C1917]">
               {code}
             </span>
-            {meta && (
-              <span className="inline-flex items-center rounded-md bg-[#7C1D2A] px-2 py-0.5 font-mono text-[11px] font-semibold text-white">
-                {meta.section}
+            {isEnrolled && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/80 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-900">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-emerald-600"
+                  aria-hidden="true"
+                />
+                Active Load
               </span>
             )}
           </div>
 
-          <div className="text-right shrink-0">
-            <p className="text-sm font-bold text-[#1C1917] tabular-nums">
+          <div className="shrink-0 text-right">
+            <p className="text-sm font-extrabold text-[#1C1917] tabular-nums">
               {units} {units === 1 ? "Unit" : "Units"}
             </p>
             {meta && (
-              <p className="font-mono text-[11px] text-[#8A7F75] tabular-nums">
+              <p className="font-mono text-[11px] font-medium text-[#8A7F75] tabular-nums">
                 {meta.lecUnits}L · {meta.labUnits}LAB
               </p>
             )}
           </div>
         </div>
 
-        <h2 className="mt-3.5 text-lg font-bold leading-snug tracking-tight text-[#1C1917]">
+        {/* Course Title */}
+        <h2 className="mt-3 text-[17px] font-bold leading-snug tracking-tight text-[#1C1917]">
           {title}
         </h2>
 
-        <div className="mt-2 min-h-6 flex flex-wrap items-center gap-2">
-          {isEnrolled ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/80 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-900">
-              <span
-                className="h-1.5 w-1.5 rounded-full bg-emerald-600"
-                aria-hidden="true"
-              />
-              Active Load
-            </span>
-          ) : (
-            <span className="inline-flex items-center text-xs font-medium text-[#8A7F75]">
-              Available for enrollment
-            </span>
-          )}
-          {meta && (
-            <span className="text-xs text-[#8A7F75]">· {meta.category}</span>
-          )}
-        </div>
-
+        {/* Interactive Section Picker (H1 / H2) */}
         {meta && (
+          <div className="mt-3.5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8A7F75]">
+              Pick Section ({meta.sections.length} Available)
+            </p>
+            <div className="mt-1.5 flex flex-wrap gap-2">
+              {meta.sections.map((sec) => {
+                const isSelected = sec.id === selectedSectionId;
+                return (
+                  <button
+                    key={sec.id}
+                    type="button"
+                    onClick={() => handleSelectSection(sec.id)}
+                    aria-pressed={isSelected}
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold transition-all cursor-pointer tabular-nums ${
+                      isSelected
+                        ? "border-[#7C1D2A] bg-[#7C1D2A] text-white shadow-xs"
+                        : "border-[#E6DFD5] bg-[#FAF8F5] text-[#575049] hover:border-[#C7BEB2] hover:bg-white"
+                    }`}
+                  >
+                    <span>{sec.id}</span>
+                    <span
+                      className={`text-[10px] ${
+                        isSelected ? "text-white/80" : "text-[#8A7F75]"
+                      }`}
+                    >
+                      {sec.seatsTaken}/{sec.seatsMax}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Active Section Schedule & Room Metadata */}
+        {activeSection && (
           <div className="mt-3.5 space-y-1.5 rounded-xl border border-[#EFEAE2] bg-[#FAF8F5] px-3.5 py-2.5 text-xs text-[#575049]">
             <div className="flex items-center gap-2">
               <svg
@@ -111,8 +164,8 @@ export default function CourseCard({ code, title, units }: CourseCardProps) {
                 <circle cx="10" cy="10" r="7" />
                 <path d="M10 6.5V10l2.5 1.5" strokeLinecap="round" />
               </svg>
-              <span className="font-medium text-[#1C1917]">
-                {meta.scheduleLabel}
+              <span className="font-semibold text-[#1C1917]">
+                {activeSection.scheduleLabel}
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#6B625A]">
@@ -131,7 +184,7 @@ export default function CourseCard({ code, title, units }: CourseCardProps) {
                   />
                   <circle cx="10" cy="8" r="1.8" />
                 </svg>
-                {meta.room}
+                {activeSection.room}
               </span>
               <span className="inline-flex items-center gap-1">
                 <svg
@@ -148,13 +201,26 @@ export default function CourseCard({ code, title, units }: CourseCardProps) {
                     strokeLinecap="round"
                   />
                 </svg>
-                {meta.instructor}
+                {activeSection.instructor}
               </span>
             </div>
           </div>
         )}
+
+        {meta && (
+          <div className="mt-3 flex items-center justify-between text-[11px] text-[#8A7F75]">
+            <span>
+              Pre-req:{" "}
+              <span className="rounded border border-[#E6DFD5] bg-[#FAF8F5] px-1.5 py-0.5 font-mono font-semibold text-[#575049]">
+                {meta.prereq}
+              </span>
+            </span>
+            <span>{meta.category}</span>
+          </div>
+        )}
       </div>
 
+      {/* Enroll / Drop Toggle Button (Exact Required Ternary Labels) */}
       <button
         type="button"
         onClick={handleToggle}

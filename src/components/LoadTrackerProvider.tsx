@@ -7,6 +7,7 @@ import {
   FULL_DAY_NAME,
   detectScheduleConflicts,
   formatHour,
+  getSection,
   type DayOfWeek,
 } from "@/data/courseMeta";
 
@@ -14,11 +15,13 @@ export interface EnrolledCourseEntry {
   code: string;
   title: string;
   units: number;
+  sectionId: string;
 }
 
 export type StatusFilter = "all" | "enrolled" | "available";
+export type SortOption = "default" | "units-desc" | "units-asc" | "code-asc";
 
-interface CourseSummaryItem {
+export interface CourseSummaryItem {
   id: string;
   code: string;
   title: string;
@@ -31,19 +34,28 @@ interface LoadTrackerContextValue {
   setSearchQuery: (query: string) => void;
   statusFilter: StatusFilter;
   setStatusFilter: (filter: StatusFilter) => void;
+  sortBy: SortOption;
+  setSortBy: (sort: SortOption) => void;
+  hoveredCode: string | null;
+  setHoveredCode: (code: string | null) => void;
+  getSortOrder: (code: string) => number;
   updateCourseEnrollment: (
     code: string,
     title: string,
     units: number,
+    sectionId: string,
     enrolled: boolean
   ) => void;
+  updateCourseSection: (code: string, sectionId: string) => void;
 }
 
 const LoadTrackerContext = createContext<LoadTrackerContextValue | null>(null);
 
 export function LoadTrackerProvider({
+  courses,
   children,
 }: {
+  courses: CourseSummaryItem[];
   children: React.ReactNode;
 }) {
   const [enrolledCourses, setEnrolledCourses] = useState<
@@ -51,13 +63,21 @@ export function LoadTrackerProvider({
   >({});
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [sortBy, setSortBy] = useState<SortOption>("default");
+  const [hoveredCode, setHoveredCode] = useState<string | null>(null);
 
   const updateCourseEnrollment = useCallback(
-    (code: string, title: string, units: number, enrolled: boolean) => {
+    (
+      code: string,
+      title: string,
+      units: number,
+      sectionId: string,
+      enrolled: boolean
+    ) => {
       setEnrolledCourses((prev) => {
         const next = { ...prev };
         if (enrolled) {
-          next[code] = { code, title, units };
+          next[code] = { code, title, units, sectionId };
         } else {
           delete next[code];
         }
@@ -65,6 +85,33 @@ export function LoadTrackerProvider({
       });
     },
     []
+  );
+
+  const updateCourseSection = useCallback((code: string, sectionId: string) => {
+    setEnrolledCourses((prev) => {
+      if (!prev[code]) return prev;
+      return {
+        ...prev,
+        [code]: { ...prev[code], sectionId },
+      };
+    });
+  }, []);
+
+  const sortedCodes = [...courses]
+    .sort((a, b) => {
+      if (sortBy === "units-desc") return b.units - a.units || a.code.localeCompare(b.code);
+      if (sortBy === "units-asc") return a.units - b.units || a.code.localeCompare(b.code);
+      if (sortBy === "code-asc") return a.code.localeCompare(b.code);
+      return 0;
+    })
+    .map((c) => c.code);
+
+  const getSortOrder = useCallback(
+    (code: string) => {
+      const idx = sortedCodes.indexOf(code);
+      return idx === -1 ? 0 : idx;
+    },
+    [sortedCodes]
   );
 
   return (
@@ -75,7 +122,13 @@ export function LoadTrackerProvider({
         setSearchQuery,
         statusFilter,
         setStatusFilter,
+        sortBy,
+        setSortBy,
+        hoveredCode,
+        setHoveredCode,
+        getSortOrder,
         updateCourseEnrollment,
+        updateCourseSection,
       }}
     >
       {children}
@@ -91,17 +144,15 @@ export function useLoadTracker() {
   return ctx;
 }
 
-export function FilterToolbar({
-  totalCourses,
-}: {
-  totalCourses: number;
-}) {
+export function FilterToolbar({ totalCourses }: { totalCourses: number }) {
   const {
     enrolledCourses,
     searchQuery,
     setSearchQuery,
     statusFilter,
     setStatusFilter,
+    sortBy,
+    setSortBy,
   } = useLoadTracker();
 
   const enrolledCount = Object.keys(enrolledCourses).length;
@@ -114,74 +165,99 @@ export function FilterToolbar({
   ];
 
   return (
-    <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-[#E6DFD5] bg-white p-3.5 shadow-[0_1px_2px_rgba(28,25,23,0.04)] sm:flex-row sm:items-center sm:justify-between">
-      <div className="relative flex-1">
-        <label htmlFor="course-search" className="sr-only">
-          Search courses by code, title, room, or instructor
-        </label>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 20 20"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.8}
-          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A7F75]"
-        >
-          <circle cx="9" cy="9" r="6" />
-          <path d="m13.5 13.5 3.5 3.5" strokeLinecap="round" />
-        </svg>
-        <input
-          id="course-search"
-          type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Filter by code, title, room, or instructor..."
-          className="w-full rounded-xl border border-[#E6DFD5] bg-[#FAF8F5] py-2 pl-9 pr-16 text-sm text-[#1C1917] placeholder:text-[#8A7F75] transition-colors focus:border-[#7C1D2A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7C1D2A]/15"
-        />
-        {searchQuery.trim() !== "" && (
-          <button
-            type="button"
-            onClick={() => setSearchQuery("")}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-xs font-semibold text-[#6B625A] transition-colors hover:bg-[#EFEAE2] hover:text-[#1C1917] cursor-pointer"
+    <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-[#E6DFD5] bg-white p-3.5 shadow-[0_2px_8px_rgba(28,25,23,0.03)]">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+        <div className="relative flex-1">
+          <label htmlFor="course-search" className="sr-only">
+            Search courses by code, title, room, or instructor
+          </label>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.8}
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A7F75]"
           >
-            Clear
-          </button>
-        )}
+            <circle cx="9" cy="9" r="6" />
+            <path d="m13.5 13.5 3.5 3.5" strokeLinecap="round" />
+          </svg>
+          <input
+            id="course-search"
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search code, title, room, or instructor..."
+            className="w-full rounded-xl border border-[#E6DFD5] bg-[#FAF8F5] py-2 pl-9 pr-16 text-sm text-[#1C1917] placeholder:text-[#8A7F75] transition-colors focus:border-[#7C1D2A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7C1D2A]/15"
+          />
+          {searchQuery.trim() !== "" && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-xs font-semibold text-[#6B625A] transition-colors hover:bg-[#EFEAE2] hover:text-[#1C1917] cursor-pointer"
+            >
+              Clear
+            </button>
+          )}
+        </div>
+
+        <div className="flex items-center gap-2 sm:shrink-0">
+          <label htmlFor="course-sort" className="sr-only">
+            Sort courses
+          </label>
+          <select
+            id="course-sort"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as SortOption)}
+            className="w-full sm:w-auto rounded-xl border border-[#E6DFD5] bg-[#FAF8F5] px-3 py-2 text-xs font-semibold text-[#1C1917] transition-colors focus:border-[#7C1D2A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7C1D2A]/15 cursor-pointer"
+          >
+            <option value="default">Sort: Curriculum Order</option>
+            <option value="units-desc">Sort: Units (High → Low)</option>
+            <option value="units-asc">Sort: Units (Low → High)</option>
+            <option value="code-asc">Sort: Course Code (A–Z)</option>
+          </select>
+        </div>
       </div>
 
-      <div
-        role="tablist"
-        aria-label="Filter courses by enrollment status"
-        className="grid grid-cols-3 rounded-xl bg-[#F3EFE9] p-1 sm:flex sm:shrink-0"
-      >
-        {tabs.map((tab) => {
-          const active = statusFilter === tab.key;
-          return (
-            <button
-              key={tab.key}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setStatusFilter(tab.key)}
-              className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                active
-                  ? "bg-white text-[#1C1917] shadow-[0_1px_2px_rgba(28,25,23,0.08)]"
-                  : "text-[#6B625A] hover:text-[#1C1917]"
-              }`}
-            >
-              <span>{tab.label}</span>
-              <span
-                className={`tabular-nums rounded-full px-1.5 py-0.2 text-[11px] ${
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#F3EFE9] pt-2.5">
+        <div
+          role="tablist"
+          aria-label="Filter courses by enrollment status"
+          className="grid w-full grid-cols-3 rounded-xl bg-[#F3EFE9] p-1 sm:flex sm:w-auto"
+        >
+          {tabs.map((tab) => {
+            const active = statusFilter === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setStatusFilter(tab.key)}
+                className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   active
-                    ? "bg-[#7C1D2A]/10 text-[#7C1D2A]"
-                    : "bg-[#E6DFD5]/80 text-[#6B625A]"
+                    ? "bg-white text-[#1C1917] shadow-[0_1px_2px_rgba(28,25,23,0.08)]"
+                    : "text-[#6B625A] hover:text-[#1C1917]"
                 }`}
               >
-                {tab.count}
-              </span>
-            </button>
-          );
-        })}
+                <span>{tab.label}</span>
+                <span
+                  className={`tabular-nums rounded-full px-1.5 py-0.2 text-[11px] ${
+                    active
+                      ? "bg-[#7C1D2A]/10 text-[#7C1D2A]"
+                      : "bg-[#E6DFD5]/80 text-[#6B625A]"
+                  }`}
+                >
+                  {tab.count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <p className="hidden text-[11px] text-[#8A7F75] sm:block">
+          Tip: Switch <span className="font-mono font-semibold text-[#575049]">H1 / H2</span> sections to preview schedule conflicts
+        </p>
       </div>
     </div>
   );
@@ -208,25 +284,32 @@ export function FilterEmptyState({
     if (q === "") return true;
 
     const meta = COURSE_META[course.code];
+    const matchesSection =
+      meta?.sections.some(
+        (s) =>
+          s.id.toLowerCase().includes(q) ||
+          s.room.toLowerCase().includes(q) ||
+          s.instructor.toLowerCase().includes(q)
+      ) ?? false;
+
     return (
       course.code.toLowerCase().includes(q) ||
       course.title.toLowerCase().includes(q) ||
-      (meta?.room.toLowerCase().includes(q) ?? false) ||
-      (meta?.instructor.toLowerCase().includes(q) ?? false)
+      matchesSection
     );
   }).length;
 
   if (visibleCount > 0) return null;
 
   return (
-    <div className="col-span-full flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#D8CFC3] bg-white/70 px-6 py-12 text-center">
+    <div className="col-span-full flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#D8CFC3] bg-white/80 px-6 py-12 text-center">
       <p className="text-sm font-semibold text-[#1C1917]">
-        No courses match your current view
+        No courses match your current filter
       </p>
       <p className="mt-1 max-w-sm text-xs text-[#6B625A]">
         {statusFilter === "enrolled"
-          ? "You have not enrolled in any courses yet. Switch back to All courses and click Enroll Now."
-          : "Try clearing your search term or switching the status filter."}
+          ? "Your study load is currently empty. Switch to All courses and click Enroll Now on any subject."
+          : "Try clearing your search query or switching back to All courses."}
       </p>
       <button
         type="button"
@@ -249,7 +332,7 @@ export function StudyLoadSlip({
   totalAvailableUnits: number;
   totalCourses: number;
 }) {
-  const { enrolledCourses } = useLoadTracker();
+  const { enrolledCourses, setHoveredCode } = useLoadTracker();
   const [copied, setCopied] = useState(false);
 
   const enrolledList = Object.values(enrolledCourses);
@@ -264,26 +347,41 @@ export function StudyLoadSlip({
     (sum, c) => sum + (COURSE_META[c.code]?.labUnits ?? 0),
     0
   );
-  const weeklyHours = enrolledList.reduce((sum, c) => {
-    const slots = COURSE_META[c.code]?.slots ?? [];
-    const courseHrs = slots.reduce(
-      (s, slot) => s + (slot.endHour - slot.startHour),
-      0
-    );
-    return sum + courseHrs;
-  }, 0);
+
+  const hoursByDay: Record<DayOfWeek, number> = {
+    Mon: 0,
+    Tue: 0,
+    Wed: 0,
+    Thu: 0,
+    Fri: 0,
+  };
+
+  enrolledList.forEach((c) => {
+    const section = getSection(c.code, c.sectionId);
+    section?.slots.forEach((slot) => {
+      hoursByDay[slot.day] += slot.endHour - slot.startHour;
+    });
+  });
+
+  const weeklyHours = DAYS.reduce((sum, d) => sum + hoursByDay[d], 0);
+  const maxDayHours = Math.max(4, ...DAYS.map((d) => hoursByDay[d]));
 
   const progressPercent =
     totalAvailableUnits > 0
       ? Math.round((enrolledUnits / totalAvailableUnits) * 100)
       : 0;
 
-  const conflicts = detectScheduleConflicts(enrolledList.map((c) => c.code));
+  const conflicts = detectScheduleConflicts(
+    enrolledList.map((c) => ({ code: c.code, sectionId: c.sectionId }))
+  );
 
   let statusLabel = "Empty Slip";
   let statusClass = "border-[#E6DFD5] bg-[#FAF8F5] text-[#6B625A]";
 
-  if (enrolledUnits > 0 && enrolledUnits < 6) {
+  if (conflicts.length > 0) {
+    statusLabel = "Conflict";
+    statusClass = "border-rose-300 bg-rose-50 text-rose-900";
+  } else if (enrolledUnits > 0 && enrolledUnits < 6) {
     statusLabel = "Light Load";
     statusClass = "border-amber-300/80 bg-amber-50 text-amber-900";
   } else if (enrolledUnits >= 6 && enrolledUnits < totalAvailableUnits) {
@@ -297,12 +395,15 @@ export function StudyLoadSlip({
   const handleCopySlip = async () => {
     if (enrolledCount === 0) return;
     const lines = [
-      "CIT-U BS Computer Engineering — Study Load Slip",
+      "CIT-U BS Computer Engineering — Study Load Slip (AY 2026-2027)",
       `Total Enrolled: ${enrolledUnits}/${totalAvailableUnits} Units (${enrolledCount} of ${totalCourses} courses) · ${weeklyHours} hrs/wk`,
+      conflicts.length > 0
+        ? `WARNING — Conflicts: ${conflicts.map((c) => c.pairLabel).join("; ")}`
+        : "Schedule Status: Zero Conflicts",
       "",
       ...enrolledList.map((c) => {
-        const meta = COURSE_META[c.code];
-        return `• ${c.code} (${meta?.section ?? "H1"}) — ${c.title} [${c.units}u] | ${meta?.scheduleLabel ?? "TBA"}`;
+        const sec = getSection(c.code, c.sectionId);
+        return `• ${c.code} (${c.sectionId}) — ${c.title} [${c.units}u] | ${sec?.scheduleLabel ?? "TBA"} | ${sec?.room ?? ""}`;
       }),
     ];
     try {
@@ -310,14 +411,14 @@ export function StudyLoadSlip({
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Clipboard API may be blocked in insecure contexts
+      // Clipboard API may be unavailable
     }
   };
 
   return (
     <aside
       aria-label="Study Load Summary Slip"
-      className="rounded-2xl border border-[#E6DFD5] bg-white p-5 shadow-[0_2px_10px_rgba(28,25,23,0.04)] lg:sticky lg:top-6"
+      className="rounded-2xl border border-[#E6DFD5] bg-white p-5 shadow-[0_4px_18px_rgba(28,25,23,0.04)] lg:sticky lg:top-6"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -325,7 +426,7 @@ export function StudyLoadSlip({
             Study Load Slip
           </h2>
           <p className="mt-0.5 text-xs text-[#6B625A]">
-            Live enrollment assessment
+            Live unit assessment &amp; conflict check
           </p>
         </div>
         <span
@@ -335,42 +436,73 @@ export function StudyLoadSlip({
         </span>
       </div>
 
+      {/* Primary Units Readout */}
       <div className="mt-5 flex items-baseline justify-between gap-2">
         <div className="flex items-baseline gap-1.5 tabular-nums">
-          <span className="text-3xl font-bold tracking-tight text-[#1C1917]">
+          <span className="text-3xl font-extrabold tracking-tight text-[#1C1917]">
             {enrolledUnits}
           </span>
-          <span className="text-sm text-[#6B625A]">
+          <span className="text-sm font-medium text-[#6B625A]">
             / {totalAvailableUnits} units
           </span>
         </div>
-        <span className="font-mono text-xs font-medium text-[#6B625A] tabular-nums">
+        <span className="font-mono text-xs font-semibold text-[#575049] tabular-nums">
           {totalLecUnits}L · {totalLabUnits}LAB
         </span>
       </div>
 
       <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#EFEAE2]">
         <div
-          className="h-full rounded-full bg-[#7C1D2A] transition-all duration-300 ease-out"
+          className={`h-full rounded-full transition-all duration-300 ease-out ${
+            conflicts.length > 0 ? "bg-rose-600" : "bg-[#7C1D2A]"
+          }`}
           style={{ width: `${progressPercent}%` }}
         />
       </div>
 
-      <div className="mt-3 flex items-center justify-between text-xs text-[#6B625A] tabular-nums">
+      <div className="mt-2.5 flex items-center justify-between text-xs text-[#6B625A] tabular-nums">
         <span>
-          {enrolledCount} of {totalCourses} courses selected
+          {enrolledCount} of {totalCourses} courses
         </span>
-        <span className="font-medium text-[#1C1917]">
-          {weeklyHours} hrs/wk
-        </span>
+        <span className="font-semibold text-[#1C1917]">{weeklyHours} hrs/wk</span>
       </div>
 
+      {/* Mon-Fri Daily Workload Mini-Bars */}
+      <div className="mt-4 rounded-xl border border-[#EFEAE2] bg-[#FAF8F5] px-3 py-2.5">
+        <div className="flex items-center justify-between text-[11px] font-semibold text-[#6B625A]">
+          <span>Daily Workload Balance</span>
+          <span className="font-mono tabular-nums">{progressPercent}% load</span>
+        </div>
+        <div className="mt-2 grid grid-cols-5 gap-2">
+          {DAYS.map((day) => {
+            const hrs = hoursByDay[day];
+            const barPct = hrs > 0 ? Math.max(18, Math.round((hrs / maxDayHours) * 100)) : 0;
+            return (
+              <div key={day} className="flex flex-col items-center gap-1">
+                <div className="flex h-8 w-full items-end rounded-md bg-[#EFEAE2]/80 p-0.5">
+                  <div
+                    className={`w-full rounded-[4px] transition-all duration-300 ${
+                      hrs > 0 ? "bg-[#7C1D2A]" : "bg-transparent"
+                    }`}
+                    style={{ height: `${barPct}%` }}
+                  />
+                </div>
+                <span className="font-mono text-[10px] font-semibold text-[#6B625A]">
+                  {day}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Live Conflict Detector Banner */}
       {enrolledCount > 0 && (
         <div
-          className={`mt-4 flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium ${
+          className={`mt-4 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-xs ${
             conflicts.length === 0
-              ? "border-emerald-200 bg-emerald-50/70 text-emerald-900"
-              : "border-rose-200 bg-rose-50 text-rose-900"
+              ? "border-emerald-200 bg-emerald-50/75 text-emerald-950"
+              : "border-rose-300 bg-rose-50 text-rose-950"
           }`}
         >
           <svg
@@ -379,7 +511,7 @@ export function StudyLoadSlip({
             fill="none"
             stroke="currentColor"
             strokeWidth={2}
-            className="h-4 w-4 shrink-0"
+            className="mt-0.5 h-4 w-4 shrink-0"
           >
             {conflicts.length === 0 ? (
               <path
@@ -395,60 +527,86 @@ export function StudyLoadSlip({
               />
             )}
           </svg>
-          <span>
-            {conflicts.length === 0
-              ? "Zero schedule conflicts detected"
-              : `Time overlap: ${conflicts.join(", ")}`}
-          </span>
+          <div>
+            {conflicts.length === 0 ? (
+              <p className="font-semibold">Zero schedule conflicts</p>
+            ) : (
+              <>
+                <p className="font-bold">Schedule Conflict Detected</p>
+                <p className="mt-0.5 text-[11px] leading-snug">
+                  {conflicts.map((c) => c.pairLabel).join(", ")} overlap. Switch
+                  one course to another section (H1/H2) to resolve.
+                </p>
+              </>
+            )}
+          </div>
         </div>
       )}
 
+      {/* Selected Courses List */}
       <div className="mt-5 border-t border-[#EFEAE2] pt-4">
         <div className="flex items-center justify-between text-xs font-semibold text-[#6B625A]">
           <span>Selected Courses</span>
-          <span className="tabular-nums">{enrolledCount}</span>
+          <span className="font-mono tabular-nums">{enrolledCount}</span>
         </div>
 
         {enrolledCount === 0 ? (
           <div className="mt-3 rounded-xl border border-dashed border-[#DDD5C9] bg-[#FAF8F5] px-4 py-6 text-center">
-            <p className="text-xs font-medium text-[#575049]">
-              No courses in your study load yet.
+            <p className="text-xs font-semibold text-[#575049]">
+              No courses in your study load yet
             </p>
-            <p className="mt-1 text-xs text-[#8A7F75]">
-              Click <strong className="text-[#1C1917]">Enroll Now</strong> on
-              any course card to add it here and plot your schedule.
+            <p className="mt-1 text-xs leading-relaxed text-[#8A7F75]">
+              Pick a section and click{" "}
+              <strong className="text-[#1C1917]">Enroll Now</strong> on any card
+              to populate your slip and weekly timetable.
             </p>
           </div>
         ) : (
           <ul className="mt-3 space-y-2">
             {enrolledList.map((course) => {
+              const sec = getSection(course.code, course.sectionId);
               const meta = COURSE_META[course.code];
+              const hasConflict = conflicts.some((c) =>
+                c.codes.includes(course.code)
+              );
               return (
                 <li
                   key={course.code}
-                  className="flex items-start justify-between gap-3 rounded-xl border border-[#EFEAE2] bg-[#FAF8F5] px-3 py-2.5"
+                  onMouseEnter={() => setHoveredCode(course.code)}
+                  onMouseLeave={() => setHoveredCode(null)}
+                  className={`flex items-start justify-between gap-3 rounded-xl border px-3 py-2.5 transition-colors ${
+                    hasConflict
+                      ? "border-rose-300 bg-rose-50/70"
+                      : "border-[#EFEAE2] bg-[#FAF8F5] hover:border-[#D8CFC3]"
+                  }`}
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-xs font-bold text-[#7C1D2A]">
+                      <span
+                        className={`h-2 w-2 rounded-full ${
+                          hasConflict
+                            ? "bg-rose-600"
+                            : (meta?.accentDot ?? "bg-[#7C1D2A]")
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className="font-mono text-xs font-bold text-[#1C1917]">
                         {course.code}
                       </span>
-                      {meta && (
-                        <span className="text-[11px] font-medium text-[#8A7F75]">
-                          {meta.section}
-                        </span>
-                      )}
+                      <span className="rounded bg-white px-1.5 py-0.2 font-mono text-[10px] font-semibold text-[#6B625A] border border-[#E6DFD5]">
+                        {course.sectionId}
+                      </span>
                     </div>
-                    <p className="truncate text-xs font-medium text-[#1C1917]">
+                    <p className="mt-0.5 truncate text-xs font-medium text-[#1C1917]">
                       {course.title}
                     </p>
-                    {meta && (
+                    {sec && (
                       <p className="mt-0.5 text-[11px] text-[#6B625A]">
-                        {meta.scheduleLabel}
+                        {sec.scheduleLabel}
                       </p>
                     )}
                   </div>
-                  <span className="shrink-0 font-mono text-xs font-semibold text-[#1C1917] tabular-nums">
+                  <span className="shrink-0 font-mono text-xs font-bold text-[#1C1917] tabular-nums">
                     {course.units}u
                   </span>
                 </li>
@@ -458,14 +616,15 @@ export function StudyLoadSlip({
         )}
       </div>
 
+      {/* Export Actions */}
       <div className="mt-5 flex gap-2 border-t border-[#EFEAE2] pt-4 print:hidden">
         <button
           type="button"
           onClick={handleCopySlip}
           disabled={enrolledCount === 0}
-          className="flex-1 min-h-10 rounded-xl bg-[#1C1917] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#332E2A] disabled:cursor-not-allowed disabled:bg-[#E6DFD5] disabled:text-[#8A7F75] cursor-pointer"
+          className="flex-1 min-h-10 rounded-xl bg-[#1C1917] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#7C1D2A] disabled:cursor-not-allowed disabled:bg-[#E6DFD5] disabled:text-[#8A7F75] cursor-pointer"
         >
-          {copied ? "Copied Summary" : "Copy Study Load"}
+          {copied ? "Copied to Clipboard" : "Copy Study Load"}
         </button>
         <button
           type="button"
@@ -480,23 +639,34 @@ export function StudyLoadSlip({
   );
 }
 
-const GRID_HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16]; // 8 AM to 4 PM
-const START_HOUR = 8;
-const ROW_HEIGHT = 48; // px per hour
+const COMPACT_HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16]; // 8 AM - 4 PM
+const FULL_HOURS = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]; // 7 AM - 5 PM
+const ROW_HEIGHT = 50;
 
 export function WeeklySchedule() {
-  const { enrolledCourses } = useLoadTracker();
+  const { enrolledCourses, hoveredCode } = useLoadTracker();
+  const [rangeMode, setRangeMode] = useState<"compact" | "full">("compact");
+
   const enrolledList = Object.values(enrolledCourses);
+  const conflicts = detectScheduleConflicts(
+    enrolledList.map((c) => ({ code: c.code, sectionId: c.sectionId }))
+  );
 
   const weeklyHours = enrolledList.reduce((sum, c) => {
-    const slots = COURSE_META[c.code]?.slots ?? [];
-    return sum + slots.reduce((s, slot) => s + (slot.endHour - slot.startHour), 0);
+    const slots = getSection(c.code, c.sectionId)?.slots ?? [];
+    return (
+      sum + slots.reduce((s, slot) => s + (slot.endHour - slot.startHour), 0)
+    );
   }, 0);
+
+  const hoursList = rangeMode === "compact" ? COMPACT_HOURS : FULL_HOURS;
+  const startHour = hoursList[0];
 
   const entriesByDay: Record<
     DayOfWeek,
     {
       code: string;
+      sectionId: string;
       title: string;
       room: string;
       startHour: number;
@@ -504,6 +674,7 @@ export function WeeklySchedule() {
       accentBg: string;
       accentBorder: string;
       accentText: string;
+      hasConflict: boolean;
     }[]
   > = {
     Mon: [],
@@ -515,17 +686,21 @@ export function WeeklySchedule() {
 
   enrolledList.forEach((course) => {
     const meta = COURSE_META[course.code];
-    if (!meta) return;
-    meta.slots.forEach((slot) => {
+    const sec = getSection(course.code, course.sectionId);
+    if (!meta || !sec) return;
+    const hasConflict = conflicts.some((c) => c.codes.includes(course.code));
+    sec.slots.forEach((slot) => {
       entriesByDay[slot.day].push({
         code: course.code,
+        sectionId: course.sectionId,
         title: course.title,
-        room: meta.room,
+        room: sec.room,
         startHour: slot.startHour,
         endHour: slot.endHour,
         accentBg: meta.accentBg,
         accentBorder: meta.accentBorder,
         accentText: meta.accentText,
+        hasConflict,
       });
     });
   });
@@ -537,10 +712,10 @@ export function WeeklySchedule() {
   return (
     <section
       aria-label="Weekly Class Schedule"
-      className="mt-8 rounded-2xl border border-[#E6DFD5] bg-white p-4 sm:p-6 shadow-[0_2px_10px_rgba(28,25,23,0.04)]"
+      className="mt-8 rounded-2xl border border-[#E6DFD5] bg-white p-4 sm:p-6 shadow-[0_4px_18px_rgba(28,25,23,0.04)]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#EFEAE2]">
-        <div className="flex items-center gap-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#EFEAE2]">
+        <div className="flex flex-wrap items-center gap-2.5">
           <svg
             aria-hidden="true"
             viewBox="0 0 20 20"
@@ -555,18 +730,46 @@ export function WeeklySchedule() {
           <h2 className="text-base sm:text-lg font-bold tracking-tight text-[#1C1917]">
             Weekly Class Schedule
           </h2>
+          <span className="inline-flex items-center rounded-full border border-[#E6DFD5] bg-[#FAF8F5] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#575049] tabular-nums">
+            {weeklyHours} hrs/wk
+          </span>
         </div>
-        <span className="inline-flex items-center rounded-full border border-[#E6DFD5] bg-[#FAF8F5] px-3 py-1 font-mono text-xs font-semibold text-[#575049] tabular-nums">
-          {weeklyHours} hrs/wk
-        </span>
+
+        <div
+          role="group"
+          aria-label="Timetable range"
+          className="hidden md:inline-flex rounded-xl bg-[#F3EFE9] p-1 print:hidden"
+        >
+          <button
+            type="button"
+            onClick={() => setRangeMode("compact")}
+            className={`rounded-lg px-3 py-1 text-xs font-semibold transition-all cursor-pointer ${
+              rangeMode === "compact"
+                ? "bg-[#7C1D2A] text-white shadow-xs"
+                : "text-[#6B625A] hover:text-[#1C1917]"
+            }`}
+          >
+            Compact
+          </button>
+          <button
+            type="button"
+            onClick={() => setRangeMode("full")}
+            className={`rounded-lg px-3 py-1 text-xs font-semibold transition-all cursor-pointer ${
+              rangeMode === "full"
+                ? "bg-[#7C1D2A] text-white shadow-xs"
+                : "text-[#6B625A] hover:text-[#1C1917]"
+            }`}
+          >
+            Full Day
+          </button>
+        </div>
       </div>
 
       {/* Mobile Day-by-Day Agenda (zero horizontal scrolling) */}
       <div className="mt-4 space-y-2.5 md:hidden">
         {enrolledList.length === 0 ? (
           <p className="rounded-xl border border-dashed border-[#DDD5C9] bg-[#FAF8F5] px-4 py-6 text-center text-xs text-[#6B625A]">
-            Enroll in any course above to automatically plot your weekly class
-            schedule.
+            Enroll in any course above to plot your weekly class schedule.
           </p>
         ) : (
           DAYS.map((day) => {
@@ -584,11 +787,15 @@ export function WeeklySchedule() {
                   {items.map((item) => (
                     <div
                       key={`${day}-${item.code}`}
-                      className={`rounded-lg border px-3 py-2 ${item.accentBg} ${item.accentBorder} ${item.accentText}`}
+                      className={`rounded-lg border px-3 py-2 ${
+                        item.hasConflict
+                          ? "border-rose-400 bg-rose-50 text-rose-950"
+                          : `${item.accentBg} ${item.accentBorder} ${item.accentText}`
+                      }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-xs font-bold">
-                          {item.code}
+                          {item.code} · {item.sectionId}
                         </span>
                         <span className="font-mono text-[11px] font-medium tabular-nums">
                           {formatHour(item.startHour)} – {formatHour(item.endHour)}
@@ -609,7 +816,7 @@ export function WeeklySchedule() {
 
       {/* Desktop 5-Day Timetable Grid */}
       <div className="mt-4 hidden md:block">
-        <div className="grid grid-cols-[76px_repeat(5,minmax(0,1fr))] border-b border-[#E6DFD5] pb-2 text-xs font-semibold text-[#575049]">
+        <div className="grid grid-cols-[78px_repeat(5,minmax(0,1fr))] border-b border-[#E6DFD5] pb-2 text-xs font-semibold text-[#575049]">
           <div className="pl-1 text-[#8A7F75]">Time</div>
           {DAYS.map((day) => (
             <div key={day} className="text-center">
@@ -618,10 +825,9 @@ export function WeeklySchedule() {
           ))}
         </div>
 
-        <div className="relative grid grid-cols-[76px_repeat(5,minmax(0,1fr))]">
-          {/* Time Column */}
+        <div className="relative grid grid-cols-[78px_repeat(5,minmax(0,1fr))]">
           <div>
-            {GRID_HOURS.map((hour) => (
+            {hoursList.map((hour) => (
               <div
                 key={hour}
                 style={{ height: ROW_HEIGHT }}
@@ -632,14 +838,13 @@ export function WeeklySchedule() {
             ))}
           </div>
 
-          {/* Day Columns */}
           {DAYS.map((day) => (
             <div
               key={day}
               className="relative border-l border-[#EFEAE2]"
-              style={{ height: GRID_HOURS.length * ROW_HEIGHT }}
+              style={{ height: hoursList.length * ROW_HEIGHT }}
             >
-              {GRID_HOURS.map((hour) => (
+              {hoursList.map((hour) => (
                 <div
                   key={hour}
                   style={{ height: ROW_HEIGHT }}
@@ -647,18 +852,38 @@ export function WeeklySchedule() {
                 />
               ))}
 
-              {entriesByDay[day].map((item) => {
-                const top = (item.startHour - START_HOUR) * ROW_HEIGHT + 2;
-                const height = (item.endHour - item.startHour) * ROW_HEIGHT - 4;
+              {entriesByDay[day].map((item, idx) => {
+                const clampedStart = Math.max(startHour, item.startHour);
+                const top = (clampedStart - startHour) * ROW_HEIGHT + 2;
+                const height = Math.max(
+                  36,
+                  (item.endHour - clampedStart) * ROW_HEIGHT - 4
+                );
+                const isHovered = hoveredCode === item.code;
+                const offsetX = item.hasConflict && idx > 0 ? "left-3 right-1" : "inset-x-1.5";
+
                 return (
                   <div
                     key={`${day}-${item.code}`}
                     style={{ top, height }}
-                    className={`absolute inset-x-1.5 overflow-hidden rounded-lg border px-2 py-1.5 transition-all duration-200 ${item.accentBg} ${item.accentBorder} ${item.accentText}`}
+                    className={`absolute ${offsetX} overflow-hidden rounded-lg border px-2 py-1.5 transition-all duration-200 ${
+                      item.hasConflict
+                        ? "border-rose-500 bg-rose-100/95 text-rose-950 shadow-xs"
+                        : `${item.accentBg} ${item.accentBorder} ${item.accentText}`
+                    } ${
+                      isHovered
+                        ? "ring-2 ring-[#7C1D2A] shadow-md scale-[1.01] z-20"
+                        : "z-10"
+                    }`}
                   >
-                    <p className="font-mono text-[11px] font-bold leading-tight">
-                      {item.code}
-                    </p>
+                    <div className="flex items-center justify-between gap-1">
+                      <p className="font-mono text-[11px] font-bold leading-tight">
+                        {item.code}
+                      </p>
+                      <span className="font-mono text-[10px] font-semibold opacity-80">
+                        {item.sectionId}
+                      </span>
+                    </div>
                     <p className="truncate text-[11px] font-semibold leading-snug">
                       {item.title}
                     </p>

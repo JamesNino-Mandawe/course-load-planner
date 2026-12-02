@@ -33,7 +33,7 @@ export default function CoursesPage() {
       {/* Top Academic Utility Bar */}
       <nav
         aria-label="Academic workspace navigation"
-        className="border-b border-[#E6DFD5] bg-white/90 backdrop-blur-xs"
+        className="border-b border-[#E6DFD5] bg-white/90 backdrop-blur-xs print:hidden"
       >
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5 text-xs font-semibold tracking-wide text-[#575049]">
@@ -41,7 +41,7 @@ export default function CoursesPage() {
               className="h-2.5 w-2.5 rounded-full bg-[#7C1D2A]"
               aria-hidden="true"
             />
-            <span className="text-[#1C1917] font-bold">CIT-U</span>
+            <span className="font-bold text-[#1C1917]">CIT-U</span>
             <span className="text-[#C7BEB2]">/</span>
             <span>BS Computer Engineering</span>
             <span className="hidden sm:inline text-[#C7BEB2]">/</span>
@@ -58,19 +58,19 @@ export default function CoursesPage() {
 
       <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
         <header className="mb-7 max-w-2xl">
-          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#1C1917] text-balance">
+          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1C1917] text-balance">
             Course Load Planner
           </h1>
           <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#575049]">
-            Enroll in your CIT-U CPE courses below to build your active study
-            load, check for schedule conflicts, and preview your weekly class
-            timetable in real time.
+            Pick your preferred section for each CIT-U CPE course, enroll to
+            build your active study load, and preview your weekly timetable with
+            live conflict detection.
           </p>
         </header>
 
-        <LoadTrackerProvider>
-          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-            {/* Left Column: Search/Filter Toolbar + 4 Course Cards */}
+        <LoadTrackerProvider courses={courses}>
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_350px]">
+            {/* Left Column: Search/Sort/Filter Toolbar + 4 Course Cards */}
             <div>
               <FilterToolbar totalCourses={courses.length} />
 
@@ -103,8 +103,8 @@ export default function CoursesPage() {
 
         <footer className="mt-10 flex flex-col gap-2 border-t border-[#E6DFD5] pt-5 text-xs text-[#8A7F75] sm:flex-row sm:items-center sm:justify-between">
           <p>
-            Cebu Institute of Technology – University · CPEPE361 Course Load
-            Planner
+            Cebu Institute of Technology – University · BS Computer Engineering
+            Study Load Planner
           </p>
           <p className="font-mono">Next.js App Router · TypeScript</p>
         </footer>
