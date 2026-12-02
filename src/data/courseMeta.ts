@@ -7,7 +7,7 @@ export interface ScheduleSlot {
 }
 
 export interface SectionOption {
-  id: string; // e.g. "H1" or "H2"
+  id: string; // "H1" | "H2"
   seatsTaken: number;
   seatsMax: number;
   scheduleLabel: string;
@@ -21,9 +21,8 @@ export interface CourseMeta {
   labUnits: number;
   category: string;
   prereq: string;
-  accentBg: string;
-  accentBorder: string;
-  accentText: string;
+  accentLight: string;
+  accentDark: string;
   accentDot: string;
   sections: SectionOption[];
 }
@@ -34,17 +33,16 @@ export const COURSE_META: Record<string, CourseMeta> = {
     labUnits: 1,
     category: "Core Software Lab",
     prereq: "ES085",
-    accentBg: "bg-[#7C1D2A]/10",
-    accentBorder: "border-[#7C1D2A]/35",
-    accentText: "text-[#5E121D]",
-    accentDot: "bg-[#7C1D2A]",
+    accentLight: "bg-[#7C1D2A]/10 border-[#7C1D2A]/30 text-[#5E121D]",
+    accentDark: "dark:bg-[#E11D48]/18 dark:border-[#FB7185]/35 dark:text-[#FFE4E6]",
+    accentDot: "bg-[#7C1D2A] dark:bg-[#FB7185]",
     sections: [
       {
         id: "H1",
         seatsTaken: 24,
         seatsMax: 40,
-        scheduleLabel: "Mon / Thu · 1:30 PM – 3:00 PM",
-        room: "GLE 603 / Lab 702",
+        scheduleLabel: "Mon / Thu · 1:30 – 3:00 PM",
+        room: "GLE 603",
         instructor: "Engr. M. Tampus",
         slots: [
           { day: "Mon", startHour: 13.5, endHour: 15.0 },
@@ -55,8 +53,8 @@ export const COURSE_META: Record<string, CourseMeta> = {
         id: "H2",
         seatsTaken: 31,
         seatsMax: 40,
-        scheduleLabel: "Mon / Thu · 3:30 PM – 5:00 PM",
-        room: "GLE 605 / Lab 702",
+        scheduleLabel: "Mon / Thu · 3:30 – 5:00 PM",
+        room: "GLE 605",
         instructor: "Engr. M. Tampus",
         slots: [
           { day: "Mon", startHour: 15.5, endHour: 17.0 },
@@ -70,17 +68,16 @@ export const COURSE_META: Record<string, CourseMeta> = {
     labUnits: 1,
     category: "Design Studio",
     prereq: "CPEPE361",
-    accentBg: "bg-amber-500/14",
-    accentBorder: "border-amber-600/35",
-    accentText: "text-amber-950",
-    accentDot: "bg-amber-600",
+    accentLight: "bg-amber-500/12 border-amber-600/30 text-amber-950",
+    accentDark: "dark:bg-amber-400/15 dark:border-amber-300/35 dark:text-amber-100",
+    accentDot: "bg-amber-600 dark:bg-amber-400",
     sections: [
       {
         id: "H1",
         seatsTaken: 19,
         seatsMax: 40,
-        scheduleLabel: "Mon / Thu · 10:30 AM – 12:00 PM",
-        room: "GLE 601 / Lab 701",
+        scheduleLabel: "Mon / Thu · 10:30 – 12:00 PM",
+        room: "GLE 601",
         instructor: "Engr. R. Villanueva",
         slots: [
           { day: "Mon", startHour: 10.5, endHour: 12.0 },
@@ -91,8 +88,8 @@ export const COURSE_META: Record<string, CourseMeta> = {
         id: "H2",
         seatsTaken: 12,
         seatsMax: 40,
-        scheduleLabel: "Mon / Thu · 1:30 PM – 3:00 PM",
-        room: "GLE 604 / Lab 701",
+        scheduleLabel: "Mon / Thu · 1:30 – 3:00 PM",
+        room: "GLE 604",
         instructor: "Engr. R. Villanueva",
         slots: [
           { day: "Mon", startHour: 13.5, endHour: 15.0 },
@@ -106,17 +103,16 @@ export const COURSE_META: Record<string, CourseMeta> = {
     labUnits: 1,
     category: "Programming",
     prereq: "ES084",
-    accentBg: "bg-teal-600/12",
-    accentBorder: "border-teal-700/35",
-    accentText: "text-teal-950",
-    accentDot: "bg-teal-600",
+    accentLight: "bg-teal-600/10 border-teal-700/30 text-teal-950",
+    accentDark: "dark:bg-teal-400/15 dark:border-teal-300/35 dark:text-teal-100",
+    accentDot: "bg-teal-600 dark:bg-teal-400",
     sections: [
       {
         id: "H1",
         seatsTaken: 28,
         seatsMax: 40,
-        scheduleLabel: "Tue / Fri · 9:00 AM – 10:30 AM",
-        room: "NGE 402 / Lab 404",
+        scheduleLabel: "Tue / Fri · 9:00 – 10:30 AM",
+        room: "NGE 402",
         instructor: "Engr. S. Cortes",
         slots: [
           { day: "Tue", startHour: 9.0, endHour: 10.5 },
@@ -128,7 +124,7 @@ export const COURSE_META: Record<string, CourseMeta> = {
         seatsTaken: 14,
         seatsMax: 40,
         scheduleLabel: "Wed · 9:00 AM – 12:00 PM",
-        room: "NGE 404 / Lab 404",
+        room: "NGE 404",
         instructor: "Engr. S. Cortes",
         slots: [{ day: "Wed", startHour: 9.0, endHour: 12.0 }],
       },
@@ -139,17 +135,16 @@ export const COURSE_META: Record<string, CourseMeta> = {
     labUnits: 1,
     category: "Hardware Systems",
     prereq: "CPE361",
-    accentBg: "bg-indigo-600/12",
-    accentBorder: "border-indigo-700/35",
-    accentText: "text-indigo-950",
-    accentDot: "bg-indigo-600",
+    accentLight: "bg-indigo-600/10 border-indigo-700/30 text-indigo-950",
+    accentDark: "dark:bg-indigo-400/15 dark:border-indigo-300/35 dark:text-indigo-100",
+    accentDot: "bg-indigo-600 dark:bg-indigo-400",
     sections: [
       {
         id: "H1",
         seatsTaken: 35,
         seatsMax: 40,
-        scheduleLabel: "Tue / Fri · 1:00 PM – 3:00 PM",
-        room: "GLE 703 / Arch Lab",
+        scheduleLabel: "Tue / Fri · 1:00 – 3:00 PM",
+        room: "GLE 703",
         instructor: "Engr. J. Semblante",
         slots: [
           { day: "Tue", startHour: 13.0, endHour: 15.0 },
@@ -160,8 +155,8 @@ export const COURSE_META: Record<string, CourseMeta> = {
         id: "H2",
         seatsTaken: 16,
         seatsMax: 40,
-        scheduleLabel: "Tue / Fri · 9:00 AM – 11:00 AM",
-        room: "GLE 705 / Arch Lab",
+        scheduleLabel: "Tue / Fri · 9:00 – 11:00 AM",
+        room: "GLE 705",
         instructor: "Engr. J. Semblante",
         slots: [
           { day: "Tue", startHour: 9.0, endHour: 11.0 },
@@ -182,7 +177,26 @@ export const FULL_DAY_NAME: Record<DayOfWeek, string> = {
   Fri: "Friday",
 };
 
-export function getSection(code: string, sectionId?: string): SectionOption | undefined {
+const ICS_DAY_CODE: Record<DayOfWeek, string> = {
+  Mon: "MO",
+  Tue: "TU",
+  Wed: "WE",
+  Thu: "TH",
+  Fri: "FR",
+};
+
+const ICS_FIRST_DATE: Record<DayOfWeek, string> = {
+  Mon: "20260810",
+  Tue: "20260811",
+  Wed: "20260812",
+  Thu: "20260813",
+  Fri: "20260814",
+};
+
+export function getSection(
+  code: string,
+  sectionId?: string
+): SectionOption | undefined {
   const meta = COURSE_META[code];
   if (!meta) return undefined;
   return meta.sections.find((s) => s.id === sectionId) ?? meta.sections[0];
@@ -232,4 +246,81 @@ export function detectScheduleConflicts(
     }
   }
   return conflicts;
+}
+
+/**
+ * Finds a single section switch that resolves existing schedule conflicts.
+ */
+export function findConflictResolution(
+  enrolled: { code: string; sectionId: string }[]
+): { code: string; targetSectionId: string } | null {
+  const currentConflicts = detectScheduleConflicts(enrolled);
+  if (currentConflicts.length === 0) return null;
+
+  const conflictingCodes = new Set(currentConflicts.flatMap((c) => c.codes));
+
+  for (const item of enrolled) {
+    if (!conflictingCodes.has(item.code)) continue;
+    const meta = COURSE_META[item.code];
+    if (!meta) continue;
+
+    for (const candidate of meta.sections) {
+      if (candidate.id === item.sectionId) continue;
+      const simulated = enrolled.map((e) =>
+        e.code === item.code ? { ...e, sectionId: candidate.id } : e
+      );
+      if (detectScheduleConflicts(simulated).length < currentConflicts.length) {
+        return { code: item.code, targetSectionId: candidate.id };
+      }
+    }
+  }
+  return null;
+}
+
+/**
+ * Builds an RFC-5545 .ics calendar file for Google / Apple / Outlook Calendar.
+ */
+export function buildICSFile(
+  enrolled: { code: string; title: string; units: number; sectionId: string }[]
+): string {
+  const pad2 = (n: number) => n.toString().padStart(2, "0");
+  const toICSTime = (hour: number) => {
+    const h = Math.floor(hour);
+    const m = Math.round((hour - h) * 60);
+    return `${pad2(h)}${pad2(m)}00`;
+  };
+
+  const events: string[] = [];
+
+  enrolled.forEach((course) => {
+    const sec = getSection(course.code, course.sectionId);
+    if (!sec) return;
+    sec.slots.forEach((slot) => {
+      const dateStr = ICS_FIRST_DATE[slot.day];
+      events.push(
+        [
+          "BEGIN:VEVENT",
+          `UID:${course.code}-${course.sectionId}-${slot.day}@citu-planner`,
+          `DTSTAMP:20260801T000000Z`,
+          `DTSTART;TZID=Asia/Manila:${dateStr}T${toICSTime(slot.startHour)}`,
+          `DTEND;TZID=Asia/Manila:${dateStr}T${toICSTime(slot.endHour)}`,
+          `RRULE:FREQ=WEEKLY;BYDAY=${ICS_DAY_CODE[slot.day]};COUNT=18`,
+          `SUMMARY:${course.code} (${course.sectionId}) - ${course.title}`,
+          `LOCATION:${sec.room}, CIT-U`,
+          `DESCRIPTION:Instructor: ${sec.instructor} | ${course.units} Units`,
+          "END:VEVENT",
+        ].join("\r\n")
+      );
+    });
+  });
+
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//CIT-U CPE//Course Load Planner//EN",
+    "CALSCALE:GREGORIAN",
+    "X-WR-CALNAME:CIT-U CPE Study Load",
+    ...events,
+    "END:VCALENDAR",
+  ].join("\r\n");
 }

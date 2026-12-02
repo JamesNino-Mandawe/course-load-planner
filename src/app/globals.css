@@ -1,6 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=IBM+Plex+Mono:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -12,13 +14,93 @@ body {
   caret-color: #7c1d2a;
 }
 
+.dark body {
+  background-color: #0c0a09;
+  color: #f5f5f4;
+  caret-color: #fb7185;
+}
+
 ::selection {
   background-color: rgba(124, 29, 42, 0.16);
   color: #1c1917;
 }
 
+.dark ::selection {
+  background-color: rgba(251, 113, 133, 0.25);
+  color: #ffffff;
+}
+
+/* Subtle architectural dot grid */
+.ambient-grid {
+  background-image: radial-gradient(rgba(120, 113, 108, 0.28) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark .ambient-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+}
+
+/* Slow, calm atmospheric background drift */
+@keyframes ambientDrift1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(70px, 45px, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-30px, 75px, 0) scale(0.96);
+  }
+}
+
+@keyframes ambientDrift2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-80px, 55px, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-25px, -45px, 0) scale(0.95);
+  }
+}
+
+@keyframes ambientDrift3 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(60px, -60px, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(-55px, -25px, 0) scale(0.97);
+  }
+}
+
+.ambient-orb-1 {
+  animation: ambientDrift1 26s ease-in-out infinite alternate;
+}
+
+.ambient-orb-2 {
+  animation: ambientDrift2 32s ease-in-out infinite alternate;
+}
+
+.ambient-orb-3 {
+  animation: ambientDrift3 38s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb-1,
+  .ambient-orb-2,
+  .ambient-orb-3 {
+    animation: none;
+  }
+}
+
 @media print {
-  body {
+  body,
+  .dark body {
     background-color: #ffffff;
+    color: #1c1917;
   }
 }
