@@ -33,8 +33,8 @@ export const COURSE_META: Record<string, CourseMeta> = {
     labUnits: 1,
     category: "Core Software Lab",
     prereq: "ES085",
-    accentLight: "bg-[#7C1D2A]/10 border-[#7C1D2A]/30 text-[#5E121D]",
-    accentDark: "dark:bg-[#E11D48]/18 dark:border-[#FB7185]/35 dark:text-[#FFE4E6]",
+    accentLight: "bg-[#881337] border-[#6E0E2B] text-white shadow-[0_3px_10px_rgba(136,19,55,0.28)]",
+    accentDark: "dark:bg-[#BE123C] dark:border-[#FB7185]/60 dark:text-white",
     accentDot: "bg-[#7C1D2A] dark:bg-[#FB7185]",
     sections: [
       {
@@ -68,8 +68,8 @@ export const COURSE_META: Record<string, CourseMeta> = {
     labUnits: 1,
     category: "Design Studio",
     prereq: "CPEPE361",
-    accentLight: "bg-amber-500/12 border-amber-600/30 text-amber-950",
-    accentDark: "dark:bg-amber-400/15 dark:border-amber-300/35 dark:text-amber-100",
+    accentLight: "bg-[#B45309] border-[#92400E] text-white shadow-[0_3px_10px_rgba(180,83,9,0.28)]",
+    accentDark: "dark:bg-[#D97706] dark:border-[#FCD34D]/60 dark:text-white",
     accentDot: "bg-amber-600 dark:bg-amber-400",
     sections: [
       {
@@ -103,8 +103,8 @@ export const COURSE_META: Record<string, CourseMeta> = {
     labUnits: 1,
     category: "Programming",
     prereq: "ES084",
-    accentLight: "bg-teal-600/10 border-teal-700/30 text-teal-950",
-    accentDark: "dark:bg-teal-400/15 dark:border-teal-300/35 dark:text-teal-100",
+    accentLight: "bg-[#0F766E] border-[#115E59] text-white shadow-[0_3px_10px_rgba(15,118,110,0.28)]",
+    accentDark: "dark:bg-[#0D9488] dark:border-[#5EEAD4]/60 dark:text-white",
     accentDot: "bg-teal-600 dark:bg-teal-400",
     sections: [
       {
@@ -135,8 +135,8 @@ export const COURSE_META: Record<string, CourseMeta> = {
     labUnits: 1,
     category: "Hardware Systems",
     prereq: "CPE361",
-    accentLight: "bg-indigo-600/10 border-indigo-700/30 text-indigo-950",
-    accentDark: "dark:bg-indigo-400/15 dark:border-indigo-300/35 dark:text-indigo-100",
+    accentLight: "bg-[#3730A3] border-[#312E81] text-white shadow-[0_3px_10px_rgba(55,48,163,0.28)]",
+    accentDark: "dark:bg-[#4F46E5] dark:border-[#A5B4FC]/60 dark:text-white",
     accentDot: "bg-indigo-600 dark:bg-indigo-400",
     sections: [
       {

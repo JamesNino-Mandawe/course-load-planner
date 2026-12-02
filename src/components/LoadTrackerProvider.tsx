@@ -662,7 +662,7 @@ export function FilterEmptyState({
 
 const COMPACT_HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16];
 const FULL_HOURS = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
-const ROW_HEIGHT = 48;
+const ROW_HEIGHT = 56;
 
 export function TimetableAndSlipPanel({
   totalAvailableUnits,
@@ -747,7 +747,7 @@ export function TimetableAndSlipPanel({
       {/* Full-Width Weekly Timetable */}
       <section
         aria-label="Weekly Class Schedule"
-        className="rounded-3xl border border-[#E4DDD2]/90 bg-white/85 p-5 sm:p-6 backdrop-blur-xl shadow-[0_12px_40px_rgba(24,21,18,0.05)] dark:border-white/12 dark:bg-stone-900/80"
+        className="rounded-3xl border border-[#DDD5C9] bg-white p-5 sm:p-6 shadow-[0_12px_40px_rgba(24,21,18,0.06)] dark:border-white/15 dark:bg-stone-900"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEAE2] pb-4 dark:border-white/10">
           <h2 className="text-lg font-bold tracking-tight text-[#181512] dark:text-white">
@@ -820,9 +820,9 @@ export function TimetableAndSlipPanel({
                       {items.map((item) => (
                         <div
                           key={`${day}-${item.code}`}
-                          className={`rounded-xl border px-3 py-2 ${
+                          className={`rounded-xl border px-3.5 py-2.5 ${
                             item.hasConflict
-                              ? "border-rose-400 bg-rose-50 text-rose-950 dark:border-rose-500/50 dark:bg-rose-500/20 dark:text-rose-100"
+                              ? "border-red-800 bg-red-600 text-white shadow-sm dark:border-red-400 dark:bg-red-600 dark:text-white"
                               : `${item.accentLight} ${item.accentDark}`
                           }`}
                         >
@@ -830,15 +830,17 @@ export function TimetableAndSlipPanel({
                             <span className="font-mono text-xs font-bold">
                               {item.code} · {item.sectionId}
                             </span>
-                            <span className="font-mono text-[11px] tabular-nums">
+                            <span className="font-mono text-[11px] font-medium text-white/90 tabular-nums">
                               {formatHour(item.startHour)} –{" "}
                               {formatHour(item.endHour)}
                             </span>
                           </div>
-                          <p className="mt-0.5 text-xs font-semibold">
+                          <p className="mt-1 text-xs font-bold text-white">
                             {item.title}
                           </p>
-                          <p className="text-[11px] opacity-80">{item.room}</p>
+                          <p className="mt-0.5 text-[11px] text-white/85">
+                            {item.room}
+                          </p>
                         </div>
                       ))}
                     </div>
@@ -902,30 +904,30 @@ export function TimetableAndSlipPanel({
                         <div
                           key={`${day}-${item.code}`}
                           style={{ top, height }}
-                          className={`absolute ${offsetX} overflow-hidden rounded-xl border px-2.5 py-1.5 transition-all duration-200 ${
+                          className={`absolute ${offsetX} flex flex-col justify-between overflow-hidden rounded-xl border px-2.5 py-2 transition-all duration-200 ${
                             item.hasConflict
-                              ? "border-rose-500 bg-rose-100/95 text-rose-950 dark:border-rose-400 dark:bg-rose-500/25 dark:text-rose-100"
+                              ? "border-red-800 bg-red-600 text-white shadow-md ring-2 ring-white dark:ring-stone-900"
                               : `${item.accentLight} ${item.accentDark}`
                           } ${
                             isHovered
-                              ? "ring-2 ring-[#881337] dark:ring-[#FB7185] shadow-md z-20"
+                              ? "ring-2 ring-[#181512] dark:ring-white shadow-lg scale-[1.01] z-20"
                               : "z-10"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-1">
-                            <p className="font-mono text-[11px] font-bold leading-tight">
+                            <p className="font-mono text-[11px] font-bold leading-tight text-white">
                               {item.code}
                             </p>
-                            <span className="font-mono text-[10px] font-semibold opacity-75">
+                            <span className="rounded bg-white/20 px-1.5 py-0.2 font-mono text-[10px] font-bold text-white">
                               {item.sectionId}
                             </span>
                           </div>
-                          <p className="truncate text-[11px] font-semibold leading-snug">
+                          <p className="truncate text-xs font-bold leading-snug text-white">
                             {item.title}
                           </p>
-                          <p className="truncate text-[10px] opacity-80 tabular-nums">
+                          <p className="truncate text-[10px] font-medium text-white/90 tabular-nums">
                             {formatHour(item.startHour)}–
-                            {formatHour(item.endHour)}
+                            {formatHour(item.endHour)} · {item.room}
                           </p>
                         </div>
                       );
