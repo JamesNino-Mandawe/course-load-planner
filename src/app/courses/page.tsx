@@ -4,7 +4,6 @@ import HeroTypewriter from "@/components/HeroTypewriter";
 import {
   CatalogViewShell,
   FilterEmptyState,
-  LiveNavPill,
   LoadTrackerProvider,
   StudioCommandStrip,
   TimetableAndSlipPanel,
@@ -34,68 +33,39 @@ export default function CoursesPage() {
   );
 
   return (
-    <div className="relative min-h-screen text-white">
+    <div className="relative min-h-screen text-[#0F172A]">
       <WelcomeSplash />
       <AmbientBackdrop />
 
       <LoadTrackerProvider courses={courses}>
-        {/* Sticky Midnight Glass Top Bar */}
-        <nav
-          aria-label="Academic workspace navigation"
-          className="sticky top-0 z-30 border-b border-[#38BDF8]/20 bg-[#060B22]/80 backdrop-blur-xl print:hidden"
-        >
-          <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-            <div className="flex items-center gap-3 text-sm sm:text-base font-bold text-[#BFDBFE]">
-              <span
-                className="h-3 w-3 rounded-full bg-[#38BDF8] shadow-[0_0_12px_#38bdf8]"
-                aria-hidden="true"
-              />
-              <span className="font-black tracking-tight text-white">
-                CIT University
-              </span>
-              <span className="text-[#38BDF8]/40">/</span>
-              <span className="truncate font-bold text-[#93C5FD]">
-                BS Computer Engineering
-              </span>
+        {/* Clean Top Title Bar with Moving Typewriter Animation */}
+        <header className="sticky top-0 z-30 border-b border-[#DCE6F2] bg-white/85 backdrop-blur-xl print:hidden">
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-1 px-4 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:px-6">
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-[#0F172A]">
+              Course Load Planner
+            </h1>
+            <div className="text-base sm:text-xl font-extrabold">
+              <HeroTypewriter />
             </div>
-
-            <LiveNavPill totalAvailableUnits={totalAvailableUnits} />
           </div>
-        </nav>
+        </header>
 
-        {/* Asymmetric Left-Cockpit + Right-Stage Engineering Workspace */}
-        <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[340px_minmax(0,1fr)]">
-            {/* LEFT COCKPIT: Editorial Title + Live Telemetry Gauge & Dock */}
-            <div className="space-y-6 lg:sticky lg:top-20">
-              <header>
-                <h1 className="flex flex-col items-start text-4xl sm:text-5xl font-black tracking-tight text-white leading-[1.05]">
-                  <span>Course Load Planner</span>
-                  <HeroTypewriter />
-                </h1>
-                <p className="mt-4 text-base font-medium leading-relaxed text-[#CBD5E1]">
-                  Engineered for{" "}
-                  <strong className="font-extrabold text-white">
-                    CIT University Computer Engineering
-                  </strong>
-                  . Configure sections, auto resolve schedule clashes, and map
-                  your live weekly timetable.
-                </p>
-              </header>
-
+        {/* Aligned Asymmetric Workspace: Left Telemetry Card + Right Course Modules */}
+        <main className="mx-auto w-full max-w-7xl px-4 py-7 sm:px-6 sm:py-9">
+          <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[330px_minmax(0,1fr)]">
+            {/* LEFT COLUMN: Standby Telemetry Card (aligned cleanly with top of right column) */}
+            <div className="lg:sticky lg:top-24">
               <StudioCommandStrip
                 totalAvailableUnits={totalAvailableUnits}
                 totalCourses={courses.length}
               />
             </div>
 
-            {/* RIGHT MAIN STAGE: Mode Bar + Horizontal Course Module Stack / Timetable */}
+            {/* RIGHT COLUMN: Mode Switcher + Horizontal Course Module Stack / Timetable */}
             <div className="min-w-0">
-              <div className="-mt-7">
-                <WorkspaceSwitchBar totalCourses={courses.length} />
-              </div>
+              <WorkspaceSwitchBar totalCourses={courses.length} />
 
-              {/* Horizontal Engineering Module Stack (Server-Mapped) */}
+              {/* Horizontal Course Module Stack (Server-Mapped) */}
               <CatalogViewShell>
                 <section
                   aria-label="Available CPE courses"
