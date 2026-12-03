@@ -1,53 +1,52 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=IBM+Plex+Mono:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap");
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme inline {
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 body {
-  background-color: #faf7f2;
-  color: #181512;
-  caret-color: #881337;
-}
-
-.dark body {
-  background-color: #0b0a0d;
-  color: #f5f5f4;
-  caret-color: #fb7185;
+  background-color: #060b22;
+  color: #f8fafc;
+  caret-color: #38bdf8;
 }
 
 ::selection {
-  background-color: rgba(136, 19, 55, 0.18);
-  color: #181512;
-}
-
-.dark ::selection {
-  background-color: rgba(251, 113, 133, 0.28);
+  background-color: rgba(56, 189, 248, 0.3);
   color: #ffffff;
 }
 
-/* Crisp dual-tone Computer Engineering & Academic icon tile looping smoothly upward */
-.ambient-icon-loop {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360' fill='none' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='%23881337' stroke-opacity='0.24'%3E%3Cg transform='translate(28,24)'%3E%3Cpath d='M2 6h12a4 4 0 0 1 4 4v18a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M34 6H22a4 4 0 0 0-4 4v18a3 3 0 0 1 3-3h13z'/%3E%3C/g%3E%3Cg transform='translate(284,26)'%3E%3Cpath d='M10 10L4 16l6 6M22 10l6 6-6 6M18 7l-4 18'/%3E%3C/g%3E%3Cg transform='translate(226,136)'%3E%3Crect x='4' y='6' width='24' height='22' rx='3'/%3E%3Cpath d='M10 2v6M22 2v6M4 13h24M10 19h4M18 19h4M10 23h4'/%3E%3C/g%3E%3Cg transform='translate(160,248)'%3E%3Ccircle cx='16' cy='16' r='12'/%3E%3Cpath d='M16 9v7l5 3'/%3E%3C/g%3E%3C/g%3E%3Cg stroke='%23B45309' stroke-opacity='0.22'%3E%3Cg transform='translate(158,34)'%3E%3Crect x='7' y='7' width='18' height='18' rx='3'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1'/%3E%3Cpath d='M12 2v5M20 2v5M12 25v5M20 25v5M2 12h5M2 20h5M25 12h5M25 20h5'/%3E%3C/g%3E%3Cg transform='translate(92,134)'%3E%3Cpath d='M2 12l16-7 16 7-16 7z'/%3E%3Cpath d='M8 15v8c0 2.5 4.5 4.5 10 4.5s10-2 10-4.5v-8'/%3E%3Cpath d='M32 13v9'/%3E%3C/g%3E%3Cg transform='translate(28,246)'%3E%3Crect x='5' y='6' width='24' height='16' rx='2'/%3E%3Cpath d='M2 25h30'/%3E%3C/g%3E%3Cg transform='translate(282,246)'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='24' cy='8' r='3'/%3E%3Ccircle cx='16' cy='24' r='3'/%3E%3Cpath d='M11 8h10M9.5 10.6L14.5 21.4M22.5 10.6L17.5 21.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 360px 360px;
-  animation: iconScrollUp 28s linear infinite;
+/* Smooth glowing electric pulses traveling along circuit traces */
+.circuit-pulse-1 {
+  stroke-dasharray: 140 960;
+  animation: traceFlow 9s linear infinite;
 }
 
-.dark .ambient-icon-loop {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360' fill='none' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='%23FB7185' stroke-opacity='0.34'%3E%3Cg transform='translate(28,24)'%3E%3Cpath d='M2 6h12a4 4 0 0 1 4 4v18a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M34 6H22a4 4 0 0 0-4 4v18a3 3 0 0 1 3-3h13z'/%3E%3C/g%3E%3Cg transform='translate(284,26)'%3E%3Cpath d='M10 10L4 16l6 6M22 10l6 6-6 6M18 7l-4 18'/%3E%3C/g%3E%3Cg transform='translate(226,136)'%3E%3Crect x='4' y='6' width='24' height='22' rx='3'/%3E%3Cpath d='M10 2v6M22 2v6M4 13h24M10 19h4M18 19h4M10 23h4'/%3E%3C/g%3E%3Cg transform='translate(160,248)'%3E%3Ccircle cx='16' cy='16' r='12'/%3E%3Cpath d='M16 9v7l5 3'/%3E%3C/g%3E%3C/g%3E%3Cg stroke='%23FBBF24' stroke-opacity='0.28'%3E%3Cg transform='translate(158,34)'%3E%3Crect x='7' y='7' width='18' height='18' rx='3'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1'/%3E%3Cpath d='M12 2v5M20 2v5M12 25v5M20 25v5M2 12h5M2 20h5M25 12h5M25 20h5'/%3E%3C/g%3E%3Cg transform='translate(92,134)'%3E%3Cpath d='M2 12l16-7 16 7-16 7z'/%3E%3Cpath d='M8 15v8c0 2.5 4.5 4.5 10 4.5s10-2 10-4.5v-8'/%3E%3Cpath d='M32 13v9'/%3E%3C/g%3E%3Cg transform='translate(28,246)'%3E%3Crect x='5' y='6' width='24' height='16' rx='2'/%3E%3Cpath d='M2 25h30'/%3E%3C/g%3E%3Cg transform='translate(282,246)'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='24' cy='8' r='3'/%3E%3Ccircle cx='16' cy='24' r='3'/%3E%3Cpath d='M11 8h10M9.5 10.6L14.5 21.4M22.5 10.6L17.5 21.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+.circuit-pulse-2 {
+  stroke-dasharray: 110 880;
+  animation: traceFlow 12s linear infinite;
+  animation-delay: -3s;
 }
 
-@keyframes iconScrollUp {
+.circuit-pulse-3 {
+  stroke-dasharray: 160 1040;
+  animation: traceFlow 14s linear infinite;
+  animation-delay: -6s;
+}
+
+.circuit-pulse-4 {
+  stroke-dasharray: 120 920;
+  animation: traceFlow 11s linear infinite;
+  animation-delay: -2s;
+}
+
+@keyframes traceFlow {
   0% {
-    background-position: 0px 0px;
+    stroke-dashoffset: 1100;
   }
   100% {
-    background-position: 0px -360px;
+    stroke-dashoffset: 0;
   }
 }
 
@@ -61,20 +60,22 @@ body {
 }
 
 .typewriter-caret {
-  animation: caretBlink 0.95s step-end infinite;
+  animation: caretBlink 0.9s step-end infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ambient-icon-loop,
+  .circuit-pulse-1,
+  .circuit-pulse-2,
+  .circuit-pulse-3,
+  .circuit-pulse-4,
   .typewriter-caret {
     animation: none;
   }
 }
 
 @media print {
-  body,
-  .dark body {
+  body {
     background-color: #ffffff;
-    color: #181512;
+    color: #0f172a;
   }
 }

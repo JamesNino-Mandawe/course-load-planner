@@ -185,19 +185,19 @@ export function LiveNavPill({
     <button
       type="button"
       onClick={() => setActiveView("schedule")}
-      className={`inline-flex h-9 items-center gap-2 rounded-full border px-3.5 font-mono text-xs sm:text-sm font-bold transition-all duration-150 tabular-nums cursor-pointer hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98] ${
+      className={`inline-flex h-10 items-center gap-2.5 rounded-full border px-4 font-mono text-sm font-bold transition-all duration-150 tabular-nums cursor-pointer hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(56,189,248,0.35)] active:scale-[0.98] ${
         conflicts.length > 0
-          ? "border-rose-400 bg-rose-50 text-rose-800 hover:bg-rose-100 dark:border-rose-500/50 dark:bg-rose-500/20 dark:text-rose-100"
-          : "border-[#E4DDD2] bg-white/90 text-[#181512] hover:border-[#881337] hover:text-[#881337] hover:ring-2 hover:ring-[#881337]/15 dark:border-white/15 dark:bg-white/8 dark:text-stone-100 dark:hover:border-[#FB7185]"
+          ? "border-red-400/70 bg-red-500/20 text-red-100 hover:bg-red-500/30"
+          : "border-[#38BDF8]/40 bg-[#0D1A4A]/90 text-white hover:border-[#38BDF8] hover:bg-[#142668]"
       }`}
     >
       <span
-        className={`h-2 w-2 rounded-full ${
+        className={`h-2.5 w-2.5 rounded-full ${
           conflicts.length > 0
-            ? "bg-rose-600"
+            ? "bg-red-400 shadow-[0_0_10px_#f87171]"
             : enrolledUnits > 0
-              ? "bg-emerald-600 dark:bg-emerald-400"
-              : "bg-stone-400"
+              ? "bg-emerald-400 shadow-[0_0_10px_#34d399]"
+              : "bg-[#38BDF8] shadow-[0_0_10px_#38bdf8]"
         }`}
         aria-hidden="true"
       />
@@ -215,12 +215,8 @@ export function StudioCommandStrip({
   totalAvailableUnits: number;
   totalCourses: number;
 }) {
-  const {
-    enrolledCourses,
-    activeView,
-    setActiveView,
-    selectCourseSection,
-  } = useLoadTracker();
+  const { enrolledCourses, activeView, setActiveView, selectCourseSection } =
+    useLoadTracker();
   const [copied, setCopied] = useState(false);
   const [downloadedSlip, setDownloadedSlip] = useState(false);
 
@@ -306,75 +302,75 @@ export function StudioCommandStrip({
 
   return (
     <section
-      aria-label="Live Study Load Summary"
-      className="relative overflow-hidden rounded-3xl border border-[#DFD6C9] bg-white/90 backdrop-blur-xl shadow-[0_14px_42px_rgba(24,21,18,0.07)] transition-all duration-200 hover:border-[#881337]/30 hover:shadow-[0_18px_48px_rgba(136,19,55,0.09)] dark:border-white/15 dark:bg-stone-900/85"
+      aria-label="Live Study Load Telemetry"
+      className="relative overflow-hidden rounded-3xl border border-[#38BDF8]/25 bg-[#0A143A]/85 backdrop-blur-2xl shadow-[0_20px_60px_rgba(2,6,23,0.65)] transition-all duration-200 hover:border-[#38BDF8]/55 hover:shadow-[0_24px_70px_rgba(37,99,235,0.28)]"
     >
-      <div className="flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
-        {/* Horizontal KPI Tiles with Hover Highlight */}
+      <div className="flex flex-col gap-6 p-5 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
+        {/* Horizontal KPI Tiles */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-          <div className="rounded-2xl border border-transparent px-3 py-2 transition-all duration-150 hover:border-[#881337]/25 hover:bg-[#881337]/[0.05] dark:hover:border-[#FB7185]/30 dark:hover:bg-white/[0.05]">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#6B625A] dark:text-stone-400">
-              Enrolled Load
+          <div className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-[#1D4ED8]/20">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#93C5FD]">
+              Active Units
             </p>
-            <p className="mt-1 flex items-baseline gap-1 font-mono text-2xl sm:text-3xl font-extrabold text-[#181512] dark:text-white tabular-nums">
+            <p className="mt-1 flex items-baseline gap-1 font-mono text-3xl sm:text-4xl font-black text-white tabular-nums">
               <span>{enrolledUnits}</span>
-              <span className="text-sm font-semibold text-[#787067] dark:text-stone-400">
-                / {totalAvailableUnits}u
+              <span className="text-sm font-bold text-[#93C5FD]/80">
+                / {totalAvailableUnits}
               </span>
             </p>
           </div>
 
-          <div className="rounded-2xl border border-transparent px-3 py-2 transition-all duration-150 hover:border-[#881337]/25 hover:bg-[#881337]/[0.05] dark:hover:border-[#FB7185]/30 dark:hover:bg-white/[0.05]">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#6B625A] dark:text-stone-400">
+          <div className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-[#1D4ED8]/20">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#93C5FD]">
               Weekly Hours
             </p>
-            <p className="mt-1 font-mono text-2xl sm:text-3xl font-extrabold text-[#181512] dark:text-white tabular-nums">
+            <p className="mt-1 font-mono text-3xl sm:text-4xl font-black text-white tabular-nums">
               {weeklyHours}
-              <span className="ml-1 text-sm font-semibold text-[#787067] dark:text-stone-400">
+              <span className="ml-1 text-sm font-bold text-[#93C5FD]/80">
                 hrs
               </span>
             </p>
           </div>
 
-          <div className="rounded-2xl border border-transparent px-3 py-2 transition-all duration-150 hover:border-[#881337]/25 hover:bg-[#881337]/[0.05] dark:hover:border-[#FB7185]/30 dark:hover:bg-white/[0.05]">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#6B625A] dark:text-stone-400">
+          <div className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-[#1D4ED8]/20">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#93C5FD]">
               Schedule
             </p>
-            <p className="mt-2 text-base font-extrabold text-[#181512] dark:text-stone-100">
+            <p className="mt-2.5 text-lg font-extrabold text-white">
               {enrolledCount === 0
-                ? "Ready"
+                ? "Standby"
                 : conflicts.length > 0
                   ? "Conflict"
                   : freeDays.length > 0
-                    ? `${freeDays.slice(0, 2).join(", ")} free`
-                    : "All days"}
+                    ? `${freeDays.slice(0, 2).join(", ")} Free`
+                    : "Full Week"}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-transparent px-3 py-2 transition-all duration-150 hover:border-[#881337]/25 hover:bg-[#881337]/[0.05] dark:hover:border-[#FB7185]/30 dark:hover:bg-white/[0.05]">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#6B625A] dark:text-stone-400">
-              Est. Assessment
+          <div className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-[#1D4ED8]/20">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#93C5FD]">
+              Assessment
             </p>
-            <p className="mt-2 font-mono text-base font-extrabold text-[#181512] dark:text-stone-100 tabular-nums">
+            <p className="mt-2.5 font-mono text-lg font-extrabold text-white tabular-nums">
               ₱{estimatedFee.toLocaleString("en-PH")}
             </p>
           </div>
         </div>
 
-        {/* Action Controls with Tactile Hover Highlights */}
+        {/* Action Controls */}
         <div className="flex flex-wrap items-center gap-2.5 print:hidden">
           <button
             type="button"
             onClick={handleDownloadSlip}
             disabled={enrolledCount === 0}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#881337] px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#6E0E2B] hover:shadow-[0_8px_20px_rgba(136,19,55,0.28)] active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-[#E4DDD2] disabled:text-[#8A7F75] disabled:shadow-none dark:bg-[#E11D48] dark:hover:bg-[#BE123C] dark:disabled:bg-white/10 dark:disabled:text-stone-500 cursor-pointer"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-5 py-2.5 text-base font-extrabold text-white shadow-[0_8px_24px_rgba(14,165,233,0.35)] transition-all duration-150 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_12px_30px_rgba(56,189,248,0.5)] active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:from-slate-700 disabled:to-slate-700 disabled:text-slate-400 disabled:shadow-none cursor-pointer"
           >
             <svg
               aria-hidden="true"
               viewBox="0 0 20 20"
               fill="none"
               stroke="currentColor"
-              strokeWidth={2}
+              strokeWidth={2.2}
               className="h-4 w-4"
             >
               <path
@@ -390,7 +386,7 @@ export function StudioCommandStrip({
             type="button"
             onClick={handleCopySlip}
             disabled={enrolledCount === 0}
-            className="min-h-11 rounded-xl border border-[#DDD5C9] bg-white px-4 py-2 text-sm font-bold text-[#181512] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#881337] hover:bg-[#881337]/[0.05] hover:text-[#881337] hover:shadow-sm active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-45 dark:border-white/15 dark:bg-white/5 dark:text-stone-100 dark:hover:border-[#FB7185] dark:hover:text-[#FFE4E6] cursor-pointer"
+            className="min-h-12 rounded-xl border border-[#38BDF8]/35 bg-white/[0.06] px-4 py-2.5 text-base font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8] hover:bg-[#38BDF8]/20 hover:shadow-[0_0_20px_rgba(56,189,248,0.28)] active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
           >
             {copied ? "Copied" : "Copy"}
           </button>
@@ -402,7 +398,7 @@ export function StudioCommandStrip({
               setTimeout(() => window.print(), 120);
             }}
             disabled={enrolledCount === 0}
-            className="min-h-11 rounded-xl border border-[#DDD5C9] bg-white px-4 py-2 text-sm font-bold text-[#181512] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#881337] hover:bg-[#881337]/[0.05] hover:text-[#881337] hover:shadow-sm active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-45 dark:border-white/15 dark:bg-white/5 dark:text-stone-100 dark:hover:border-[#FB7185] dark:hover:text-[#FFE4E6] cursor-pointer"
+            className="min-h-12 rounded-xl border border-[#38BDF8]/35 bg-white/[0.06] px-4 py-2.5 text-base font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8] hover:bg-[#38BDF8]/20 hover:shadow-[0_0_20px_rgba(56,189,248,0.28)] active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
           >
             Print
           </button>
@@ -411,9 +407,9 @@ export function StudioCommandStrip({
 
       {/* Inline Conflict Smart Fix Banner */}
       {conflicts.length > 0 && (
-        <div className="flex flex-col gap-2.5 border-t border-rose-200 bg-rose-50/95 px-5 py-3.5 text-sm text-rose-950 sm:flex-row sm:items-center sm:justify-between dark:border-rose-500/35 dark:bg-rose-500/20 dark:text-rose-100">
-          <p className="font-bold">
-            Schedule overlap detected:{" "}
+        <div className="flex flex-col gap-3 border-t border-red-400/35 bg-red-600/20 px-6 py-4 text-sm sm:text-base text-red-100 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-extrabold">
+            Schedule Clash Detected:{" "}
             {conflicts.map((c) => c.pairLabel).join(", ")}
           </p>
           {autoFix && (
@@ -422,7 +418,7 @@ export function StudioCommandStrip({
               onClick={() =>
                 selectCourseSection(autoFix.code, autoFix.targetSectionId)
               }
-              className="inline-flex shrink-0 items-center justify-center rounded-xl bg-rose-700 px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-xs transition-all hover:-translate-y-0.5 hover:bg-rose-800 hover:shadow-md active:scale-[0.98] dark:bg-rose-500 dark:hover:bg-rose-400 cursor-pointer"
+              className="inline-flex shrink-0 items-center justify-center rounded-xl bg-red-500 px-4 py-2 text-sm font-extrabold text-white shadow-[0_6px_20px_rgba(239,68,68,0.4)] transition-all hover:-translate-y-0.5 hover:bg-red-400 active:scale-[0.98] cursor-pointer"
             >
               Smart Fix: Switch {autoFix.code} to {autoFix.targetSectionId}
             </button>
@@ -430,13 +426,13 @@ export function StudioCommandStrip({
         </div>
       )}
 
-      {/* Bottom Progress Bar */}
-      <div className="h-1.5 w-full bg-[#EFEAE2] dark:bg-white/8">
+      {/* Luminous Bottom Progress Bar */}
+      <div className="h-2 w-full bg-white/10">
         <div
           className={`h-full transition-all duration-300 ease-out ${
             conflicts.length > 0
-              ? "bg-rose-600 dark:bg-rose-400"
-              : "bg-gradient-to-r from-[#881337] to-[#D97706] dark:from-[#FB7185] dark:to-[#FBBF24]"
+              ? "bg-red-500 shadow-[0_0_14px_#ef4444]"
+              : "bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#7DD3FC] shadow-[0_0_16px_rgba(56,189,248,0.8)]"
           }`}
           style={{ width: `${progressPercent}%` }}
         />
@@ -465,26 +461,26 @@ export function WorkspaceSwitchBar({
   const enrolledCount = Object.keys(enrolledCourses).length;
 
   return (
-    <div className="mt-7 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between print:hidden">
+    <div className="mt-7 flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between print:hidden">
       {/* Primary View Switcher */}
       <div
         role="tablist"
         aria-label="Workspace view"
-        className="inline-flex rounded-2xl border border-[#DFD6C9] bg-white/90 p-1.5 backdrop-blur-md shadow-xs dark:border-white/12 dark:bg-stone-900/85"
+        className="inline-flex rounded-2xl border border-[#38BDF8]/25 bg-[#0A143A]/85 p-1.5 backdrop-blur-xl shadow-lg"
       >
         <button
           type="button"
           role="tab"
           aria-selected={activeView === "catalog"}
           onClick={() => setActiveView("catalog")}
-          className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition-all duration-150 cursor-pointer ${
+          className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm sm:text-base font-extrabold transition-all duration-150 cursor-pointer ${
             activeView === "catalog"
-              ? "bg-[#181512] text-white shadow-sm dark:bg-stone-100 dark:text-stone-950"
-              : "text-[#575049] hover:bg-[#881337]/[0.07] hover:text-[#881337] dark:text-stone-300 dark:hover:bg-white/8 dark:hover:text-white"
+              ? "bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] text-white shadow-[0_4px_16px_rgba(14,165,233,0.45)]"
+              : "text-[#BFDBFE] hover:bg-white/10 hover:text-white"
           }`}
         >
           <span>Course Catalog</span>
-          <span className="font-mono text-xs opacity-80">{totalCourses}</span>
+          <span className="font-mono text-xs opacity-90">{totalCourses}</span>
         </button>
 
         <button
@@ -492,20 +488,20 @@ export function WorkspaceSwitchBar({
           role="tab"
           aria-selected={activeView === "schedule"}
           onClick={() => setActiveView("schedule")}
-          className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition-all duration-150 cursor-pointer ${
+          className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm sm:text-base font-extrabold transition-all duration-150 cursor-pointer ${
             activeView === "schedule"
-              ? "bg-[#181512] text-white shadow-sm dark:bg-stone-100 dark:text-stone-950"
-              : "text-[#575049] hover:bg-[#881337]/[0.07] hover:text-[#881337] dark:text-stone-300 dark:hover:bg-white/8 dark:hover:text-white"
+              ? "bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] text-white shadow-[0_4px_16px_rgba(14,165,233,0.45)]"
+              : "text-[#BFDBFE] hover:bg-white/10 hover:text-white"
           }`}
         >
-          <span>Timetable &amp; Slip</span>
+          <span>Weekly Timetable</span>
           <span
-            className={`rounded-full px-2 py-0.5 font-mono text-xs font-bold tabular-nums ${
+            className={`rounded-full px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums ${
               activeView === "schedule"
-                ? "bg-white/20 text-white dark:bg-stone-900/20 dark:text-stone-950"
+                ? "bg-white/25 text-white"
                 : enrolledCount > 0
-                  ? "bg-[#881337]/15 text-[#881337] dark:bg-[#FB7185]/20 dark:text-[#FFE4E6]"
-                  : "bg-[#EFEAE2] text-[#787067] dark:bg-white/10 dark:text-stone-400"
+                  ? "bg-[#38BDF8]/25 text-[#7DD3FC]"
+                  : "bg-white/10 text-[#93C5FD]"
             }`}
           >
             {enrolledCount}
@@ -526,7 +522,7 @@ export function WorkspaceSwitchBar({
               fill="none"
               stroke="currentColor"
               strokeWidth={2}
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#787067] dark:text-stone-400"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#93C5FD]"
             >
               <circle cx="9" cy="9" r="6" />
               <path d="m13.5 13.5 3.5 3.5" strokeLinecap="round" />
@@ -537,13 +533,13 @@ export function WorkspaceSwitchBar({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search code, title, room..."
-              className="w-full rounded-xl border border-[#DFD6C9] bg-white/90 py-2.5 pl-10 pr-14 text-sm font-medium text-[#181512] placeholder:text-[#8A7F75] backdrop-blur-md transition-all hover:border-[#881337]/50 focus:border-[#881337] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#881337]/15 dark:border-white/15 dark:bg-stone-900/85 dark:text-stone-100 dark:placeholder:text-stone-500 dark:hover:border-[#FB7185]/50"
+              className="w-full rounded-xl border border-[#38BDF8]/25 bg-[#0A143A]/85 py-2.5 pl-10 pr-14 text-sm font-semibold text-white placeholder:text-[#93C5FD]/65 backdrop-blur-xl transition-all hover:border-[#38BDF8]/65 focus:border-[#38BDF8] focus:bg-[#0D1A4A] focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/30"
             />
             {searchQuery.trim() !== "" && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-xs font-bold text-[#6B625A] hover:bg-[#EFEAE2] hover:text-[#181512] dark:text-stone-300 dark:hover:bg-white/10 cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-xs font-bold text-[#93C5FD] hover:bg-white/10 hover:text-white cursor-pointer"
               >
                 Clear
               </button>
@@ -555,7 +551,7 @@ export function WorkspaceSwitchBar({
               aria-label="Filter by enrollment status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-              className="flex-1 sm:flex-none rounded-xl border border-[#DFD6C9] bg-white/90 px-3.5 py-2.5 text-sm font-bold text-[#181512] backdrop-blur-md transition-all hover:border-[#881337]/50 hover:bg-white focus:border-[#881337] focus:outline-none focus:ring-2 focus:ring-[#881337]/15 dark:border-white/15 dark:bg-stone-900/85 dark:text-stone-100 dark:hover:border-[#FB7185]/50 cursor-pointer"
+              className="flex-1 sm:flex-none rounded-xl border border-[#38BDF8]/25 bg-[#0A143A] px-3.5 py-2.5 text-sm font-bold text-white transition-all hover:border-[#38BDF8]/70 hover:bg-[#11205A] focus:border-[#38BDF8] focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/30 cursor-pointer"
             >
               <option value="all">Show: All ({totalCourses})</option>
               <option value="enrolled">Show: Enrolled ({enrolledCount})</option>
@@ -568,7 +564,7 @@ export function WorkspaceSwitchBar({
               aria-label="Sort courses"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="flex-1 sm:flex-none rounded-xl border border-[#DFD6C9] bg-white/90 px-3.5 py-2.5 text-sm font-bold text-[#181512] backdrop-blur-md transition-all hover:border-[#881337]/50 hover:bg-white focus:border-[#881337] focus:outline-none focus:ring-2 focus:ring-[#881337]/15 dark:border-white/15 dark:bg-stone-900/85 dark:text-stone-100 dark:hover:border-[#FB7185]/50 cursor-pointer"
+              className="flex-1 sm:flex-none rounded-xl border border-[#38BDF8]/25 bg-[#0A143A] px-3.5 py-2.5 text-sm font-bold text-white transition-all hover:border-[#38BDF8]/70 hover:bg-[#11205A] focus:border-[#38BDF8] focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/30 cursor-pointer"
             >
               <option value="default">Sort: Default</option>
               <option value="units-desc">Sort: Highest Units</option>
@@ -637,11 +633,11 @@ export function FilterEmptyState({
   if (visibleCount > 0) return null;
 
   return (
-    <div className="col-span-full flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#D8CFC3] bg-white/85 px-6 py-14 text-center backdrop-blur-md dark:border-white/15 dark:bg-stone-900/70">
-      <p className="text-base font-bold text-[#181512] dark:text-stone-100">
+    <div className="col-span-full flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#38BDF8]/35 bg-[#0A143A]/80 px-6 py-14 text-center backdrop-blur-xl">
+      <p className="text-lg font-extrabold text-white">
         No courses match your current filter
       </p>
-      <p className="mt-1.5 max-w-sm text-sm text-[#6B625A] dark:text-stone-400">
+      <p className="mt-1.5 max-w-sm text-sm font-medium text-[#BFDBFE]">
         Reset your search or status filter to view all four CIT University CPE
         courses.
       </p>
@@ -651,9 +647,9 @@ export function FilterEmptyState({
           setSearchQuery("");
           setStatusFilter("all");
         }}
-        className="mt-4 rounded-xl border border-[#D8CFC3] bg-white px-5 py-2.5 text-sm font-bold text-[#181512] transition-all hover:-translate-y-0.5 hover:border-[#881337] hover:text-[#881337] hover:shadow-sm dark:border-white/15 dark:bg-stone-800 dark:text-stone-100 cursor-pointer"
+        className="mt-4 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-extrabold text-white transition-all hover:-translate-y-0.5 hover:bg-[#38BDF8] hover:text-[#060B22] cursor-pointer"
       >
-        Reset filters
+        Reset Filters
       </button>
     </div>
   );
@@ -661,7 +657,7 @@ export function FilterEmptyState({
 
 const COMPACT_HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16];
 const FULL_HOURS = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
-const ROW_HEIGHT = 58;
+const ROW_HEIGHT = 60;
 
 export function TimetableAndSlipPanel({
   totalAvailableUnits,
@@ -748,28 +744,28 @@ export function TimetableAndSlipPanel({
           : "hidden print:block print:mt-6 print:space-y-6"
       }
     >
-      {/* Full-Width Solid Weekly Timetable */}
+      {/* Full-Width Solid Midnight Weekly Timetable */}
       <section
         aria-label="Weekly Class Schedule"
-        className="rounded-3xl border border-[#DDD5C9] bg-white p-5 sm:p-6 shadow-[0_14px_42px_rgba(24,21,18,0.07)] dark:border-white/15 dark:bg-stone-900"
+        className="rounded-3xl border border-[#38BDF8]/30 bg-[#0A1336] p-5 sm:p-7 shadow-[0_20px_60px_rgba(2,6,23,0.7)]"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEAE2] pb-4 dark:border-white/10">
-          <h2 className="text-xl font-extrabold tracking-tight text-[#181512] dark:text-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-4">
+          <h2 className="text-2xl font-black tracking-tight text-white">
             Weekly Class Timetable
           </h2>
 
           <div
             role="group"
             aria-label="Timetable range"
-            className="hidden md:inline-flex rounded-xl bg-[#F5F1EB] p-1 dark:bg-white/5 print:hidden"
+            className="hidden md:inline-flex rounded-xl bg-white/8 p-1 print:hidden"
           >
             <button
               type="button"
               onClick={() => setRangeMode("compact")}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+              className={`rounded-lg px-4 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
                 rangeMode === "compact"
-                  ? "bg-white text-[#181512] shadow-xs dark:bg-stone-800 dark:text-white"
-                  : "text-[#6B625A] hover:text-[#881337] dark:text-stone-400 dark:hover:text-white"
+                  ? "bg-[#2563EB] text-white shadow-sm"
+                  : "text-[#BFDBFE] hover:text-white"
               }`}
             >
               Compact
@@ -777,10 +773,10 @@ export function TimetableAndSlipPanel({
             <button
               type="button"
               onClick={() => setRangeMode("full")}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+              className={`rounded-lg px-4 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
                 rangeMode === "full"
-                  ? "bg-white text-[#181512] shadow-xs dark:bg-stone-800 dark:text-white"
-                  : "text-[#6B625A] hover:text-[#881337] dark:text-stone-400 dark:hover:text-white"
+                  ? "bg-[#2563EB] text-white shadow-sm"
+                  : "text-[#BFDBFE] hover:text-white"
               }`}
             >
               Full Day
@@ -789,20 +785,20 @@ export function TimetableAndSlipPanel({
         </div>
 
         {enrolledList.length === 0 ? (
-          <div className="py-12 text-center">
-            <p className="text-base font-bold text-[#181512] dark:text-stone-100">
-              Your weekly timetable is empty
+          <div className="py-14 text-center">
+            <p className="text-lg font-extrabold text-white">
+              No classes scheduled yet
             </p>
-            <p className="mt-1.5 text-sm text-[#6B625A] dark:text-stone-400">
-              Return to the Course Catalog and enroll in subjects to plot them
-              here automatically.
+            <p className="mt-1.5 text-sm font-medium text-[#BFDBFE]">
+              Switch to Course Catalog and click Enroll Now to populate your
+              weekly timetable.
             </p>
             <button
               type="button"
               onClick={() => setActiveView("catalog")}
-              className="mt-4 rounded-xl bg-[#181512] px-5 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#881337] hover:shadow-md dark:bg-stone-100 dark:text-stone-950 cursor-pointer print:hidden"
+              className="mt-5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-5 py-2.5 text-sm font-extrabold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:brightness-110 cursor-pointer print:hidden"
             >
-              Browse Courses
+              Explore Course Catalog
             </button>
           </div>
         ) : (
@@ -815,9 +811,9 @@ export function TimetableAndSlipPanel({
                 return (
                   <div
                     key={day}
-                    className="rounded-2xl bg-[#F5F1EB] p-3.5 dark:bg-white/[0.04]"
+                    className="rounded-2xl border border-white/10 bg-[#0E1B4C] p-3.5"
                   >
-                    <p className="text-sm font-extrabold text-[#181512] dark:text-stone-200">
+                    <p className="text-sm font-extrabold text-[#7DD3FC]">
                       {FULL_DAY_NAME[day]}
                     </p>
                     <div className="mt-2.5 space-y-2.5">
@@ -826,7 +822,7 @@ export function TimetableAndSlipPanel({
                           key={`${day}-${item.code}`}
                           className={`rounded-xl border px-4 py-3 transition-transform duration-150 hover:scale-[1.01] ${
                             item.hasConflict
-                              ? "border-red-800 bg-red-600 text-white shadow-sm dark:border-red-400 dark:bg-red-600 dark:text-white"
+                              ? "border-red-300 bg-red-600 text-white shadow-md"
                               : `${item.accentLight} ${item.accentDark}`
                           }`}
                         >
@@ -834,15 +830,15 @@ export function TimetableAndSlipPanel({
                             <span className="font-mono text-sm font-extrabold">
                               {item.code} · {item.sectionId}
                             </span>
-                            <span className="font-mono text-xs font-semibold text-white/95 tabular-nums">
+                            <span className="font-mono text-xs font-bold text-white/95 tabular-nums">
                               {formatHour(item.startHour)} to{" "}
                               {formatHour(item.endHour)}
                             </span>
                           </div>
-                          <p className="mt-1 text-sm font-bold text-white">
+                          <p className="mt-1 text-base font-extrabold text-white">
                             {item.title}
                           </p>
-                          <p className="mt-0.5 text-xs text-white/90">
+                          <p className="mt-0.5 text-xs font-semibold text-white/90">
                             {item.room}
                           </p>
                         </div>
@@ -855,10 +851,8 @@ export function TimetableAndSlipPanel({
 
             {/* Desktop Mon to Fri Timetable */}
             <div className="mt-4 hidden md:block">
-              <div className="grid grid-cols-[84px_repeat(5,minmax(0,1fr))] border-b border-[#EFEAE2] pb-2.5 text-sm font-bold text-[#181512] dark:border-white/10 dark:text-stone-200">
-                <div className="pl-1 text-[#787067] dark:text-stone-400">
-                  Time
-                </div>
+              <div className="grid grid-cols-[88px_repeat(5,minmax(0,1fr))] border-b border-white/15 pb-3 text-sm font-extrabold text-[#93C5FD]">
+                <div className="pl-1 text-[#60A5FA]">Time</div>
                 {DAYS.map((day) => (
                   <div key={day} className="text-center">
                     {FULL_DAY_NAME[day]}
@@ -866,13 +860,13 @@ export function TimetableAndSlipPanel({
                 ))}
               </div>
 
-              <div className="relative grid grid-cols-[84px_repeat(5,minmax(0,1fr))]">
+              <div className="relative grid grid-cols-[88px_repeat(5,minmax(0,1fr))]">
                 <div>
                   {hoursList.map((hour) => (
                     <div
                       key={hour}
                       style={{ height: ROW_HEIGHT }}
-                      className="flex items-start pr-3 pt-1.5 text-right font-mono text-xs font-semibold text-[#787067] dark:text-stone-400 tabular-nums"
+                      className="flex items-start pr-3 pt-1.5 text-right font-mono text-xs font-bold text-[#93C5FD]/80 tabular-nums"
                     >
                       {formatHour(hour)}
                     </div>
@@ -882,14 +876,14 @@ export function TimetableAndSlipPanel({
                 {DAYS.map((day) => (
                   <div
                     key={day}
-                    className="relative border-l border-[#EFEAE2] dark:border-white/10"
+                    className="relative border-l border-white/12"
                     style={{ height: hoursList.length * ROW_HEIGHT }}
                   >
                     {hoursList.map((hour) => (
                       <div
                         key={hour}
                         style={{ height: ROW_HEIGHT }}
-                        className="border-b border-[#F3EFE9] dark:border-white/[0.06]"
+                        className="border-b border-white/8"
                       />
                     ))}
 
@@ -897,7 +891,7 @@ export function TimetableAndSlipPanel({
                       const clampedStart = Math.max(startHour, item.startHour);
                       const top = (clampedStart - startHour) * ROW_HEIGHT + 2;
                       const height = Math.max(
-                        44,
+                        48,
                         (item.endHour - clampedStart) * ROW_HEIGHT - 4
                       );
                       const isHovered = hoveredCode === item.code;
@@ -914,26 +908,26 @@ export function TimetableAndSlipPanel({
                           style={{ top, height }}
                           className={`absolute ${offsetX} flex flex-col justify-between overflow-hidden rounded-xl border px-3 py-2 transition-all duration-150 cursor-pointer ${
                             item.hasConflict
-                              ? "border-red-800 bg-red-600 text-white shadow-md ring-2 ring-white dark:ring-stone-900"
+                              ? "border-red-200 bg-red-600 text-white shadow-lg ring-2 ring-white"
                               : `${item.accentLight} ${item.accentDark}`
                           } ${
                             isHovered
-                              ? "ring-2 ring-[#181512] dark:ring-white shadow-xl scale-[1.025] z-20"
-                              : "hover:scale-[1.02] hover:shadow-lg z-10"
+                              ? "ring-2 ring-white shadow-2xl scale-[1.03] z-20"
+                              : "hover:scale-[1.02] hover:ring-2 hover:ring-white/80 z-10"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-1">
-                            <p className="font-mono text-xs font-extrabold leading-tight text-white">
+                            <p className="font-mono text-xs font-black leading-tight text-white">
                               {item.code}
                             </p>
-                            <span className="rounded bg-white/25 px-1.5 py-0.2 font-mono text-[10px] font-bold text-white">
+                            <span className="rounded bg-white/25 px-1.5 py-0.2 font-mono text-[10px] font-extrabold text-white">
                               {item.sectionId}
                             </span>
                           </div>
-                          <p className="truncate text-xs font-bold leading-snug text-white">
+                          <p className="truncate text-sm font-extrabold leading-snug text-white">
                             {item.title}
                           </p>
-                          <p className="truncate text-[11px] font-medium text-white/95 tabular-nums">
+                          <p className="truncate text-[11px] font-semibold text-white/95 tabular-nums">
                             {formatHour(item.startHour)} to{" "}
                             {formatHour(item.endHour)} · {item.room}
                           </p>
@@ -952,19 +946,19 @@ export function TimetableAndSlipPanel({
       {enrolledList.length > 0 && (
         <section
           aria-label="Enrolled Courses Slip and Daily Rhythm"
-          className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_290px]"
+          className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_300px]"
         >
-          <div className="rounded-3xl border border-[#DDD5C9] bg-white p-5 sm:p-6 shadow-[0_8px_28px_rgba(24,21,18,0.05)] dark:border-white/15 dark:bg-stone-900">
-            <div className="flex items-center justify-between border-b border-[#EFEAE2] pb-3.5 dark:border-white/10">
-              <h3 className="text-base font-extrabold text-[#181512] dark:text-white">
+          <div className="rounded-3xl border border-[#38BDF8]/25 bg-[#0A1336] p-5 sm:p-6 shadow-xl">
+            <div className="flex items-center justify-between border-b border-white/12 pb-3.5">
+              <h3 className="text-lg font-extrabold text-white">
                 Enrolled Study Load Slip
               </h3>
-              <span className="font-mono text-sm font-extrabold text-[#881337] dark:text-[#FB7185] tabular-nums">
+              <span className="font-mono text-sm font-black text-[#38BDF8] tabular-nums">
                 {enrolledUnits} / {totalAvailableUnits} Units
               </span>
             </div>
 
-            <ul className="mt-3 divide-y divide-[#EFEAE2] dark:divide-white/8">
+            <ul className="mt-3 divide-y divide-white/10">
               {enrolledList.map((course) => {
                 const sec = getSection(course.code, course.sectionId);
                 return (
@@ -972,25 +966,25 @@ export function TimetableAndSlipPanel({
                     key={course.code}
                     onMouseEnter={() => setHoveredCode(course.code)}
                     onMouseLeave={() => setHoveredCode(null)}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl px-2.5 py-3 text-sm transition-colors hover:bg-[#881337]/[0.05] dark:hover:bg-white/[0.05]"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-3 text-sm transition-colors hover:bg-[#1D4ED8]/25"
                   >
                     <div>
-                      <span className="font-mono font-extrabold text-[#881337] dark:text-[#FB7185]">
+                      <span className="font-mono text-sm font-black text-[#38BDF8]">
                         {course.code}
                       </span>
-                      <span className="ml-2 font-mono text-xs font-bold text-[#787067]">
+                      <span className="ml-2 font-mono text-xs font-bold text-[#93C5FD]">
                         {course.sectionId}
                       </span>
-                      <p className="mt-0.5 font-bold text-[#181512] dark:text-stone-100">
+                      <p className="mt-0.5 text-base font-extrabold text-white">
                         {course.title}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="font-mono font-extrabold text-[#181512] dark:text-stone-100 tabular-nums">
+                      <p className="font-mono text-sm font-black text-white tabular-nums">
                         {course.units} Units
                       </p>
                       {sec && (
-                        <p className="text-xs font-medium text-[#6B625A] dark:text-stone-400">
+                        <p className="text-xs font-semibold text-[#BFDBFE]">
                           {sec.scheduleLabel}
                         </p>
                       )}
@@ -1001,9 +995,9 @@ export function TimetableAndSlipPanel({
             </ul>
           </div>
 
-          <div className="rounded-3xl border border-[#DDD5C9] bg-white p-5 sm:p-6 shadow-[0_8px_28px_rgba(24,21,18,0.05)] dark:border-white/15 dark:bg-stone-900">
-            <h3 className="text-base font-extrabold text-[#181512] dark:text-white">
-              Daily Workload Rhythm
+          <div className="rounded-3xl border border-[#38BDF8]/25 bg-[#0A1336] p-5 sm:p-6 shadow-xl">
+            <h3 className="text-lg font-extrabold text-white">
+              Daily Workload Balance
             </h3>
             <div className="mt-5 grid grid-cols-5 gap-2.5">
               {DAYS.map((day) => {
@@ -1015,22 +1009,22 @@ export function TimetableAndSlipPanel({
                 return (
                   <div
                     key={day}
-                    className="flex flex-col items-center gap-1.5 rounded-xl p-1 transition-colors hover:bg-[#881337]/[0.06] dark:hover:bg-white/[0.05]"
+                    className="flex flex-col items-center gap-1.5 rounded-xl p-1 transition-colors hover:bg-white/8"
                   >
-                    <span className="font-mono text-xs font-bold text-[#575049] dark:text-stone-300 tabular-nums">
+                    <span className="font-mono text-xs font-bold text-[#93C5FD] tabular-nums">
                       {hrs}h
                     </span>
-                    <div className="flex h-24 w-full items-end rounded-lg bg-[#F5F1EB] p-1 dark:bg-white/8">
+                    <div className="flex h-24 w-full items-end rounded-lg bg-white/10 p-1">
                       <div
                         className={`w-full rounded-md transition-all duration-300 ${
                           hrs > 0
-                            ? "bg-gradient-to-t from-[#881337] to-[#D97706] dark:from-[#E11D48] dark:to-[#FBBF24]"
+                            ? "bg-gradient-to-t from-[#2563EB] to-[#38BDF8] shadow-[0_0_12px_rgba(56,189,248,0.55)]"
                             : "bg-transparent"
                         }`}
                         style={{ height: `${barPct}%` }}
                       />
                     </div>
-                    <span className="font-mono text-xs font-bold text-[#575049] dark:text-stone-400">
+                    <span className="font-mono text-xs font-extrabold text-white">
                       {day}
                     </span>
                   </div>

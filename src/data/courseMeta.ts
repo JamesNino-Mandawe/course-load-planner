@@ -33,9 +33,9 @@ export const COURSE_META: Record<string, CourseMeta> = {
     labUnits: 1,
     category: "Core Software Lab",
     prereq: "ES085",
-    accentLight: "bg-[#881337] border-[#6E0E2B] text-white shadow-[0_3px_10px_rgba(136,19,55,0.28)]",
-    accentDark: "dark:bg-[#BE123C] dark:border-[#FB7185]/60 dark:text-white",
-    accentDot: "bg-[#7C1D2A] dark:bg-[#FB7185]",
+    accentLight: "bg-[#1D4ED8] border-[#60A5FA]/70 text-white shadow-[0_6px_18px_rgba(29,78,216,0.45)]",
+    accentDark: "",
+    accentDot: "bg-[#38BDF8]",
     sections: [
       {
         id: "H1",
@@ -68,9 +68,9 @@ export const COURSE_META: Record<string, CourseMeta> = {
     labUnits: 1,
     category: "Design Studio",
     prereq: "CPEPE361",
-    accentLight: "bg-[#B45309] border-[#92400E] text-white shadow-[0_3px_10px_rgba(180,83,9,0.28)]",
-    accentDark: "dark:bg-[#D97706] dark:border-[#FCD34D]/60 dark:text-white",
-    accentDot: "bg-amber-600 dark:bg-amber-400",
+    accentLight: "bg-[#0284C7] border-[#7DD3FC]/70 text-white shadow-[0_6px_18px_rgba(2,132,199,0.45)]",
+    accentDark: "",
+    accentDot: "bg-[#38BDF8]",
     sections: [
       {
         id: "H1",
@@ -103,9 +103,9 @@ export const COURSE_META: Record<string, CourseMeta> = {
     labUnits: 1,
     category: "Programming",
     prereq: "ES084",
-    accentLight: "bg-[#0F766E] border-[#115E59] text-white shadow-[0_3px_10px_rgba(15,118,110,0.28)]",
-    accentDark: "dark:bg-[#0D9488] dark:border-[#5EEAD4]/60 dark:text-white",
-    accentDot: "bg-teal-600 dark:bg-teal-400",
+    accentLight: "bg-[#0F766E] border-[#5EEAD4]/70 text-white shadow-[0_6px_18px_rgba(15,118,110,0.45)]",
+    accentDark: "",
+    accentDot: "bg-[#2DD4BF]",
     sections: [
       {
         id: "H1",
@@ -135,9 +135,9 @@ export const COURSE_META: Record<string, CourseMeta> = {
     labUnits: 1,
     category: "Hardware Systems",
     prereq: "CPE361",
-    accentLight: "bg-[#3730A3] border-[#312E81] text-white shadow-[0_3px_10px_rgba(55,48,163,0.28)]",
-    accentDark: "dark:bg-[#4F46E5] dark:border-[#A5B4FC]/60 dark:text-white",
-    accentDot: "bg-indigo-600 dark:bg-indigo-400",
+    accentLight: "bg-[#5B21B6] border-[#C4B5FD]/70 text-white shadow-[0_6px_18px_rgba(91,33,182,0.45)]",
+    accentDark: "",
+    accentDot: "bg-[#A78BFA]",
     sections: [
       {
         id: "H1",
@@ -262,10 +262,10 @@ export function findConflictResolution(
 }
 
 const SOLID_HEX_BY_CODE: Record<string, string> = {
-  CPEPE361: "#881337",
-  CPE363: "#B45309",
+  CPEPE361: "#1D4ED8",
+  CPE363: "#0284C7",
   ES085: "#0F766E",
-  CPE463: "#3730A3",
+  CPE463: "#5B21B6",
 };
 
 /**

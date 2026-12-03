@@ -10,7 +10,6 @@ import {
   TimetableAndSlipPanel,
   WorkspaceSwitchBar,
 } from "@/components/LoadTrackerProvider";
-import ThemeToggle from "@/components/ThemeToggle";
 
 interface Course {
   id: string;
@@ -34,68 +33,65 @@ export default function CoursesPage() {
   );
 
   return (
-    <div className="relative min-h-screen text-[#181512] transition-colors duration-300 dark:text-stone-100">
+    <div className="relative min-h-screen text-white">
       <AmbientBackdrop />
 
       <LoadTrackerProvider courses={courses}>
-        {/* Sticky Floating Glass Top Bar */}
+        {/* Sticky Midnight Glass Top Bar */}
         <nav
           aria-label="Academic workspace navigation"
-          className="sticky top-0 z-30 border-b border-[#E4DDD2]/85 bg-[#FAF7F2]/80 backdrop-blur-xl dark:border-white/10 dark:bg-[#0B0A0C]/80 print:hidden"
+          className="sticky top-0 z-30 border-b border-[#38BDF8]/20 bg-[#060B22]/80 backdrop-blur-xl print:hidden"
         >
           <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-            <div className="flex items-center gap-2.5 text-sm font-bold text-[#575049] dark:text-stone-300">
+            <div className="flex items-center gap-3 text-sm sm:text-base font-bold text-[#BFDBFE]">
               <span
-                className="h-3 w-3 rounded-full bg-[#881337] dark:bg-[#FB7185]"
+                className="h-3 w-3 rounded-full bg-[#38BDF8] shadow-[0_0_12px_#38bdf8]"
                 aria-hidden="true"
               />
-              <span className="font-extrabold text-[#181512] dark:text-white">
+              <span className="font-black tracking-tight text-white">
                 CIT University
               </span>
-              <span className="text-[#C7BEB2] dark:text-stone-600">/</span>
-              <span className="truncate font-semibold">
+              <span className="text-[#38BDF8]/40">/</span>
+              <span className="truncate font-bold text-[#93C5FD]">
                 BS Computer Engineering
               </span>
             </div>
 
-            <div className="flex items-center gap-2.5">
-              <LiveNavPill totalAvailableUnits={totalAvailableUnits} />
-              <ThemeToggle />
-            </div>
+            <LiveNavPill totalAvailableUnits={totalAvailableUnits} />
           </div>
         </nav>
 
-        {/* Centered Single-Flow Studio Container */}
+        {/* Centered Single-Flow Engineering Command Workspace */}
         <main className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-          <header className="mx-auto mb-9 max-w-3xl text-center">
-            <h1 className="flex flex-col items-center text-4xl sm:text-6xl font-extrabold tracking-tight text-[#181512] dark:text-white text-balance leading-[1.08]">
+          <header className="mx-auto mb-10 max-w-3xl text-center">
+            <h1 className="flex flex-col items-center text-5xl sm:text-7xl font-black tracking-tight text-white text-balance leading-[1.04]">
               <span>Course Load Planner</span>
               <HeroTypewriter />
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg font-medium leading-relaxed text-[#4F4740] dark:text-stone-300">
-              Organize your{" "}
-              <strong className="font-extrabold text-[#181512] dark:text-white">
+            <p className="mx-auto mt-5 max-w-2xl text-base sm:text-xl font-medium leading-relaxed text-[#CBD5E1]">
+              Engineered for{" "}
+              <strong className="font-extrabold text-white">
                 CIT University Computer Engineering
-              </strong>{" "}
-              semester in one clear workspace. Pick sections, catch schedule
-              overlaps instantly, and export your live weekly timetable.
+              </strong>
+              . Configure sections, resolve schedule conflicts automatically,
+              and preview your live weekly timetable.
             </p>
           </header>
 
-          {/* Horizontal Live Command Strip */}
+          {/* Horizontal Live Telemetry Command Strip */}
           <StudioCommandStrip
             totalAvailableUnits={totalAvailableUnits}
             totalCourses={courses.length}
           />
 
-          {/* Clean View Switcher + Search/Filter/Sort */}
+          {/* Workspace Switcher + Search/Filter/Sort */}
           <WorkspaceSwitchBar totalCourses={courses.length} />
 
           {/* Course Catalog View (2x2 Spacious Grid, Server-Mapped) */}
           <CatalogViewShell>
             <section
               aria-label="Available CPE courses"
-              className="grid grid-cols-1 gap-5 sm:grid-cols-2"
+              className="grid grid-cols-1 gap-6 sm:grid-cols-2"
             >
               {courses.map((course) => (
                 <CourseCard
@@ -109,7 +105,7 @@ export default function CoursesPage() {
             </section>
           </CatalogViewShell>
 
-          {/* Timetable & Study Load Slip View */}
+          {/* Weekly Timetable & Study Load Slip View */}
           <TimetableAndSlipPanel totalAvailableUnits={totalAvailableUnits} />
         </main>
       </LoadTrackerProvider>
