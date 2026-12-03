@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 
 const PHRASES = [
-  "Plan your semester with clarity.",
-  "Eliminate schedule clashes.",
-  "Balance your engineering units.",
-  "Build your weekly timetable.",
+  "Lock in your focus.",
+  "Plan your semester calmly.",
+  "Zero schedule overlaps.",
+  "Balance your study load.",
 ];
 
 export default function HeroTypewriter() {
@@ -18,7 +18,7 @@ export default function HeroTypewriter() {
     const current = PHRASES[phraseIndex];
 
     if (!isDeleting && charCount === current.length) {
-      const pause = setTimeout(() => setIsDeleting(true), 2100);
+      const pause = setTimeout(() => setIsDeleting(true), 2200);
       return () => clearTimeout(pause);
     }
 
@@ -26,7 +26,7 @@ export default function HeroTypewriter() {
       const next = setTimeout(() => {
         setIsDeleting(false);
         setPhraseIndex((prev) => (prev + 1) % PHRASES.length);
-      }, 260);
+      }, 280);
       return () => clearTimeout(next);
     }
 
@@ -34,7 +34,7 @@ export default function HeroTypewriter() {
       () => {
         setCharCount((prev) => prev + (isDeleting ? -1 : 1));
       },
-      isDeleting ? 36 : 68
+      isDeleting ? 38 : 70
     );
 
     return () => clearTimeout(step);
@@ -43,11 +43,11 @@ export default function HeroTypewriter() {
   const visibleText = PHRASES[phraseIndex].slice(0, charCount);
 
   return (
-    <span className="inline-flex min-h-[1.25em] items-center text-[#1D4ED8]">
+    <span className="inline-flex min-h-[1.25em] items-center text-[#881337]">
       <span>{visibleText}</span>
       <span
         aria-hidden="true"
-        className="typewriter-caret ml-1 inline-block h-[0.95em] w-[3px] rounded-full bg-[#1D4ED8]"
+        className="typewriter-caret ml-1 inline-block h-[0.95em] w-[2.5px] rounded-full bg-[#881337]"
       />
     </span>
   );

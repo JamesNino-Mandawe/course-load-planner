@@ -66,24 +66,24 @@ export default function CourseCard({ code, title, units }: CourseCardProps) {
       onMouseLeave={() => setHoveredCode(null)}
       className={`group relative flex flex-col gap-5 rounded-3xl border p-5 sm:p-6 backdrop-blur-xl transition-all duration-200 xl:flex-row xl:items-center xl:justify-between ${
         isEnrolled
-          ? "border-[#1D4ED8] bg-white shadow-[0_12px_34px_rgba(29,78,216,0.12)] ring-2 ring-[#1D4ED8]/15 hover:-translate-y-0.5 hover:shadow-[0_16px_42px_rgba(29,78,216,0.18)]"
-          : "border-[#DCE6F2] bg-white/95 shadow-[0_6px_22px_rgba(15,23,42,0.04)] hover:-translate-y-0.5 hover:border-[#60A5FA] hover:ring-2 hover:ring-[#3B82F6]/15 hover:shadow-[0_14px_34px_rgba(29,78,216,0.1)]"
+          ? "border-[#881337]/45 bg-white shadow-[0_10px_30px_rgba(136,19,55,0.09)] ring-1 ring-[#881337]/15 hover:-translate-y-0.5 hover:shadow-[0_14px_38px_rgba(136,19,55,0.14)]"
+          : "border-[#E4DDD2] bg-white/95 shadow-[0_4px_18px_rgba(24,21,18,0.03)] hover:-translate-y-0.5 hover:border-[#881337]/45 hover:ring-1 hover:ring-[#881337]/12 hover:shadow-[0_12px_30px_rgba(24,21,18,0.06)]"
       }`}
     >
       {/* Left Zone: Identity, Title & Schedule */}
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="rounded-lg bg-[#EFF6FF] px-3 py-1 font-mono text-sm font-black tracking-wider text-[#1D4ED8] transition-colors group-hover:bg-[#1D4ED8] group-hover:text-white">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-lg bg-[#881337]/10 px-2.5 py-1 font-mono text-xs font-bold tracking-wider text-[#881337] transition-colors group-hover:bg-[#881337] group-hover:text-white">
             {code}
           </span>
-          <span className="rounded-lg border border-[#E2ECF7] bg-[#F8FAFC] px-2.5 py-1 font-mono text-xs font-extrabold text-[#334155] tabular-nums">
+          <span className="rounded-lg border border-[#EFEAE2] bg-[#FAF7F2] px-2.5 py-1 font-mono text-xs font-medium text-[#575049] tabular-nums">
             {units} {units === 1 ? "Unit" : "Units"}
             {meta ? ` · ${meta.lecUnits}L ${meta.labUnits}LAB` : ""}
           </span>
           {isEnrolled && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-extrabold text-emerald-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
               <span
-                className="h-2 w-2 rounded-full bg-emerald-600"
+                className="h-1.5 w-1.5 rounded-full bg-emerald-600"
                 aria-hidden="true"
               />
               Active Load
@@ -91,15 +91,15 @@ export default function CourseCard({ code, title, units }: CourseCardProps) {
           )}
         </div>
 
-        <h2 className="mt-3 text-2xl sm:text-[26px] font-black leading-tight tracking-tight text-[#0F172A] transition-colors group-hover:text-[#1D4ED8]">
+        <h2 className="mt-3 text-xl sm:text-2xl font-bold leading-snug tracking-tight text-[#181512] transition-colors group-hover:text-[#881337]">
           {title}
         </h2>
 
         {activeSection && (
-          <p className="mt-2 text-sm font-semibold text-[#475569]">
-            <strong className="font-extrabold text-[#0F172A]">
+          <p className="mt-1.5 text-sm font-normal text-[#6B625A]">
+            <span className="font-medium text-[#181512]">
               {activeSection.scheduleLabel}
-            </strong>{" "}
+            </span>{" "}
             · {activeSection.room} · {activeSection.instructor}
           </p>
         )}
@@ -108,7 +108,7 @@ export default function CourseCard({ code, title, units }: CourseCardProps) {
       {/* Right Zone: Section Switcher + Primary Enroll Toggle */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center xl:shrink-0">
         {meta && (
-          <div className="inline-flex self-start sm:self-auto rounded-xl border border-[#E2ECF7] bg-[#F4F8FD] p-1">
+          <div className="inline-flex self-start sm:self-auto rounded-xl border border-[#EFEAE2] bg-[#FAF7F2] p-1">
             {meta.sections.map((sec) => {
               const isSelected = sec.id === selectedSectionId;
               return (
@@ -117,14 +117,14 @@ export default function CourseCard({ code, title, units }: CourseCardProps) {
                   type="button"
                   onClick={() => selectCourseSection(code, sec.id)}
                   aria-pressed={isSelected}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-extrabold transition-all duration-150 cursor-pointer tabular-nums active:scale-[0.97] ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition-all duration-150 cursor-pointer tabular-nums active:scale-[0.97] ${
                     isSelected
-                      ? "bg-[#1D4ED8] text-white shadow-xs"
-                      : "text-[#475569] hover:bg-white hover:text-[#1D4ED8]"
+                      ? "bg-[#881337] text-white shadow-xs"
+                      : "text-[#575049] hover:bg-white hover:text-[#881337]"
                   }`}
                 >
                   <span>{sec.id}</span>
-                  <span className="text-[11px] opacity-85">
+                  <span className="text-[11px] opacity-80">
                     {sec.seatsTaken}/{sec.seatsMax}
                   </span>
                 </button>
@@ -137,10 +137,10 @@ export default function CourseCard({ code, title, units }: CourseCardProps) {
           type="button"
           onClick={handleToggle}
           aria-pressed={isEnrolled}
-          className={`flex min-h-12 w-full sm:w-52 items-center justify-center rounded-xl px-5 py-3 text-sm sm:text-base font-extrabold transition-all duration-150 cursor-pointer hover:-translate-y-0.5 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:ring-offset-2 ${
+          className={`flex min-h-11 w-full sm:w-52 items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-150 cursor-pointer hover:-translate-y-0.5 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#881337] focus:ring-offset-2 ${
             isEnrolled
-              ? "border-2 border-[#1D4ED8]/40 bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white hover:shadow-[0_8px_20px_rgba(29,78,216,0.25)]"
-              : "bg-[#0F172A] text-white shadow-xs hover:bg-[#1D4ED8] hover:shadow-[0_10px_24px_rgba(29,78,216,0.28)]"
+              ? "border border-[#881337]/35 bg-[#881337]/8 text-[#881337] hover:bg-[#881337] hover:text-white hover:shadow-[0_6px_18px_rgba(136,19,55,0.22)]"
+              : "bg-[#181512] text-white shadow-xs hover:bg-[#881337] hover:shadow-[0_8px_20px_rgba(136,19,55,0.25)]"
           }`}
         >
           {isEnrolled ? "Enrolled (Click to Drop)" : "Enroll Now"}
