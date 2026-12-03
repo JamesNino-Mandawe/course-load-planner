@@ -515,7 +515,7 @@ export function WorkspaceSwitchBar({
       {/* Inline Search, Filter & Sort */}
       {activeView === "catalog" && (
         <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center xl:justify-end">
-          <div className="relative flex-1 sm:max-w-[240px]">
+          <div className="relative flex-1 min-w-[180px] sm:max-w-[240px]">
             <label htmlFor="course-search" className="sr-only">
               Search courses
             </label>
@@ -525,7 +525,7 @@ export function WorkspaceSwitchBar({
               fill="none"
               stroke="currentColor"
               strokeWidth={1.8}
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A7F75]"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A7F75]"
             >
               <circle cx="9" cy="9" r="6" />
               <path d="m13.5 13.5 3.5 3.5" strokeLinecap="round" />
@@ -535,8 +535,8 @@ export function WorkspaceSwitchBar({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search code, title, room..."
-              className="w-full rounded-xl border border-[#E4DDD2]/90 bg-white/88 py-2.5 pl-10 pr-12 text-sm font-normal text-[#181512] placeholder:text-[#9A8F84] backdrop-blur-md transition-all hover:border-[#C7BEB2] focus:border-[#881337] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#881337]/12"
+              placeholder="Search courses..."
+              className="w-full rounded-xl border border-[#E4DDD2]/90 bg-white/90 py-2.5 pl-9 pr-11 text-sm font-normal text-[#181512] placeholder:text-[#9A8F84] backdrop-blur-md transition-all hover:border-[#C7BEB2] focus:border-[#881337] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#881337]/12"
             />
             {searchQuery.trim() !== "" && (
               <button
@@ -554,12 +554,12 @@ export function WorkspaceSwitchBar({
               aria-label="Filter by enrollment status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-              className="flex-1 sm:flex-none rounded-xl border border-[#E4DDD2]/90 bg-white/88 px-3 py-2.5 text-sm font-medium text-[#181512] backdrop-blur-md transition-all hover:border-[#C7BEB2] focus:border-[#881337] focus:outline-none focus:ring-2 focus:ring-[#881337]/12 cursor-pointer"
+              className="flex-1 sm:flex-none rounded-xl border border-[#E4DDD2]/90 bg-white/90 px-3 py-2.5 text-sm font-medium text-[#181512] backdrop-blur-md transition-all hover:border-[#C7BEB2] focus:border-[#881337] focus:outline-none focus:ring-2 focus:ring-[#881337]/12 cursor-pointer"
             >
-              <option value="all">Show: All ({totalCourses})</option>
-              <option value="enrolled">Show: Enrolled ({enrolledCount})</option>
+              <option value="all">All ({totalCourses})</option>
+              <option value="enrolled">Enrolled ({enrolledCount})</option>
               <option value="available">
-                Show: Available ({totalCourses - enrolledCount})
+                Available ({totalCourses - enrolledCount})
               </option>
             </select>
 
@@ -567,12 +567,12 @@ export function WorkspaceSwitchBar({
               aria-label="Sort courses"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="flex-1 sm:flex-none rounded-xl border border-[#E4DDD2]/90 bg-white/88 px-3 py-2.5 text-sm font-medium text-[#181512] backdrop-blur-md transition-all hover:border-[#C7BEB2] focus:border-[#881337] focus:outline-none focus:ring-2 focus:ring-[#881337]/12 cursor-pointer"
+              className="flex-1 sm:flex-none rounded-xl border border-[#E4DDD2]/90 bg-white/90 px-3 py-2.5 text-sm font-medium text-[#181512] backdrop-blur-md transition-all hover:border-[#C7BEB2] focus:border-[#881337] focus:outline-none focus:ring-2 focus:ring-[#881337]/12 cursor-pointer"
             >
-              <option value="default">Sort: Default</option>
-              <option value="units-desc">Sort: Highest Units</option>
-              <option value="units-asc">Sort: Lowest Units</option>
-              <option value="code-asc">Sort: Alphabetical</option>
+              <option value="default">Default</option>
+              <option value="units-desc">Highest Units</option>
+              <option value="units-asc">Lowest Units</option>
+              <option value="code-asc">Alphabetical</option>
             </select>
           </div>
         </div>

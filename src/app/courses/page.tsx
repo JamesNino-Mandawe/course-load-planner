@@ -38,13 +38,43 @@ export default function CoursesPage() {
       <AmbientBackdrop />
 
       <LoadTrackerProvider courses={courses}>
-        {/* Clean Top Title Bar with Moving Typewriter Animation */}
-        <header className="sticky top-0 z-30 border-b border-[#E4DDD2]/90 bg-[#FAF7F2]/85 backdrop-blur-xl print:hidden">
-          <div className="mx-auto flex w-full max-w-7xl flex-col gap-1 px-4 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:px-6">
-            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#181512]">
-              Course Load Planner
-            </h1>
-            <div className="text-base sm:text-xl font-semibold">
+        {/* Signature Top Brand Header with Crest & Live Typewriter Pill */}
+        <header className="sticky top-0 z-30 border-b border-[#E4DDD2]/90 bg-[#FAF6F0]/88 backdrop-blur-xl shadow-[0_2px_16px_rgba(24,21,18,0.03)] print:hidden">
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="flex items-center gap-3.5">
+              <div
+                aria-hidden="true"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#881337] to-[#B45309] text-white shadow-[0_6px_18px_rgba(136,19,55,0.28)]"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5"
+                >
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+                  <path d="M9 7h6M9 11h4" />
+                </svg>
+              </div>
+              <div>
+                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-none text-[#181512]">
+                  Course Load{" "}
+                  <span className="text-[#881337]">Planner</span>
+                </h1>
+                <p className="mt-1 text-xs font-medium tracking-wide text-[#787067]">
+                  CIT University · BS Computer Engineering
+                </p>
+              </div>
+            </div>
+
+            <div className="inline-flex items-center gap-2.5 self-start sm:self-auto rounded-full border border-[#E4DDD2] bg-white/90 px-4 py-2 text-sm sm:text-base font-semibold shadow-xs">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-[#881337] animate-pulse"
+              />
               <HeroTypewriter />
             </div>
           </div>
@@ -53,15 +83,15 @@ export default function CoursesPage() {
         {/* Aligned Asymmetric Workspace: Left Description + Lowered Summary Card | Right Horizontal Course Modules */}
         <main className="mx-auto w-full max-w-7xl px-4 py-7 sm:px-6 sm:py-9">
           <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[330px_minmax(0,1fr)]">
-            {/* LEFT COLUMN: Calm Description Above the Lowered Standby / In Progress Card */}
+            {/* LEFT COLUMN: Justified Calm Description Above the Lowered Standby / In Progress Card */}
             <div className="space-y-5 lg:sticky lg:top-24">
-              <p className="px-1 text-sm sm:text-[15px] font-normal leading-relaxed text-[#575049]">
+              <p className="px-1 text-justify text-sm sm:text-[15px] font-normal leading-relaxed text-[#4F4740]">
                 Organize your{" "}
                 <span className="font-semibold text-[#181512]">
                   CIT University Computer Engineering
                 </span>{" "}
                 semester in one calm workspace. Pick sections, catch schedule
-                overlaps, and export your live weekly timetable.
+                overlaps automatically, and export your live weekly timetable.
               </p>
 
               <StudioCommandStrip
