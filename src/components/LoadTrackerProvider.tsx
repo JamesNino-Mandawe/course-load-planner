@@ -269,7 +269,7 @@ export function StudioCommandStrip({
   return (
     <aside
       aria-label="Live Study Load Summary"
-      className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[#E4DDD2]/90 bg-white/90 p-6 backdrop-blur-md shadow-[0_12px_36px_rgba(24,21,18,0.06)] transition-all duration-200 hover:border-[#881337]/35 hover:shadow-[0_16px_42px_rgba(136,19,55,0.1)]"
+      className="relative flex flex-col overflow-hidden rounded-3xl border border-[#E4DDD2]/90 bg-white/92 p-5 sm:p-6 backdrop-blur-md shadow-[0_12px_36px_rgba(24,21,18,0.06)] transition-all duration-300 hover:border-[#881337]/35 hover:shadow-[0_16px_42px_rgba(136,19,55,0.1)]"
     >
       <div>
         {/* Circular Load Ring + Status */}
@@ -373,22 +373,26 @@ export function StudioCommandStrip({
           </div>
         </div>
 
-        {/* Enrolled Subjects Quick List (fills full-height card cleanly) */}
-        <div className="mt-5 border-t border-[#EFEAE2] pt-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[#787067]">
-            Selected Subjects
-          </p>
+        {/* Enrolled Subjects Quick List — compact at first, expands naturally as courses are added */}
+        <div className="mt-4 border-t border-[#EFEAE2] pt-3.5">
+          <div className="flex items-center justify-between">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-[#787067]">
+              Selected Subjects
+            </p>
+            <span className="font-mono text-[11px] font-semibold text-[#787067] tabular-nums">
+              {enrolledCount}
+            </span>
+          </div>
           {enrolledCount === 0 ? (
-            <p className="mt-2 rounded-2xl border border-dashed border-[#DFD6C9] bg-[#FAF7F2]/80 px-3.5 py-4 text-center text-xs leading-relaxed text-[#787067]">
-              Click <span className="font-semibold text-[#181512]">Enroll Now</span> on any
-              course card to add subjects and build your weekly schedule.
+            <p className="mt-1.5 text-xs text-[#8A7F75]">
+              None selected yet. Click Enroll Now on any course.
             </p>
           ) : (
             <ul className="mt-2.5 space-y-2">
               {enrolledList.map((course) => (
                 <li
                   key={course.code}
-                  className="flex items-center justify-between gap-2 rounded-xl border border-[#EFEAE2] bg-[#FAF7F2] px-3 py-2 text-xs"
+                  className="flex items-center justify-between gap-2 rounded-xl border border-[#EFEAE2] bg-[#FAF7F2] px-3 py-2 text-xs transition-all duration-150 hover:border-[#881337]/30"
                 >
                   <div className="min-w-0">
                     <span className="font-mono font-bold text-[#881337]">
@@ -431,8 +435,8 @@ export function StudioCommandStrip({
         )}
       </div>
 
-      {/* Action Controls pinned neatly to bottom */}
-      <div className="mt-6 space-y-2.5 border-t border-[#EFEAE2] pt-4 print:hidden">
+      {/* Action Controls snug below selected subjects */}
+      <div className="mt-4 space-y-2 border-t border-[#EFEAE2] pt-4 print:hidden">
         <button
           type="button"
           onClick={handleDownloadSlip}
@@ -574,7 +578,7 @@ export function WorkspaceSwitchBar({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search courses..."
+              placeholder="Search courses"
               className="w-full rounded-xl border border-[#E4DDD2]/90 bg-white/90 py-2.5 pl-9 pr-11 text-sm font-normal text-[#181512] placeholder:text-[#9A8F84] backdrop-blur-md transition-all hover:border-[#C7BEB2] focus:border-[#881337] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#881337]/12"
             />
             {searchQuery.trim() !== "" && (
