@@ -300,93 +300,168 @@ export function StudioCommandStrip({
     }
   };
 
+  const ringRadius = 42;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringOffset =
+    ringCircumference - (progressPercent / 100) * ringCircumference;
+
   return (
-    <section
+    <aside
       aria-label="Live Study Load Telemetry"
-      className="relative overflow-hidden rounded-3xl border border-[#38BDF8]/25 bg-[#0A143A]/85 backdrop-blur-2xl shadow-[0_20px_60px_rgba(2,6,23,0.65)] transition-all duration-200 hover:border-[#38BDF8]/55 hover:shadow-[0_24px_70px_rgba(37,99,235,0.28)]"
+      className="relative overflow-hidden rounded-3xl border border-[#38BDF8]/25 bg-[#0A143A]/88 p-5 sm:p-6 backdrop-blur-2xl shadow-[0_20px_60px_rgba(2,6,23,0.7)] transition-all duration-200 hover:border-[#38BDF8]/55"
     >
-      <div className="flex flex-col gap-6 p-5 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
-        {/* Horizontal KPI Tiles */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-          <div className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-[#1D4ED8]/20">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#93C5FD]">
-              Active Units
-            </p>
-            <p className="mt-1 flex items-baseline gap-1 font-mono text-3xl sm:text-4xl font-black text-white tabular-nums">
-              <span>{enrolledUnits}</span>
-              <span className="text-sm font-bold text-[#93C5FD]/80">
-                / {totalAvailableUnits}
-              </span>
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-[#1D4ED8]/20">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#93C5FD]">
-              Weekly Hours
-            </p>
-            <p className="mt-1 font-mono text-3xl sm:text-4xl font-black text-white tabular-nums">
-              {weeklyHours}
-              <span className="ml-1 text-sm font-bold text-[#93C5FD]/80">
-                hrs
-              </span>
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-[#1D4ED8]/20">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#93C5FD]">
-              Schedule
-            </p>
-            <p className="mt-2.5 text-lg font-extrabold text-white">
-              {enrolledCount === 0
-                ? "Standby"
-                : conflicts.length > 0
-                  ? "Conflict"
-                  : freeDays.length > 0
-                    ? `${freeDays.slice(0, 2).join(", ")} Free`
-                    : "Full Week"}
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-[#1D4ED8]/20">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#93C5FD]">
-              Assessment
-            </p>
-            <p className="mt-2.5 font-mono text-lg font-extrabold text-white tabular-nums">
-              ₱{estimatedFee.toLocaleString("en-PH")}
-            </p>
+      {/* Circular Load Ring + Unit Summary */}
+      <div className="flex items-center gap-4">
+        <div className="relative flex h-24 w-24 shrink-0 items-center justify-center">
+          <svg
+            viewBox="0 0 100 100"
+            className="h-24 w-24 -rotate-90"
+            aria-hidden="true"
+          >
+            <circle
+              cx="50"
+              cy="50"
+              r={ringRadius}
+              fill="none"
+              stroke="rgba(255,255,255,0.1)"
+              strokeWidth="8"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r={ringRadius}
+              fill="none"
+              stroke={conflicts.length > 0 ? "#EF4444" : "#38BDF8"}
+              strokeWidth="8"
+              strokeLinecap="round"
+              strokeDasharray={ringCircumference}
+              strokeDashoffset={ringOffset}
+              className="transition-all duration-500 ease-out"
+            />
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center tabular-nums">
+            <span className="font-mono text-2xl font-black leading-none text-white">
+              {enrolledUnits}
+            </span>
+            <span className="mt-0.5 font-mono text-[11px] font-bold text-[#93C5FD]">
+              of {totalAvailableUnits}u
+            </span>
           </div>
         </div>
 
-        {/* Action Controls */}
-        <div className="flex flex-wrap items-center gap-2.5 print:hidden">
-          <button
-            type="button"
-            onClick={handleDownloadSlip}
-            disabled={enrolledCount === 0}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-5 py-2.5 text-base font-extrabold text-white shadow-[0_8px_24px_rgba(14,165,233,0.35)] transition-all duration-150 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_12px_30px_rgba(56,189,248,0.5)] active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:from-slate-700 disabled:to-slate-700 disabled:text-slate-400 disabled:shadow-none cursor-pointer"
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.2}
-              className="h-4 w-4"
-            >
-              <path
-                d="M10 3.5v9m0 0-3-3m3 3 3-3M4 14.5v1a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span>{downloadedSlip ? "Downloaded" : "Download"}</span>
-          </button>
+        <div className="min-w-0">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#7DD3FC]">
+            Active Load
+          </p>
+          <p className="mt-1 text-2xl font-black tracking-tight text-white">
+            {enrolledCount === 0
+              ? "Standby"
+              : conflicts.length > 0
+                ? "Clash Alert"
+                : enrolledUnits >= totalAvailableUnits
+                  ? "Full Load"
+                  : "In Progress"}
+          </p>
+          <p className="mt-0.5 font-mono text-xs font-bold text-[#BFDBFE] tabular-nums">
+            {totalLecUnits}L · {totalLabUnits}LAB · {progressPercent}%
+          </p>
+        </div>
+      </div>
 
+      {/* 2x2 Compact Telemetry Bento */}
+      <div className="mt-5 grid grid-cols-2 gap-2.5">
+        <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-3.5 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-[#1D4ED8]/25">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#93C5FD]">
+            Weekly Hours
+          </p>
+          <p className="mt-1 font-mono text-xl font-black text-white tabular-nums">
+            {weeklyHours} hrs
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-3.5 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-[#1D4ED8]/25">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#93C5FD]">
+            Courses
+          </p>
+          <p className="mt-1 font-mono text-xl font-black text-white tabular-nums">
+            {enrolledCount} / {totalCourses}
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-3.5 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-[#1D4ED8]/25">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#93C5FD]">
+            Free Days
+          </p>
+          <p className="mt-1 truncate text-sm font-extrabold text-white">
+            {enrolledCount === 0
+              ? "Mon to Fri"
+              : freeDays.length > 0
+                ? freeDays.slice(0, 2).join(", ")
+                : "None"}
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-3.5 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-[#1D4ED8]/25">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#93C5FD]">
+            Assessment
+          </p>
+          <p className="mt-1 font-mono text-sm font-extrabold text-white tabular-nums">
+            ₱{estimatedFee.toLocaleString("en-PH")}
+          </p>
+        </div>
+      </div>
+
+      {/* Conflict Smart Fix Card */}
+      {conflicts.length > 0 && (
+        <div className="mt-4 rounded-2xl border border-red-400/50 bg-red-600/25 p-3.5 text-xs text-red-100">
+          <p className="font-extrabold text-white">
+            Clash: {conflicts.map((c) => c.pairLabel).join(", ")}
+          </p>
+          {autoFix && (
+            <button
+              type="button"
+              onClick={() =>
+                selectCourseSection(autoFix.code, autoFix.targetSectionId)
+              }
+              className="mt-2.5 w-full rounded-xl bg-red-500 px-3 py-2 text-xs font-extrabold text-white shadow-md transition-all hover:bg-red-400 active:scale-[0.98] cursor-pointer"
+            >
+              Smart Fix: Switch {autoFix.code} to {autoFix.targetSectionId}
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Action Controls */}
+      <div className="mt-5 space-y-2.5 print:hidden">
+        <button
+          type="button"
+          onClick={handleDownloadSlip}
+          disabled={enrolledCount === 0}
+          className="flex w-full min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2.5 text-base font-extrabold text-white shadow-[0_8px_24px_rgba(14,165,233,0.35)] transition-all duration-150 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_12px_30px_rgba(56,189,248,0.5)] active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:from-slate-700 disabled:to-slate-700 disabled:text-slate-400 disabled:shadow-none cursor-pointer"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2.2}
+            className="h-4 w-4"
+          >
+            <path
+              d="M10 3.5v9m0 0-3-3m3 3 3-3M4 14.5v1a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span>{downloadedSlip ? "Downloaded" : "Download"}</span>
+        </button>
+
+        <div className="grid grid-cols-2 gap-2.5">
           <button
             type="button"
             onClick={handleCopySlip}
             disabled={enrolledCount === 0}
-            className="min-h-12 rounded-xl border border-[#38BDF8]/35 bg-white/[0.06] px-4 py-2.5 text-base font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8] hover:bg-[#38BDF8]/20 hover:shadow-[0_0_20px_rgba(56,189,248,0.28)] active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+            className="min-h-11 rounded-xl border border-[#38BDF8]/35 bg-white/[0.06] px-3 py-2 text-sm font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8] hover:bg-[#38BDF8]/20 active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
           >
             {copied ? "Copied" : "Copy"}
           </button>
@@ -398,46 +473,13 @@ export function StudioCommandStrip({
               setTimeout(() => window.print(), 120);
             }}
             disabled={enrolledCount === 0}
-            className="min-h-12 rounded-xl border border-[#38BDF8]/35 bg-white/[0.06] px-4 py-2.5 text-base font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8] hover:bg-[#38BDF8]/20 hover:shadow-[0_0_20px_rgba(56,189,248,0.28)] active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+            className="min-h-11 rounded-xl border border-[#38BDF8]/35 bg-white/[0.06] px-3 py-2 text-sm font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8] hover:bg-[#38BDF8]/20 active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
           >
             Print
           </button>
         </div>
       </div>
-
-      {/* Inline Conflict Smart Fix Banner */}
-      {conflicts.length > 0 && (
-        <div className="flex flex-col gap-3 border-t border-red-400/35 bg-red-600/20 px-6 py-4 text-sm sm:text-base text-red-100 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-extrabold">
-            Schedule Clash Detected:{" "}
-            {conflicts.map((c) => c.pairLabel).join(", ")}
-          </p>
-          {autoFix && (
-            <button
-              type="button"
-              onClick={() =>
-                selectCourseSection(autoFix.code, autoFix.targetSectionId)
-              }
-              className="inline-flex shrink-0 items-center justify-center rounded-xl bg-red-500 px-4 py-2 text-sm font-extrabold text-white shadow-[0_6px_20px_rgba(239,68,68,0.4)] transition-all hover:-translate-y-0.5 hover:bg-red-400 active:scale-[0.98] cursor-pointer"
-            >
-              Smart Fix: Switch {autoFix.code} to {autoFix.targetSectionId}
-            </button>
-          )}
-        </div>
-      )}
-
-      {/* Luminous Bottom Progress Bar */}
-      <div className="h-2 w-full bg-white/10">
-        <div
-          className={`h-full transition-all duration-300 ease-out ${
-            conflicts.length > 0
-              ? "bg-red-500 shadow-[0_0_14px_#ef4444]"
-              : "bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#7DD3FC] shadow-[0_0_16px_rgba(56,189,248,0.8)]"
-          }`}
-          style={{ width: `${progressPercent}%` }}
-        />
-      </div>
-    </section>
+    </aside>
   );
 }
 

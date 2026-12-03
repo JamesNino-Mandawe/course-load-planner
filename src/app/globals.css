@@ -63,6 +63,19 @@ body {
   animation: caretBlink 0.9s step-end infinite;
 }
 
+@keyframes splashLoad {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.splash-bar {
+  animation: splashLoad 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .circuit-pulse-1,
   .circuit-pulse-2,

@@ -10,6 +10,7 @@ import {
   TimetableAndSlipPanel,
   WorkspaceSwitchBar,
 } from "@/components/LoadTrackerProvider";
+import WelcomeSplash from "@/components/WelcomeSplash";
 
 interface Course {
   id: string;
@@ -34,6 +35,7 @@ export default function CoursesPage() {
 
   return (
     <div className="relative min-h-screen text-white">
+      <WelcomeSplash />
       <AmbientBackdrop />
 
       <LoadTrackerProvider courses={courses}>
@@ -42,7 +44,7 @@ export default function CoursesPage() {
           aria-label="Academic workspace navigation"
           className="sticky top-0 z-30 border-b border-[#38BDF8]/20 bg-[#060B22]/80 backdrop-blur-xl print:hidden"
         >
-          <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+          <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
             <div className="flex items-center gap-3 text-sm sm:text-base font-bold text-[#BFDBFE]">
               <span
                 className="h-3 w-3 rounded-full bg-[#38BDF8] shadow-[0_0_12px_#38bdf8]"
@@ -61,52 +63,62 @@ export default function CoursesPage() {
           </div>
         </nav>
 
-        {/* Centered Single-Flow Engineering Command Workspace */}
-        <main className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-          <header className="mx-auto mb-10 max-w-3xl text-center">
-            <h1 className="flex flex-col items-center text-5xl sm:text-7xl font-black tracking-tight text-white text-balance leading-[1.04]">
-              <span>Course Load Planner</span>
-              <HeroTypewriter />
-            </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-base sm:text-xl font-medium leading-relaxed text-[#CBD5E1]">
-              Engineered for{" "}
-              <strong className="font-extrabold text-white">
-                CIT University Computer Engineering
-              </strong>
-              . Configure sections, resolve schedule conflicts automatically,
-              and preview your live weekly timetable.
-            </p>
-          </header>
+        {/* Asymmetric Left-Cockpit + Right-Stage Engineering Workspace */}
+        <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[340px_minmax(0,1fr)]">
+            {/* LEFT COCKPIT: Editorial Title + Live Telemetry Gauge & Dock */}
+            <div className="space-y-6 lg:sticky lg:top-20">
+              <header>
+                <h1 className="flex flex-col items-start text-4xl sm:text-5xl font-black tracking-tight text-white leading-[1.05]">
+                  <span>Course Load Planner</span>
+                  <HeroTypewriter />
+                </h1>
+                <p className="mt-4 text-base font-medium leading-relaxed text-[#CBD5E1]">
+                  Engineered for{" "}
+                  <strong className="font-extrabold text-white">
+                    CIT University Computer Engineering
+                  </strong>
+                  . Configure sections, auto resolve schedule clashes, and map
+                  your live weekly timetable.
+                </p>
+              </header>
 
-          {/* Horizontal Live Telemetry Command Strip */}
-          <StudioCommandStrip
-            totalAvailableUnits={totalAvailableUnits}
-            totalCourses={courses.length}
-          />
+              <StudioCommandStrip
+                totalAvailableUnits={totalAvailableUnits}
+                totalCourses={courses.length}
+              />
+            </div>
 
-          {/* Workspace Switcher + Search/Filter/Sort */}
-          <WorkspaceSwitchBar totalCourses={courses.length} />
+            {/* RIGHT MAIN STAGE: Mode Bar + Horizontal Course Module Stack / Timetable */}
+            <div className="min-w-0">
+              <div className="-mt-7">
+                <WorkspaceSwitchBar totalCourses={courses.length} />
+              </div>
 
-          {/* Course Catalog View (2x2 Spacious Grid, Server-Mapped) */}
-          <CatalogViewShell>
-            <section
-              aria-label="Available CPE courses"
-              className="grid grid-cols-1 gap-6 sm:grid-cols-2"
-            >
-              {courses.map((course) => (
-                <CourseCard
-                  key={course.id}
-                  code={course.code}
-                  title={course.title}
-                  units={course.units}
-                />
-              ))}
-              <FilterEmptyState courses={courses} />
-            </section>
-          </CatalogViewShell>
+              {/* Horizontal Engineering Module Stack (Server-Mapped) */}
+              <CatalogViewShell>
+                <section
+                  aria-label="Available CPE courses"
+                  className="flex flex-col gap-4"
+                >
+                  {courses.map((course) => (
+                    <CourseCard
+                      key={course.id}
+                      code={course.code}
+                      title={course.title}
+                      units={course.units}
+                    />
+                  ))}
+                  <FilterEmptyState courses={courses} />
+                </section>
+              </CatalogViewShell>
 
-          {/* Weekly Timetable & Study Load Slip View */}
-          <TimetableAndSlipPanel totalAvailableUnits={totalAvailableUnits} />
+              {/* Weekly Timetable & Study Load Slip View */}
+              <TimetableAndSlipPanel
+                totalAvailableUnits={totalAvailableUnits}
+              />
+            </div>
+          </div>
         </main>
       </LoadTrackerProvider>
     </div>
