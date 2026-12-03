@@ -64,10 +64,10 @@ export default function CourseCard({ code, title, units }: CourseCardProps) {
       style={{ order: getSortOrder(code) }}
       onMouseEnter={() => setHoveredCode(code)}
       onMouseLeave={() => setHoveredCode(null)}
-      className={`group relative flex flex-col gap-5 rounded-3xl border p-5 sm:p-6 backdrop-blur-xl transition-all duration-200 xl:flex-row xl:items-center xl:justify-between ${
+      className={`group relative flex flex-col gap-5 rounded-3xl border p-5 sm:p-6 backdrop-blur-md transition-all duration-200 xl:flex-row xl:items-center xl:justify-between ${
         isEnrolled
-          ? "border-[#881337]/45 bg-white shadow-[0_10px_30px_rgba(136,19,55,0.09)] ring-1 ring-[#881337]/15 hover:-translate-y-0.5 hover:shadow-[0_14px_38px_rgba(136,19,55,0.14)]"
-          : "border-[#E4DDD2] bg-white/95 shadow-[0_4px_18px_rgba(24,21,18,0.03)] hover:-translate-y-0.5 hover:border-[#881337]/45 hover:ring-1 hover:ring-[#881337]/12 hover:shadow-[0_12px_30px_rgba(24,21,18,0.06)]"
+          ? "border-[#881337]/50 bg-white/92 shadow-[0_12px_34px_rgba(136,19,55,0.1)] ring-1 ring-[#881337]/15 hover:-translate-y-0.5 hover:shadow-[0_16px_42px_rgba(136,19,55,0.15)]"
+          : "border-[#E4DDD2]/90 bg-white/88 shadow-[0_6px_22px_rgba(24,21,18,0.04)] hover:-translate-y-0.5 hover:border-[#881337]/45 hover:bg-white/95 hover:ring-1 hover:ring-[#881337]/12 hover:shadow-[0_14px_34px_rgba(24,21,18,0.08)]"
       }`}
     >
       {/* Left Zone: Identity, Title & Schedule */}

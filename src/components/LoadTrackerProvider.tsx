@@ -269,7 +269,7 @@ export function StudioCommandStrip({
   return (
     <aside
       aria-label="Live Study Load Summary"
-      className="relative overflow-hidden rounded-3xl border border-[#E4DDD2] bg-white/95 p-6 backdrop-blur-xl shadow-[0_10px_34px_rgba(24,21,18,0.05)] transition-all duration-200 hover:border-[#D0C5B6] hover:shadow-[0_14px_38px_rgba(136,19,55,0.08)]"
+      className="relative overflow-hidden rounded-3xl border border-[#E4DDD2]/90 bg-white/88 p-6 backdrop-blur-md shadow-[0_12px_36px_rgba(24,21,18,0.06)] transition-all duration-200 hover:border-[#881337]/35 hover:shadow-[0_16px_42px_rgba(136,19,55,0.1)]"
     >
       {/* Circular Load Ring + Status */}
       <div className="flex items-center gap-4">
@@ -464,19 +464,19 @@ export function WorkspaceSwitchBar({
   const enrolledCount = Object.keys(enrolledCourses).length;
 
   return (
-    <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between print:hidden">
+    <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between print:hidden">
       {/* Primary View Switcher */}
       <div
         role="tablist"
         aria-label="Workspace view"
-        className="inline-flex rounded-2xl border border-[#E4DDD2] bg-white/95 p-1.5 backdrop-blur-md shadow-xs"
+        className="inline-flex shrink-0 rounded-2xl border border-[#E4DDD2]/90 bg-white/88 p-1.5 backdrop-blur-md shadow-xs"
       >
         <button
           type="button"
           role="tab"
           aria-selected={activeView === "catalog"}
           onClick={() => setActiveView("catalog")}
-          className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-150 cursor-pointer ${
+          className={`flex items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-150 cursor-pointer ${
             activeView === "catalog"
               ? "bg-[#181512] text-white shadow-xs"
               : "text-[#575049] hover:bg-[#FAF7F2] hover:text-[#881337]"
@@ -491,7 +491,7 @@ export function WorkspaceSwitchBar({
           role="tab"
           aria-selected={activeView === "schedule"}
           onClick={() => setActiveView("schedule")}
-          className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-150 cursor-pointer ${
+          className={`flex items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-150 cursor-pointer ${
             activeView === "schedule"
               ? "bg-[#181512] text-white shadow-xs"
               : "text-[#575049] hover:bg-[#FAF7F2] hover:text-[#881337]"
@@ -514,8 +514,8 @@ export function WorkspaceSwitchBar({
 
       {/* Inline Search, Filter & Sort */}
       {activeView === "catalog" && (
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          <div className="relative sm:w-56">
+        <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center xl:justify-end">
+          <div className="relative flex-1 sm:max-w-[240px]">
             <label htmlFor="course-search" className="sr-only">
               Search courses
             </label>
@@ -536,7 +536,7 @@ export function WorkspaceSwitchBar({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search code, title, room..."
-              className="w-full rounded-xl border border-[#E4DDD2] bg-white/95 py-2.5 pl-10 pr-14 text-sm font-normal text-[#181512] placeholder:text-[#9A8F84] transition-all hover:border-[#C7BEB2] focus:border-[#881337] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#881337]/12"
+              className="w-full rounded-xl border border-[#E4DDD2]/90 bg-white/88 py-2.5 pl-10 pr-12 text-sm font-normal text-[#181512] placeholder:text-[#9A8F84] backdrop-blur-md transition-all hover:border-[#C7BEB2] focus:border-[#881337] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#881337]/12"
             />
             {searchQuery.trim() !== "" && (
               <button
@@ -549,12 +549,12 @@ export function WorkspaceSwitchBar({
             )}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <select
               aria-label="Filter by enrollment status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-              className="flex-1 sm:flex-none rounded-xl border border-[#E4DDD2] bg-white/95 px-3 py-2.5 text-sm font-medium text-[#181512] transition-all hover:border-[#C7BEB2] focus:border-[#881337] focus:outline-none focus:ring-2 focus:ring-[#881337]/12 cursor-pointer"
+              className="flex-1 sm:flex-none rounded-xl border border-[#E4DDD2]/90 bg-white/88 px-3 py-2.5 text-sm font-medium text-[#181512] backdrop-blur-md transition-all hover:border-[#C7BEB2] focus:border-[#881337] focus:outline-none focus:ring-2 focus:ring-[#881337]/12 cursor-pointer"
             >
               <option value="all">Show: All ({totalCourses})</option>
               <option value="enrolled">Show: Enrolled ({enrolledCount})</option>
@@ -567,7 +567,7 @@ export function WorkspaceSwitchBar({
               aria-label="Sort courses"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="flex-1 sm:flex-none rounded-xl border border-[#E4DDD2] bg-white/95 px-3 py-2.5 text-sm font-medium text-[#181512] transition-all hover:border-[#C7BEB2] focus:border-[#881337] focus:outline-none focus:ring-2 focus:ring-[#881337]/12 cursor-pointer"
+              className="flex-1 sm:flex-none rounded-xl border border-[#E4DDD2]/90 bg-white/88 px-3 py-2.5 text-sm font-medium text-[#181512] backdrop-blur-md transition-all hover:border-[#C7BEB2] focus:border-[#881337] focus:outline-none focus:ring-2 focus:ring-[#881337]/12 cursor-pointer"
             >
               <option value="default">Sort: Default</option>
               <option value="units-desc">Sort: Highest Units</option>
