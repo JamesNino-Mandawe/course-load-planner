@@ -269,131 +269,170 @@ export function StudioCommandStrip({
   return (
     <aside
       aria-label="Live Study Load Summary"
-      className="relative overflow-hidden rounded-3xl border border-[#E4DDD2]/90 bg-white/88 p-6 backdrop-blur-md shadow-[0_12px_36px_rgba(24,21,18,0.06)] transition-all duration-200 hover:border-[#881337]/35 hover:shadow-[0_16px_42px_rgba(136,19,55,0.1)]"
+      className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[#E4DDD2]/90 bg-white/90 p-6 backdrop-blur-md shadow-[0_12px_36px_rgba(24,21,18,0.06)] transition-all duration-200 hover:border-[#881337]/35 hover:shadow-[0_16px_42px_rgba(136,19,55,0.1)]"
     >
-      {/* Circular Load Ring + Status */}
-      <div className="flex items-center gap-4">
-        <div className="relative flex h-24 w-24 shrink-0 items-center justify-center">
-          <svg
-            viewBox="0 0 100 100"
-            className="h-24 w-24 -rotate-90"
-            aria-hidden="true"
-          >
-            <circle
-              cx="50"
-              cy="50"
-              r={ringRadius}
-              fill="none"
-              stroke="#EFEAE2"
-              strokeWidth="7"
-            />
-            <circle
-              cx="50"
-              cy="50"
-              r={ringRadius}
-              fill="none"
-              stroke={conflicts.length > 0 ? "#DC2626" : "#881337"}
-              strokeWidth="7"
-              strokeLinecap="round"
-              strokeDasharray={ringCircumference}
-              strokeDashoffset={ringOffset}
-              className="transition-all duration-500 ease-out"
-            />
-          </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center tabular-nums">
-            <span className="font-mono text-2xl font-bold leading-none text-[#181512]">
-              {enrolledUnits}
-            </span>
-            <span className="mt-0.5 font-mono text-[11px] font-medium text-[#787067]">
-              of {totalAvailableUnits}u
-            </span>
+      <div>
+        {/* Circular Load Ring + Status */}
+        <div className="flex items-center gap-4">
+          <div className="relative flex h-24 w-24 shrink-0 items-center justify-center">
+            <svg
+              viewBox="0 0 100 100"
+              className="h-24 w-24 -rotate-90"
+              aria-hidden="true"
+            >
+              <circle
+                cx="50"
+                cy="50"
+                r={ringRadius}
+                fill="none"
+                stroke="#EFEAE2"
+                strokeWidth="7"
+              />
+              <circle
+                cx="50"
+                cy="50"
+                r={ringRadius}
+                fill="none"
+                stroke={conflicts.length > 0 ? "#DC2626" : "#881337"}
+                strokeWidth="7"
+                strokeLinecap="round"
+                strokeDasharray={ringCircumference}
+                strokeDashoffset={ringOffset}
+                className="transition-all duration-500 ease-out"
+              />
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center tabular-nums">
+              <span className="font-mono text-2xl font-bold leading-none text-[#181512]">
+                {enrolledUnits}
+              </span>
+              <span className="mt-0.5 font-mono text-[11px] font-medium text-[#787067]">
+                of {totalAvailableUnits}u
+              </span>
+            </div>
+          </div>
+
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#881337]">
+              Active Load
+            </p>
+            <p className="mt-1 text-xl font-bold tracking-tight text-[#181512]">
+              {enrolledCount === 0
+                ? "Standby"
+                : conflicts.length > 0
+                  ? "Clash Alert"
+                  : enrolledUnits >= totalAvailableUnits
+                    ? "Full Load"
+                    : "In Progress"}
+            </p>
+            <p className="mt-0.5 font-mono text-xs font-normal text-[#787067] tabular-nums">
+              {totalLecUnits}L · {totalLabUnits}LAB · {progressPercent}%
+            </p>
           </div>
         </div>
 
-        <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#881337]">
-            Active Load
-          </p>
-          <p className="mt-1 text-xl font-bold tracking-tight text-[#181512]">
-            {enrolledCount === 0
-              ? "Standby"
-              : conflicts.length > 0
-                ? "Clash Alert"
-                : enrolledUnits >= totalAvailableUnits
-                  ? "Full Load"
-                  : "In Progress"}
-          </p>
-          <p className="mt-0.5 font-mono text-xs font-normal text-[#787067] tabular-nums">
-            {totalLecUnits}L · {totalLabUnits}LAB · {progressPercent}%
-          </p>
-        </div>
-      </div>
+        {/* 2x2 Calm Telemetry Bento */}
+        <div className="mt-5 grid grid-cols-2 gap-2.5">
+          <div className="rounded-2xl border border-[#EFEAE2] bg-[#FAF7F2] px-3.5 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#881337]/30 hover:bg-[#F7F1EB]">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-[#787067]">
+              Weekly Hours
+            </p>
+            <p className="mt-1 font-mono text-lg font-semibold text-[#181512] tabular-nums">
+              {weeklyHours} hrs
+            </p>
+          </div>
 
-      {/* 2x2 Calm Telemetry Bento */}
-      <div className="mt-5 grid grid-cols-2 gap-2.5">
-        <div className="rounded-2xl border border-[#EFEAE2] bg-[#FAF7F2] px-3.5 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#881337]/30 hover:bg-[#F7F1EB]">
+          <div className="rounded-2xl border border-[#EFEAE2] bg-[#FAF7F2] px-3.5 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#881337]/30 hover:bg-[#F7F1EB]">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-[#787067]">
+              Courses
+            </p>
+            <p className="mt-1 font-mono text-lg font-semibold text-[#181512] tabular-nums">
+              {enrolledCount} / {totalCourses}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-[#EFEAE2] bg-[#FAF7F2] px-3.5 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#881337]/30 hover:bg-[#F7F1EB]">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-[#787067]">
+              Free Days
+            </p>
+            <p className="mt-1 truncate text-sm font-semibold text-[#181512]">
+              {enrolledCount === 0
+                ? "Mon to Fri"
+                : freeDays.length > 0
+                  ? freeDays.slice(0, 2).join(", ")
+                  : "None"}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-[#EFEAE2] bg-[#FAF7F2] px-3.5 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#881337]/30 hover:bg-[#F7F1EB]">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-[#787067]">
+              Assessment
+            </p>
+            <p className="mt-1 font-mono text-sm font-semibold text-[#181512] tabular-nums">
+              ₱{estimatedFee.toLocaleString("en-PH")}
+            </p>
+          </div>
+        </div>
+
+        {/* Enrolled Subjects Quick List (fills full-height card cleanly) */}
+        <div className="mt-5 border-t border-[#EFEAE2] pt-4">
           <p className="text-[11px] font-medium uppercase tracking-wider text-[#787067]">
-            Weekly Hours
+            Selected Subjects
           </p>
-          <p className="mt-1 font-mono text-lg font-semibold text-[#181512] tabular-nums">
-            {weeklyHours} hrs
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-[#EFEAE2] bg-[#FAF7F2] px-3.5 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#881337]/30 hover:bg-[#F7F1EB]">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[#787067]">
-            Courses
-          </p>
-          <p className="mt-1 font-mono text-lg font-semibold text-[#181512] tabular-nums">
-            {enrolledCount} / {totalCourses}
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-[#EFEAE2] bg-[#FAF7F2] px-3.5 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#881337]/30 hover:bg-[#F7F1EB]">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[#787067]">
-            Free Days
-          </p>
-          <p className="mt-1 truncate text-sm font-semibold text-[#181512]">
-            {enrolledCount === 0
-              ? "Mon to Fri"
-              : freeDays.length > 0
-                ? freeDays.slice(0, 2).join(", ")
-                : "None"}
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-[#EFEAE2] bg-[#FAF7F2] px-3.5 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#881337]/30 hover:bg-[#F7F1EB]">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[#787067]">
-            Assessment
-          </p>
-          <p className="mt-1 font-mono text-sm font-semibold text-[#181512] tabular-nums">
-            ₱{estimatedFee.toLocaleString("en-PH")}
-          </p>
-        </div>
-      </div>
-
-      {/* Conflict Smart Fix Card */}
-      {conflicts.length > 0 && (
-        <div className="mt-4 rounded-2xl border border-rose-200 bg-rose-50/90 p-3.5 text-xs text-rose-950">
-          <p className="font-semibold">
-            Clash: {conflicts.map((c) => c.pairLabel).join(", ")}
-          </p>
-          {autoFix && (
-            <button
-              type="button"
-              onClick={() =>
-                selectCourseSection(autoFix.code, autoFix.targetSectionId)
-              }
-              className="mt-2.5 w-full rounded-xl bg-rose-700 px-3 py-2 text-xs font-semibold text-white shadow-xs transition-all hover:bg-rose-800 active:scale-[0.98] cursor-pointer"
-            >
-              Smart Fix: Switch {autoFix.code} to {autoFix.targetSectionId}
-            </button>
+          {enrolledCount === 0 ? (
+            <p className="mt-2 rounded-2xl border border-dashed border-[#DFD6C9] bg-[#FAF7F2]/80 px-3.5 py-4 text-center text-xs leading-relaxed text-[#787067]">
+              Click <span className="font-semibold text-[#181512]">Enroll Now</span> on any
+              course card to add subjects and build your weekly schedule.
+            </p>
+          ) : (
+            <ul className="mt-2.5 space-y-2">
+              {enrolledList.map((course) => (
+                <li
+                  key={course.code}
+                  className="flex items-center justify-between gap-2 rounded-xl border border-[#EFEAE2] bg-[#FAF7F2] px-3 py-2 text-xs"
+                >
+                  <div className="min-w-0">
+                    <span className="font-mono font-bold text-[#881337]">
+                      {course.code}
+                    </span>
+                    <span className="ml-1.5 font-mono text-[11px] text-[#787067]">
+                      {course.sectionId}
+                    </span>
+                    <p className="truncate font-medium text-[#181512]">
+                      {course.title}
+                    </p>
+                  </div>
+                  <span className="shrink-0 font-mono font-semibold text-[#181512] tabular-nums">
+                    {course.units}u
+                  </span>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
-      )}
 
-      {/* Action Controls */}
-      <div className="mt-5 space-y-2.5 print:hidden">
+        {/* Conflict Smart Fix Card */}
+        {conflicts.length > 0 && (
+          <div className="mt-4 rounded-2xl border border-rose-200 bg-rose-50/90 p-3.5 text-xs text-rose-950">
+            <p className="font-semibold">
+              Clash: {conflicts.map((c) => c.pairLabel).join(", ")}
+            </p>
+            {autoFix && (
+              <button
+                type="button"
+                onClick={() =>
+                  selectCourseSection(autoFix.code, autoFix.targetSectionId)
+                }
+                className="mt-2.5 w-full rounded-xl bg-rose-700 px-3 py-2 text-xs font-semibold text-white shadow-xs transition-all hover:bg-rose-800 active:scale-[0.98] cursor-pointer"
+              >
+                Smart Fix: Switch {autoFix.code} to {autoFix.targetSectionId}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Action Controls pinned neatly to bottom */}
+      <div className="mt-6 space-y-2.5 border-t border-[#EFEAE2] pt-4 print:hidden">
         <button
           type="button"
           onClick={handleDownloadSlip}
@@ -590,7 +629,7 @@ export function CatalogViewShell({
   // Kept mounted via CSS hidden so every CourseCard preserves its independent useState(false)
   return (
     <div
-      className={activeView === "catalog" ? "mt-5 print:hidden" : "hidden"}
+      className={activeView === "catalog" ? "h-full print:hidden" : "hidden"}
     >
       {children}
     </div>
@@ -743,7 +782,7 @@ export function TimetableAndSlipPanel({
     <div
       className={
         activeView === "schedule"
-          ? "mt-5 space-y-6"
+          ? "space-y-6"
           : "hidden print:block print:mt-6 print:space-y-6"
       }
     >

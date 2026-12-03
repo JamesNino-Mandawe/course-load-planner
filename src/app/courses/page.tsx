@@ -38,77 +38,65 @@ export default function CoursesPage() {
       <AmbientBackdrop />
 
       <LoadTrackerProvider courses={courses}>
-        {/* Signature Top Brand Header with Crest & Live Typewriter Pill */}
-        <header className="sticky top-0 z-30 border-b border-[#E4DDD2]/90 bg-[#FAF6F0]/88 backdrop-blur-xl shadow-[0_2px_16px_rgba(24,21,18,0.03)] print:hidden">
-          <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <div className="flex items-center gap-3.5">
-              <div
+        <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-11">
+          {/* Bold Editorial Hero Section */}
+          <header className="mx-auto mb-8 max-w-3xl text-center print:hidden">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#E4DDD2] bg-white/90 px-4 py-1.5 text-xs font-semibold text-[#575049] shadow-xs backdrop-blur-md">
+              <span
                 aria-hidden="true"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#881337] to-[#B45309] text-white shadow-[0_6px_18px_rgba(136,19,55,0.28)]"
+                className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-[#881337] to-[#B45309] text-white"
               >
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth={2}
+                  strokeWidth={2.2}
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="h-5 w-5"
+                  className="h-3 w-3"
                 >
                   <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-                  <path d="M9 7h6M9 11h4" />
                 </svg>
-              </div>
-              <div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-none text-[#181512]">
-                  Course Load{" "}
-                  <span className="text-[#881337]">Planner</span>
-                </h1>
-                <p className="mt-1 text-xs font-medium tracking-wide text-[#787067]">
-                  CIT University · BS Computer Engineering
-                </p>
-              </div>
+              </span>
+              <span>CIT University · BS Computer Engineering</span>
             </div>
 
-            <div className="inline-flex items-center gap-2.5 self-start sm:self-auto rounded-full border border-[#E4DDD2] bg-white/90 px-4 py-2 text-sm sm:text-base font-semibold shadow-xs">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-[#881337] animate-pulse"
-              />
+            <h1 className="mt-4 text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.06] text-[#181512]">
+              Course Load <span className="text-[#881337]">Planner</span>
+            </h1>
+
+            <div className="mt-2 text-lg sm:text-2xl font-bold">
               <HeroTypewriter />
             </div>
+
+            <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base font-normal leading-relaxed text-[#575049]">
+              Organize your semester in one calm workspace. Pick sections, catch
+              schedule overlaps automatically, and export your live weekly
+              timetable.
+            </p>
+          </header>
+
+          {/* Full-Width Workspace Toolbar Above Aligned Columns */}
+          <div className="mb-5">
+            <WorkspaceSwitchBar totalCourses={courses.length} />
           </div>
-        </header>
 
-        {/* Aligned Asymmetric Workspace: Left Description + Lowered Summary Card | Right Horizontal Course Modules */}
-        <main className="mx-auto w-full max-w-7xl px-4 py-7 sm:px-6 sm:py-9">
-          <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[330px_minmax(0,1fr)]">
-            {/* LEFT COLUMN: Justified Calm Description Above the Lowered Standby / In Progress Card */}
-            <div className="space-y-5 lg:sticky lg:top-24">
-              <p className="px-1 text-justify text-sm sm:text-[15px] font-normal leading-relaxed text-[#4F4740]">
-                Organize your{" "}
-                <span className="font-semibold text-[#181512]">
-                  CIT University Computer Engineering
-                </span>{" "}
-                semester in one calm workspace. Pick sections, catch schedule
-                overlaps automatically, and export your live weekly timetable.
-              </p>
-
+          {/* Equal-Height Aligned Workspace: Left Standby Card (same height as 2x2 grid!) + Right 2x2 Course Grid */}
+          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[330px_minmax(0,1fr)]">
+            {/* LEFT COLUMN: Full-Height Standby Telemetry Card */}
+            <div className="h-full">
               <StudioCommandStrip
                 totalAvailableUnits={totalAvailableUnits}
                 totalCourses={courses.length}
               />
             </div>
 
-            {/* RIGHT COLUMN: Mode Switcher + Horizontal Course Module Stack / Timetable */}
-            <div className="min-w-0">
-              <WorkspaceSwitchBar totalCourses={courses.length} />
-
-              {/* Horizontal Course Module Stack (Server-Mapped) */}
+            {/* RIGHT COLUMN: 2x2 Course Grid / Weekly Timetable */}
+            <div className="min-w-0 h-full">
               <CatalogViewShell>
                 <section
                   aria-label="Available CPE courses"
-                  className="flex flex-col gap-4"
+                  className="grid h-full grid-cols-1 gap-5 sm:grid-cols-2"
                 >
                   {courses.map((course) => (
                     <CourseCard
@@ -122,7 +110,6 @@ export default function CoursesPage() {
                 </section>
               </CatalogViewShell>
 
-              {/* Weekly Timetable & Study Load Slip View */}
               <TimetableAndSlipPanel
                 totalAvailableUnits={totalAvailableUnits}
               />
