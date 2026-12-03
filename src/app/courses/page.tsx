@@ -38,10 +38,10 @@ export default function CoursesPage() {
       <AmbientBackdrop />
 
       <LoadTrackerProvider courses={courses}>
-        <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-11">
-          {/* Bold Editorial Hero Section */}
-          <header className="mx-auto mb-8 max-w-3xl text-center print:hidden">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#E4DDD2] bg-white/90 px-4 py-1.5 text-xs font-semibold text-[#575049] shadow-xs backdrop-blur-md">
+        <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+          {/* Bold Editorial Hero Card Container */}
+          <header className="mb-7 rounded-3xl border border-[#E4DDD2]/90 bg-white/88 px-6 py-7 text-center backdrop-blur-md shadow-[0_10px_34px_rgba(24,21,18,0.05)] sm:px-10 sm:py-9 print:hidden">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#E4DDD2] bg-[#FAF7F2] px-4 py-1.5 text-xs font-semibold text-[#575049]">
               <span
                 aria-hidden="true"
                 className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-[#881337] to-[#B45309] text-white"
@@ -61,7 +61,7 @@ export default function CoursesPage() {
               <span>CIT University · BS Computer Engineering</span>
             </div>
 
-            <h1 className="mt-4 text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.06] text-[#181512]">
+            <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06] text-[#181512]">
               Course Load <span className="text-[#881337]">Planner</span>
             </h1>
 
@@ -76,12 +76,7 @@ export default function CoursesPage() {
             </p>
           </header>
 
-          {/* Full-Width Workspace Toolbar Above Aligned Columns */}
-          <div className="mb-5">
-            <WorkspaceSwitchBar totalCourses={courses.length} />
-          </div>
-
-          {/* Equal-Height Aligned Workspace: Left Standby Card (same height as 2x2 grid!) + Right 2x2 Course Grid */}
+          {/* Equal-Height Aligned Workspace: Left Standby Card | Right Toolbar + 2x2 Course Grid */}
           <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[330px_minmax(0,1fr)]">
             {/* LEFT COLUMN: Full-Height Standby Telemetry Card */}
             <div className="h-full">
@@ -91,28 +86,32 @@ export default function CoursesPage() {
               />
             </div>
 
-            {/* RIGHT COLUMN: 2x2 Course Grid / Weekly Timetable */}
-            <div className="min-w-0 h-full">
-              <CatalogViewShell>
-                <section
-                  aria-label="Available CPE courses"
-                  className="grid h-full grid-cols-1 gap-5 sm:grid-cols-2"
-                >
-                  {courses.map((course) => (
-                    <CourseCard
-                      key={course.id}
-                      code={course.code}
-                      title={course.title}
-                      units={course.units}
-                    />
-                  ))}
-                  <FilterEmptyState courses={courses} />
-                </section>
-              </CatalogViewShell>
+            {/* RIGHT COLUMN: Toolbar Directly Above Software Development 1 + 2x2 Course Grid */}
+            <div className="flex min-w-0 h-full flex-col gap-5">
+              <WorkspaceSwitchBar totalCourses={courses.length} />
 
-              <TimetableAndSlipPanel
-                totalAvailableUnits={totalAvailableUnits}
-              />
+              <div className="flex-1">
+                <CatalogViewShell>
+                  <section
+                    aria-label="Available CPE courses"
+                    className="grid h-full grid-cols-1 gap-5 sm:grid-cols-2"
+                  >
+                    {courses.map((course) => (
+                      <CourseCard
+                        key={course.id}
+                        code={course.code}
+                        title={course.title}
+                        units={course.units}
+                      />
+                    ))}
+                    <FilterEmptyState courses={courses} />
+                  </section>
+                </CatalogViewShell>
+
+                <TimetableAndSlipPanel
+                  totalAvailableUnits={totalAvailableUnits}
+                />
+              </div>
             </div>
           </div>
         </main>
